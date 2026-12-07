@@ -91,12 +91,52 @@ h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;letter-spacing:-.04em;margi
 .chap .pp::after{display:none}
 .desc{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:16px;color:var(--mute);font-size:15px}
 .desc a{color:var(--ink);font-weight:500;white-space:nowrap}
-@media(max-width:900px){.chap{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.chap .pp{grid-column:5;grid-row:1}}@media(max-width:520px){.chap{grid-template-columns:repeat(2,minmax(0,1fr)) auto}.chap .pp{grid-column:3}}
+@media(max-width:900px){.chap{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.chap .pp{grid-column:5;grid-row:1}}@media(max-width:520px){.chap{grid-template-columns:repeat(3,minmax(0,1fr))}.chap .pp{grid-column:auto;grid-row:auto;justify-self:start;align-self:center}}
 body.filming{background:#06070a}
 body.filming>*:not(.film){display:none}
 body.filming .film{max-width:none;padding:0;width:1920px}
 body.filming .stage{border-radius:0;border:0;height:1080px}body.filming .box{height:1080px;aspect-ratio:auto}
-body.filming .chap,body.filming .desc{display:none}
+body.filming .chap,body.filming .desc,body.filming .csbtn{display:none}
+.csbtn{all:unset;box-sizing:border-box;position:absolute;inset:auto;left:6.9%;top:81.5%;width:auto;height:auto;z-index:3;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;border-radius:999px;font:500 clamp(12px,1.05cqw,15px)/1 Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .2s,border-color .2s}
+.csbtn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+.csbtn:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+.csbtn i{width:8px;height:8px;border-radius:50%;background:var(--acc,#fff)}
+.stage{container-type:inline-size}
+@media(max-width:640px){.csbtn{display:none}}
+.desc button{all:unset;cursor:pointer;color:var(--ink);font-weight:500;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.desc button:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+.cs{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(4,5,7,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+.cs.open{opacity:1;pointer-events:auto}
+.cs-card{position:relative;width:min(920px,100%);max-height:min(88vh,980px);overflow:auto;border-radius:24px;background:#0b0c10;border:1px solid var(--line);box-shadow:0 60px 140px rgba(0,0,0,.7);transform:translateY(24px) scale(.98);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.cs.open .cs-card{transform:none}
+.cs-top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px 14px 32px;background:rgba(11,12,16,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.cs-top span{font-size:13px;color:var(--mute)}
+.cs-x{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:22px;line-height:1}
+.cs-x:hover{background:rgba(255,255,255,.08)}.cs-x:focus-visible{outline:1.5px solid var(--ink)}
+.cs-body{padding:clamp(24px,4vw,48px) clamp(22px,4vw,56px) clamp(28px,4vw,48px)}
+.cs-kick{font-size:14px;font-weight:600;color:var(--acc)}
+.cs-body h2{font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.04em;font-weight:600;margin:12px 0 10px;text-wrap:balance}
+.cs-lede{font-size:18px;color:var(--mute);max-width:60ch;margin:0}
+.cs-meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px;padding:0;list-style:none}
+.cs-meta li{font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink)}
+.cs-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:28px 0 8px}
+.cs-stats div{padding:18px 20px;box-shadow:inset 0 0 0 .5px var(--line)}
+.cs-stats b{display:block;font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.cs-stats span{font-size:13px;color:var(--mute)}
+.cs-sec{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.cs-sec:first-of-type{margin-top:28px}
+.cs-sec h3{font-size:13px;font-weight:600;color:var(--mute);margin:3px 0 0;letter-spacing:.2px}
+.cs-sec p{margin:0 0 10px;font-size:16px;max-width:64ch}.cs-sec p:last-child{margin-bottom:0}
+.cs-sec ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cs-sec li{font-size:16px;padding-left:18px;position:relative;max-width:64ch}
+.cs-sec li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.cs-sec li b{font-weight:600}
+.cs-quote{font-size:clamp(22px,2.6vw,28px);line-height:1.25;letter-spacing:-.02em;font-weight:500;margin:0;max-width:30ch}
+.cs-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding-top:28px;border-top:1px solid var(--line)}
+.cs-foot span{font-size:14px;color:var(--mute)}
+.cs-cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;text-decoration:none}
+.cs-cta:hover{background:#fff}
+@media(max-width:640px){.cs-sec{grid-template-columns:1fr}.cs-card{border-radius:18px}}
 </style>
 <div class="film">
 <section class="stage" aria-label="Animated showreel of eight case studies">
@@ -107,10 +147,11 @@ body.filming .chap,body.filming .desc{display:none}
     <svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kinetic chapters for Aevlo Health, IntelliAssist, network operations, the IntelliAssist AI tool, DailyOrders, UX to AX, Pharma UX and UX Take"></svg>
     <canvas id="snF" aria-hidden="true"></canvas>
     <div class="vig"></div>
+    <button class="csbtn" id="csbtn" type="button"><i></i><span>View case study</span></button>
   </div>
 </section>
 <div class="chap" id="chap"></div>
-<div class="desc"><span id="dT"></span><a id="dL" href="#">Case study on Behance</a></div>
+<div class="desc"><span id="dT"></span><button id="dL" type="button">View case study</button></div>
 </div>
 
 <style>
@@ -134,6 +175,12 @@ body.filming .chap,body.filming .desc{display:none}
 </section>
 </div>
 
+<div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="csT" aria-hidden="true">
+  <div class="cs-card" id="csCard">
+    <div class="cs-top"><span id="csCount"></span><button class="cs-x" id="csX" type="button" aria-label="Close case study">×</button></div>
+    <div class="cs-body" id="csBody"></div>
+  </div>
+</div>
 <script>
 {
 const B='https://www.behance.net/gallery/';
@@ -151,8 +198,55 @@ const P=[
  {n:'Wallet App',d:'Interaction and product design for a mobile wallet.',u:B+'177081365/Wallet-App',m:'2023',ml:'interaction design'}
 ];
 const CH=8;
+const CS=[
+ {k:'Aevlo Health · 2026',h:'The space between visits.',l:'A physician-led care model that keeps doctor, patient and navigator connected between appointments.',meta:['Healthcare ecosystem','Doctor, patient and navigator apps','Figma','Illustrator','After Effects'],
+  stats:[['3','roles, one care journey'],['14-day','care plans'],['6.8%','HbA1c tracked in the patient app']],
+  sec:[['Problem',['Healthcare often happens in isolated visits. Between appointments, blood pressure, weight, blood sugar and many more measures can drift, and nobody is looking.'],['<b>Fragmented records.</b> Readings and reports remain disconnected.','<b>Reactive touchpoints.</b> Changes only surface at the next visit.','<b>Coordination gaps.</b> The next action needs a clear owner.']],
+   ['Solution',['A physician-led care model connecting health tracking, personalised care plans and navigator-led follow-through. Changes are noticed earlier, discussed, and the plan is adjusted with the doctor.']],
+   ['What I designed',[],['<b>Patient app.</b> “Your care, in focus.” Kavitha’s 14-day HbA1c care plan (18 Nov – 1 Dec 2026), today’s schedule, goals and trends (weight 72.4 kg against a 70.0 kg goal) and her package.','<b>Doctor workspace.</b> Dr. Ananya Rao’s consultations, clinical actions and availability.','<b>Navigator dashboard.</b> “Good morning, Kavya.” Members under care, active visits, follow-ups and appointments.']],
+   ['Outcome',['A relationship, not a visit: a continuous care team, earlier visibility, and one connected care model expressed through Aevlo.']]]},
+ {k:'IntelliAssist · Lead UX Designer · 8 months',h:'“We need answers, not more documents.”',l:'An AI-powered enterprise knowledge and decision support platform for healthcare and life sciences, on web and iOS.',meta:['UX architecture','Interaction design','Web and iOS','2026'],
+  stats:[['−72%','search duration'],['+45%','adoption'],['94%','task accuracy']],
+  sec:[['Problem',['Enterprise users faced communication barriers and productivity drops from disjointed information repositories.'],['Fragmented repositories with duplicate documentation','High interaction churn while seeking answers','Knowledge gaps during field training']],
+   ['Insight',['Field teams needed on-the-spot authority, not archives. Standard discovery indexed everything but sorted poorly, and users bypassed automated systems unless answers clearly cited their origin.']],
+   ['Solution',['Five pillars: AI Assistant, Smart Search, Rec Engine, Enablement and Workspace.'],['<b>Conversational assistant.</b> Generated answers kept separate from their references, so every answer carries proof.','<b>Intelligent search layer.</b> One indexing pipeline across learning, product and compliance indexes.','<b>Governance and analytics.</b> Admins validate sources and track reliability.']],
+   ['Process',['Discover, Define, Design, Validate, Deliver: stakeholder interviews and user fieldwork, journey blueprints and personas, wireframes to high-fidelity UI, usability and stakeholder reviews, then developer handoff.']]]},
+ {k:'Network operations redesign · 2026',h:'Operators correlate signals, not isolated metrics.',l:'Three historically isolated interfaces brought together into one experience, from monitoring to contextual investigation and action.',meta:['Enterprise UX','UX research','Real-time user interviews','Expert walkthroughs'],
+  stats:[['3 → 1','interfaces unified'],['8','research findings'],['5','lifecycle steps']],
+  sec:[['Problem',['Network Overview, Network Topology and Investigation & Diagnostics lived in separate tools. When a network fails, every second wasted on context-switching multiplies user impact.']],
+   ['Core paradigm',['“Network operators do not investigate isolated metrics. They correlate signals across devices, interfaces, paths, dependencies and historical behaviour to understand what actually needs attention.”']],
+   ['Research findings',[],['Hierarchical network structure','Multi-signal correlation: traffic, packet loss, latency, device health, logs, path, historical baseline','Condition versus root cause','Critical site context','Path reveal dynamics','Operational alert noise','Meaningful historical baselines','Action-oriented troubleshooting']],
+   ['Solution',['One operational lifecycle across the three platforms: understand what is wrong, identify where, understand impact, diagnose root cause, take confident action.']],
+   ['Approach',['Driven by genuine UX research, real-time user interviews and my own design thinking. AI was used only to accelerate execution and explore possibilities.']]]},
+ {k:'IntelliAssist AI tool · 2026',h:'Trust through source attribution.',l:'The platform interface behind IntelliAssist: a conversational assistant, a federated search hub and governed data sources.',meta:['UI/UX','Architecture','Interaction design','Knowledge management'],
+  stats:[['94%','task accuracy'],['99.4%','top source reliability'],['3','governed data sources']],
+  sec:[['Assistant',['Connected to the Global Compliance Index. Asked “What are the latest clinical standards for client cardiovascular onboarding?”, it answers “Our verified standards indicate standard vitals testing must precede active product trials,” citing Cardiovascular_Standard_V3.pdf (Page 14).']],
+   ['Search',['A federated search hub: a query like “Cardio training assets” resolves Cardiovascular Core Modules (V4) and Clinical Onboarding Field Guides in one view.']],
+   ['Governance',[],['Clinical_Library_V4: live, 99.4% accuracy','Cardio_Onboarding_Assets: live, 98.7% accuracy','Compliance_Playbooks: syncing, 95.2% accuracy']]]},
+ {k:'DailyOrders for Vasista · 2017',h:'Lakhs of litres of milk, ordered on a phone.',l:'A low-cost, lightweight mobile platform for indenting, logistics and payments across the dairy supply chain.',meta:['Core Sr. UX/UI and business designer','Mobile app','Supply chain'],
+  stats:[['60k+','people use the app'],['140,000 L','a day at VST at launch'],['3–5 lakh L','recorded daily']],
+  sec:[['Context',['I was not the product owner. I was the core senior UX/UI and business designer for the digital product, research and whiteboarding, working with the company’s founders.']],
+   ['Problem',['VST was producing 140,000 litres of milk a day, with constant manual tasks and rework. There was no accurate real-time data, and monthly payments from the bottom of the chain left the supply chain unorganised.']],
+   ['Solution',[],['<b>Daily orders.</b> Distributors place daily shipment orders digitally, tracked by route, crates and order value.','<b>Billing.</b> Every retailer’s billing details and dues, with tie-up banks providing liquid funds to fill the gap.','<b>Field force.</b> A market summary of time worked, distance travelled, outlets covered and sales orders fulfilled.']],
+   ['Process',['Curiosity first: five whys, stakeholder interviews, user surveys and team brainstorming. Then personas, a high-level revamp, stock capture, transaction flows, sales overview and field force.']],
+   ['Impact',['Streamlined payments and order management, from manufacturing to delivery tracking, now used by 60k+ people.']]]},
+ {k:'UX to AX shifting · essay · 2025',h:'Design how the agent works, not just how it looks.',l:'Why the future belongs to agent-centric design.',meta:['Design thinking','Interaction design','Essay'],
+  stats:[['5','qualities of a good agent'],['AX','agent experience']],
+  sec:[['The shift',['Users won’t always use an app in the traditional sense. They will give intent, and agents will do the heavy lifting.']],
+   ['What AX means',[],['Understands what the user wants','Decides what to do','Performs actions on its own','Explains itself clearly','Lets the user stay in control']],
+   ['Why UX alone falls short',['Traditional UX assumes the user does all the work: clicking through every step, comparing options and interpreting the UI to decide. Say “Find me a cheap flight next Friday, and only morning departures,” and an agent can search, filter, compare and present the top choices.']]]},
+ {k:'Pharma UX · 2023',h:'The UX thought process behind an enhancement phase.',l:'Product and interaction design for the enhancement phase of a pharmacy SaaS product.',meta:['Pharmacy SaaS','Product design','Interaction design','UI/UX','Figma','Illustrator','Photoshop'],
+  stats:[['2023','published'],['3','design tools']],
+  sec:[['Overview',['A pharmacy SaaS product moving into its enhancement phase. The case study documents the UX thought process behind it.']],
+   ['On Behance',['The full walkthrough lives in an embedded Figma file on Behance.']]]},
+ {k:'UX Take · product · 2022',h:'Guided career learning for final-year students.',l:'An online education and social platform giving students a guided learning experience toward their dream jobs while still at their institutes.',meta:['Product design','Adobe XD','Illustrator','Work in progress'],
+  stats:[['5 + 5','empathy research participants'],['2','user groups']],
+  sec:[['Business goals',[],['An online career-path platform for students of well-known institutions','Strong communication between students, the best career streams and the recruitment team','Spotting the best fits, best scores and top talent along each student’s campus journey']],
+   ['Student goals',['Brush up skills with fellow students and recruitment team members, and gain confidence in the final year.']],
+   ['Research',[],['Stakeholder insights','Empathy maps, personas and journeys for 5 recruitment team members','Empathy maps, personas and journeys for 5 students']]]}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML=P.map(p=>`<a href="${p.u}"><b>${esc(p.n)}</b><span>${esc(p.d)}</span><strong>${esc(p.m)}<small>${esc(p.ml)}</small></strong></a>`).join('');
+document.getElementById('list').innerHTML=P.map((p,i)=>`<a href="${p.u}"${i<CH?` data-cs="${i}"`:''}><b>${esc(p.n)}</b><span>${esc(p.d)}</span><strong>${esc(p.m)}<small>${esc(p.ml)}</small></strong></a>`).join('');
 
 const INK='#111216',BONE='#f2f1ee',MU='rgba(242,241,238,.56)';
 const T=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${esc(t)}</text>`;
@@ -324,7 +418,8 @@ function render(t,tl,T){
  for(let g=0;g<=CH+1;g++)$('g'+g).style.display=g==s?'':'none';
  SC[s](p);glow(ACC[s],p,T);snow($('snB'),FB,T);snow($('snF'),FF,T);
  if(s>=1&&s<=CH){const bs=chap.querySelectorAll('[data-i]');bs.forEach((b,j)=>b.querySelector('i').style.width=(j<s-1?100:j==s-1?p*100:0)+'%');
-  if(cur!==s){cur=s;bs.forEach((b,j)=>b.setAttribute('aria-current',j===s-1));const q=P[s-1];$('dT').textContent=q.d;$('dL').href=q.u}}
+  if(cur!==s){cur=s;bs.forEach((b,j)=>b.setAttribute('aria-current',j===s-1));const q=P[s-1];$('dT').textContent=q.d;$('csbtn').style.setProperty('--acc',q.acc);$('csbtn').setAttribute('aria-label','View case study: '+q.n)}
+  $('csbtn').style.opacity=Math.min(seg(p,.12,.24),1-seg(p,.9,.97));$('csbtn').style.visibility=p>.97||p<.12?'hidden':'visible'}
 }
 const chap=$('chap');
 chap.innerHTML=P.slice(0,CH).map((q,i)=>`<button data-i="${i}" aria-label="Show ${esc(q.n)}">${esc(q.t)}<i></i></button>`).join('')+`<button class="pp" id="pp" aria-label="Pause animation">II</button>`;
@@ -342,6 +437,27 @@ if(reduce){$('pp').textContent='▶';$('pp').setAttribute('aria-label','Play ani
 render(now(),LIVE,0);snow($('snow'),FP,0);
 function loop(){if(document.body.classList.contains('filming'))return;if(!reduce){const c=clock();render(now(),LIVE,c);snow($('snow'),FP,c)}requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+
+// Case study popup
+const cs=$('cs'),csBody=$('csBody');let csOpen=-1,wasPaused=false,lastFocus=null;
+function openCS(i){const c=CS[i],q=P[i];lastFocus=document.activeElement;wasPaused=paused;if(!paused){held=now();paused=true}
+ cs.style.setProperty('--acc',q.acc);$('csCount').textContent=`Case study ${i+1} of ${CH}`;
+ csBody.innerHTML=`<div class="cs-kick">${esc(c.k)}</div><h2 id="csT">${esc(c.h)}</h2><p class="cs-lede">${esc(c.l)}</p>
+ <ul class="cs-meta">${c.meta.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
+ <div class="cs-stats">${c.stats.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
+ ${c.sec.map(([h,ps,li])=>`<section class="cs-sec"><h3>${esc(h)}</h3><div>${(ps||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${li&&li.length?`<ul>${li.map(x=>`<li>${x.split(/(<b>.*?<\/b>)/).map(t=>t.startsWith('<b>')?`<b>${esc(t.slice(3,-4))}</b>`:esc(t)).join('')}</li>`).join('')}</ul>`:''}</div></section>`).join('')}
+ <div class="cs-foot"><span>${esc(q.n)} on Behance</span><a class="cs-cta" href="${q.u}" target="_blank" rel="noopener noreferrer">View full case study <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>`;
+ csOpen=i;cs.classList.add('open');cs.setAttribute('aria-hidden','false');$('csCard').scrollTop=0;document.body.style.overflow='hidden';setTimeout(()=>$('csX').focus(),50)}
+function closeCS(){if(csOpen<0)return;cs.classList.remove('open');cs.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ if(!wasPaused&&!reduce){off=held;t0=performance.now();paused=false}csOpen=-1;if(lastFocus)lastFocus.focus()}
+const curIdx=()=>Math.max(0,cur-1);
+$('csbtn').addEventListener('click',()=>openCS(curIdx()));
+$('dL').addEventListener('click',()=>openCS(curIdx()));
+$('list').addEventListener('click',e=>{const a=e.target.closest('a[data-cs]');if(!a)return;e.preventDefault();openCS(+a.dataset.cs)});
+$('csX').addEventListener('click',closeCS);
+cs.addEventListener('click',e=>{if(e.target===cs)closeCS()});
+document.addEventListener('keydown',e=>{if(csOpen<0)return;if(e.key==='Escape')closeCS();
+ if(e.key==='Tab'){const f=[...cs.querySelectorAll('button,a[href]')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 }
 </script>
 </body>
