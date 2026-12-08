@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DailyOrders — Interactive Prototype</title>
+<meta name="claude:search" content="An interactive app prototype for a dairy ordering platform with mobile screens for retailers, distributors, field officers and drivers plus a web console. Visitors switch roles, place orders, deliver, pay and drill into dashboards, with all roles sharing one state. Also a clickable mockup or demo.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --o:#F07A2A;--o2:#D9611A;--o3:#FFF2E8;--o4:#FFE1CC;
+  --ink:#1D1E21;--g1:#3A3C41;--g2:#6A6D75;--g3:#A2A5AD;--g4:#D9DBDF;--line:#E9EAED;--bg:#F4F4F6;--card:#fff;
+  --ok:#2E9E5B;--okb:#E6F5EC;--bad:#D64545;--badb:#FCEAEA;--warn:#C98A0B;--warnb:#FFF6DD;--blue:#3A6FD8;
+  --r:14px;--sh:0 1px 2px rgba(20,20,30,.06),0 4px 14px rgba(20,20,30,.05);
+  --f:'Inter Variable',Inter,system-ui,sans-serif;--fd:'Space Grotesk Variable','Space Grotesk',var(--f);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--f);color:var(--ink);background:#ECECEF;font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+.shell{display:grid;grid-template-columns:248px 1fr 300px;height:100vh}
+/* rail */
+.rail{background:#18191C;color:#cfd0d4;padding:20px 14px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.brand b{font-family:var(--fd);font-size:18px;color:#fff;letter-spacing:-.2px}
+.brand small{display:block;font-size:11px;color:#8b8d94}
+.lab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#7b7d84;padding:0 8px;margin-bottom:6px}
+.roles button{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;text-align:left;color:#d6d7db}
+.roles button:hover{background:#24262a}
+.roles button.on{background:var(--o);color:#fff}
+.roles button .av{width:28px;height:28px;border-radius:8px;background:#2a2c31;display:grid;place-items:center;flex:none}
+.roles button.on .av{background:rgba(255,255,255,.2)}
+.roles button span small{display:block;font-size:11px;opacity:.7}
+.mods{display:flex;flex-direction:column;gap:2px}
+.mods button{display:flex;gap:9px;align-items:center;padding:7px 10px;border-radius:8px;color:#b9bbc1;font-size:12.5px;text-align:left}
+.mods button:hover{background:#24262a;color:#fff}
+.mods button i{width:20px;height:20px;border-radius:6px;background:#2a2c31;font-style:normal;font-size:10.5px;display:grid;place-items:center;color:var(--o);font-weight:700;flex:none}
+.mods button.hit{color:#fff}.mods button.hit i{background:var(--o);color:#fff}
+.reset{margin-top:auto;font-size:12px;color:#8b8d94;padding:8px;border:1px solid #2c2e33;border-radius:9px}
+.reset:hover{color:#fff;border-color:#45474d}
+/* stage */
+.stage{display:grid;place-items:center;overflow:auto;padding:24px;position:relative;background:radial-gradient(circle at 50% 30%,#fafafb,#E7E7EA)}
+/* guide */
+.guide{background:#fff;border-left:1px solid var(--line);padding:22px 18px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+.guide h3{font-family:var(--fd);font-size:17px;letter-spacing:-.2px}
+.guide p{color:var(--g2);font-size:13px;line-height:1.5}
+.steps{list-style:none;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:10px;font-size:13px;line-height:1.45;color:var(--g1)}
+.steps li:before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;background:var(--o3);color:var(--o2);font-size:11px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.steps li button{color:var(--o2);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.feed{display:flex;flex-direction:column;gap:8px}
+.feed div{font-size:12.5px;line-height:1.4;padding:9px 10px;border-radius:10px;background:var(--bg);color:var(--g1);border-left:3px solid var(--o);animation:in .35s ease}
+.feed div small{display:block;color:var(--g3);font-size:11px;margin-top:2px}
+.chip-mod{display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:600;color:var(--o2);background:var(--o3);padding:4px 9px;border-radius:99px}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+/* phone */
+.phone{width:390px;height:812px;background:#111;border-radius:52px;padding:11px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px #000;position:relative;flex:none}
+.scr{width:100%;height:100%;background:var(--bg);border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px 0 30px;font-size:13.5px;font-weight:600;flex:none;background:#fff}
+.sb .isl{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:110px;height:30px;background:#111;border-radius:20px}
+.hd{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;background:#fff;flex:none;border-bottom:1px solid var(--line)}
+.hd h1{font-size:17px;font-weight:650;letter-spacing:-.2px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .ib{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--g1)}
+.hd .ib:hover{background:var(--bg)}
+.hd.or{background:var(--o);color:#fff;border:0}.hd.or .ib{color:#fff}.hd.or .ib:hover{background:rgba(255,255,255,.15)}
+.bd{flex:1;overflow:auto;padding:14px 14px 20px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.bd::-webkit-scrollbar{display:none}
+.nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:8px 6px 22px;flex:none}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--g3);font-weight:500}
+.nav button.on{color:var(--o)}
+.foot{padding:12px 14px 26px;background:#fff;border-top:1px solid var(--line);flex:none}
+/* ui */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+.card.tap{cursor:pointer;transition:transform .15s}.card.tap:hover{transform:translateY(-1px)}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.k{font-size:12px;color:var(--g2)}
+.v{font-size:20px;font-weight:700;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.t{font-size:14.5px;font-weight:600}
+.s{font-size:12px;color:var(--g2);line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--o);color:#fff;font-weight:600;padding:11px 16px;border-radius:12px;font-size:14px;transition:background .15s}
+.btn:hover{background:var(--o2)}
+.btn.w{width:100%}.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.btn.gh{background:var(--o3);color:var(--o2)}.btn.gh:hover{background:var(--o4)}
+.btn.ln{background:#fff;color:var(--g1);border:1px solid var(--g4)}.btn.ln:hover{background:var(--bg)}
+.btn.dk{background:var(--ink)}.btn.dk:hover{background:#000}
+.btn[disabled]{background:var(--g4);color:#fff;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--bg);color:var(--g1);white-space:nowrap}
+.pill.ok{background:var(--okb);color:var(--ok)}.pill.bad{background:var(--badb);color:var(--bad)}.pill.wa{background:var(--warnb);color:var(--warn)}.pill.or{background:var(--o3);color:var(--o2)}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--o3);color:var(--o);display:grid;place-items:center;flex:none}
+.seg{display:flex;background:var(--bg);border-radius:11px;padding:3px;gap:3px}
+.seg button{flex:1;padding:7px 8px;border-radius:9px;font-size:12.5px;font-weight:600;color:var(--g2)}
+.seg button.on{background:var(--o);color:#fff;box-shadow:var(--sh)}
+.chips{display:flex;gap:6px;overflow:auto;scrollbar-width:none;flex:none}
+.chips button{white-space:nowrap;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:500;color:var(--g1)}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stp{display:flex;align-items:center;border:1px solid var(--g4);border-radius:10px;overflow:hidden;background:#fff}
+.stp button{width:30px;height:30px;display:grid;place-items:center;color:var(--o2)}
+.stp button:hover{background:var(--o3)}
+.stp b{min-width:28px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+.add{padding:6px 14px;border:1px solid var(--o);color:var(--o2);border-radius:10px;font-weight:600;font-size:12.5px}
+.add:hover{background:var(--o3)}
+.list>*+*{border-top:1px solid var(--line)}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0}
+.li.tap{cursor:pointer}
+.bar{height:6px;background:var(--bg);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--o);border-radius:9px;transition:width .5s}
+.bar.g i{background:var(--ok)}
+.sec{font-size:12px;font-weight:600;color:var(--g2);text-transform:uppercase;letter-spacing:.08em;margin:6px 2px -2px}
+.prod{width:44px;height:44px;border-radius:12px;background:linear-gradient(160deg,#fff,#f3f3f5);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.banner{border-radius:16px;padding:18px;color:#fff;background:#141416;position:relative;overflow:hidden;min-height:118px}
+.banner:after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--o) 0,rgba(240,122,42,0) 70%);opacity:.75}
+.banner b{font-family:var(--fd);font-size:22px;letter-spacing:-.4px;position:relative;z-index:1;display:block}
+.banner span{position:relative;z-index:1;font-size:12px;opacity:.8}
+.cut{display:flex;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:12px 14px}
+.cut .tm{font-family:var(--fd);font-weight:600;color:var(--o);font-variant-numeric:tabular-nums}
+.tl{display:flex;flex-direction:column;gap:0}
+.tl>div{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.tl>div:last-child{padding-bottom:0}
+.tl>div:before{content:'';position:absolute;left:9px;top:20px;bottom:0;width:2px;background:var(--line)}
+.tl>div:last-child:before{display:none}
+.tl>div>i{width:20px;height:20px;border-radius:50%;border:2px solid var(--g4);background:#fff;flex:none;display:grid;place-items:center;z-index:1}
+.tl>div.dn>i{background:var(--o);border-color:var(--o);color:#fff}
+.tl>div.cu>i{border-color:var(--o);box-shadow:0 0 0 4px var(--o3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 8px}
+.kv div{font-size:11px;color:var(--g2)}.kv b{display:block;font-size:14px;color:var(--ink);margin-top:2px;font-variant-numeric:tabular-nums}
+.radio{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:#fff}
+.radio.on{border-color:var(--o);background:var(--o3)}
+.radio .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--g4);flex:none}
+.radio.on .dot{border:5px solid var(--o)}
+.sheet{position:absolute;inset:0;background:rgba(20,20,24,.4);display:flex;align-items:flex-end;z-index:20;animation:fd .2s}
+.sheet>div{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:18px 16px 28px;display:flex;flex-direction:column;gap:12px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}@keyframes fd{from{opacity:0}}
+.ck{display:flex;align-items:center;gap:10px;padding:9px 2px;cursor:pointer;font-size:14px}
+.ck i{width:20px;height:20px;border-radius:6px;border:2px solid var(--g4);display:grid;place-items:center;flex:none}
+.ck.on i{background:var(--o);border-color:var(--o);color:#fff}
+.toast{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:30;white-space:nowrap;animation:in .25s;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.big-ok{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 10px 10px}
+.big-ok .c{width:76px;height:76px;border-radius:50%;background:var(--okb);color:var(--ok);display:grid;place-items:center;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4)}}
+textarea,.inp{width:100%;border:1px solid var(--g4);border-radius:12px;padding:11px 12px;background:#fff;outline:none;resize:none}
+textarea:focus,.inp:focus{border-color:var(--o)}
+canvas.sig{width:100%;height:120px;border:1.5px dashed var(--g4);border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.map{border-radius:16px;overflow:hidden;background:#EEF0EC;height:230px;position:relative}
+.tiles .card{display:flex;gap:14px;align-items:center}
+.ttl{font-size:12px;color:var(--g2)}
+/* web */
+.web{width:min(1280px,100%);height:min(800px,calc(100vh - 48px));background:#fff;border-radius:14px;box-shadow:0 30px 60px -24px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
+.wbar{height:38px;background:#F1F1F3;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);flex:none}
+.wbar i{width:11px;height:11px;border-radius:50%;background:#DADBDF}
+.wbar .url{margin-left:14px;background:#fff;border-radius:8px;padding:4px 12px;font-size:12px;color:var(--g2);flex:1;max-width:420px}
+.wb{display:flex;flex:1;min-height:0}
+.wside{width:212px;border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px;flex:none;overflow:auto}
+.wside .lg{display:flex;align-items:center;gap:8px;padding:0 8px 16px;font-family:var(--fd);font-weight:700;font-size:16px}
+.wside button{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;font-size:13px;color:var(--g1);text-align:left}
+.wside button:hover{background:var(--bg)}
+.wside button.on{background:var(--o3);color:var(--o2);font-weight:600}
+.wmain{flex:1;overflow:auto;background:#FAFAFB;display:flex;flex-direction:column}
+.wtop{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2;border-top:3px solid var(--o)}
+.wtop h2{white-space:nowrap;font-size:18px;font-weight:650;letter-spacing:-.3px;margin-right:auto}
+.sel{white-space:nowrap;display:flex;align-items:center;gap:8px;border:1px solid #F3C3A0;color:var(--g1);padding:7px 11px;border-radius:9px;font-size:12.5px;background:#fff}
+.wcon{padding:20px 24px 30px;display:flex;flex-direction:column;gap:16px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+@container (max-width:900px){}
+.wtop{flex-wrap:wrap}
+.hgrid .card{padding:14px 16px}
+.hgrid .card .row b{font-size:22px;letter-spacing:-.5px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--g2);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:10px 12px;border-bottom:1px solid var(--line);background:#FBFBFC}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr.tap{cursor:pointer}tr.tap:hover td{background:var(--o3)}
+.crumbs{font-size:12.5px;color:var(--g2);display:flex;gap:6px;align-items:center}
+.crumbs button{color:var(--o2);font-weight:600}
+.heat{display:grid;grid-template-columns:110px repeat(14,1fr);gap:3px;font-size:11px;align-items:center}
+.heat i{height:24px;border-radius:4px;display:block}
+.nar .rail,.nar .guide{display:none}
+@media(max-width:1180px){.shell{grid-template-columns:220px 1fr}.guide{display:none}}
+@media(max-width:820px){.shell{grid-template-columns:1fr;height:auto}.rail{flex-direction:row;overflow:auto;padding:10px;gap:8px}.rail>*:not(.roles){display:none}.roles{display:flex;gap:6px}.roles .lab{display:none}.roles button{width:auto;white-space:nowrap}.roles button span small{display:none}.stage{padding:12px}.phone{transform:scale(.92)}}
+body.embed .shell{grid-template-columns:1fr}body.embed .rail,body.embed .guide{display:none}body.embed .stage{background:transparent;padding:0;display:block;overflow:hidden;height:100vh}body.embed .phone{width:100vw;height:100vh;padding:0;border-radius:0;box-shadow:none;background:var(--bg)}body.embed .scr{border-radius:0}body.embed .web{width:100vw;height:100vh;border-radius:0;box-shadow:none}body.embed .wbar{display:none}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#F07A2A"/><path d="M10 13h14l-1.4 11.2a2 2 0 0 1-2 1.8h-7.2a2 2 0 0 1-2-1.8L10 13Z" fill="#fff"/><path d="M13.5 13v-1.5a3.5 3.5 0 0 1 7 0V13" stroke="#fff" stroke-width="1.8" fill="none"/><circle cx="17" cy="19" r="2.6" fill="#F07A2A"/></svg><div><b>DailyOrders</b><small>Prototype · v2 redesign</small></div></div>
+    <div><div class="lab">Sign in as</div><div class="roles" id="roles"></div></div>
+    <div><div class="lab">8 modules · jump to flow</div><div class="mods" id="mods"></div></div>
+    <button class="reset" data-a="reset">↺ Reset demo data</button>
+  </aside>
+  <main class="stage" id="stage"></main>
+  <aside class="guide" id="guide"></aside>
+</div>
+<script>
+/* ---------- icons ---------- */
+const IP={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',cart:'M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6M9 20.5h.01M17 20.5h.01',truck:'M2 6h11v10H2zM13 9h4l4 4v3h-8M6 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1',wallet:'M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2zM16 14.5h.01',pause:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8',tag:'M3 12V4h8l10 10-8 8zM7.5 7.5h.01',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3',box:'M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',target:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01',qr:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2',map:'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',pin:'M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21zM12 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',bell:'M6 16V11a6 6 0 1 1 12 0v5l2 2H4zM10 21h4',search:'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',check:'M5 12.5 10 17 19 7',chev:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',plus:'M12 5v14M5 12h14',minus:'M5 12h14',filter:'M3 5h18l-7 8v6l-4 2v-8z',clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',file:'M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6',refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6',x:'M6 6l12 12M18 6 6 18',crate:'M3 7h18v12H3zM3 11h18M7 7v12M12 7v12M17 7v12',sign:'M3 19c3-2 4-8 6-8s0 6 3 6 3-4 5-4 2 3 4 3',phone:'M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',rupee:'M7 4h10M7 8h10M7 4c6 0 6 8 0 8l8 8',scan:'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',more:'M5 12h.01M12 12h.01M19 12h.01',camera:'M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',route:'M6 19a2 2 0 1 0 0-.1M18 7a2 2 0 1 0 0-.1M6 17V9a4 4 0 0 1 4-4h2M18 9v6a4 4 0 0 1-4 4h-2'};
+const ic=(n,s=20,w=1.8)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${IP[n]}"/></svg>`;
+const pIcon=(c)=>{const col={Milk:'#3A6FD8',Curd:'#F07A2A',Beverages:'#2E9E5B',Fresh:'#C98A0B',Ghee:'#D9611A'}[c]||'#888';return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.7" stroke-linejoin="round"><path d="M8 3h8v3l2 3v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V9l2-3z"/><path d="M6 12h12" /><circle cx="12" cy="16" r="1.6" fill="${col}"/></svg>`};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inr2=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+/* ---------- data ---------- */
+const PRODUCTS=[
+ {id:'tm',n:'Toned Milk',sz:'500 ml',p:27,c:'Milk',cr:24},
+ {id:'fc',n:'Full Cream Milk',sz:'500 ml',p:33,c:'Milk',cr:24},
+ {id:'dt',n:'Double Toned Milk',sz:'500 ml',p:25,c:'Milk',cr:24},
+ {id:'cd',n:'Fresh Curd',sz:'400 g',p:35,c:'Curd',cr:20},
+ {id:'bm',n:'Masala Buttermilk',sz:'200 ml',p:12,c:'Beverages',cr:30},
+ {id:'ls',n:'Sweet Lassi',sz:'200 ml',p:20,c:'Beverages',cr:30},
+ {id:'pn',n:'Malai Paneer',sz:'200 g',p:90,c:'Fresh',cr:20},
+ {id:'gh',n:'Cow Ghee',sz:'1 L tin',p:620,c:'Ghee',cr:12}];
+const PM=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+function seed(){return{
+ cart:{},
+ retailers:[
+  {id:'r1',n:'Naresh Y',shop:'Naresh Kirana',area:'Kukatpally',rid:'98765',adv:90,due:0,order:null,last:{tm:48,fc:24,cd:10,bm:30},status:'Out for delivery',crates:3,paused:null},
+  {id:'r2',n:'Ramesh G',shop:'Sri Balaji Stores',area:'KPHB',rid:'98712',adv:0,due:1840,order:{tm:72,dt:24,cd:20},status:'Delivered',crates:4},
+  {id:'r3',n:'Lakshmi P',shop:'Lakshmi Dairy Point',area:'Miyapur',rid:'98733',adv:0,due:960,order:{tm:96,fc:48,bm:60,ls:30},status:'Delivered',crates:6},
+  {id:'r4',n:'Imran S',shop:'Fresh Mart',area:'JNTU',rid:'98741',adv:250,due:0,order:null,last:{tm:48,cd:20,pn:10},status:'Out for delivery',crates:3},
+  {id:'r5',n:'Suresh K',shop:'Suresh General',area:'Nizampet',rid:'98758',adv:0,due:2210,order:{tm:24,fc:24,dt:24},status:'Not started',crates:2},
+  {id:'r6',n:'Pavani M',shop:'Pavani Super Bazar',area:'Bachupally',rid:'98760',adv:0,due:3364,order:null,last:{tm:120,fc:48,cd:40,gh:4},status:'Out for delivery',crates:8},
+  {id:'r7',n:'Kiran D',shop:'KD Milk Centre',area:'Pragathi Ngr',rid:'98777',adv:120,due:0,order:{tm:144,dt:48,bm:30},status:'Delivered',crates:7}],
+ routes:[
+  {id:'TS-01',n:'Miyapur → JP Nagar',van:'TS09 UB 4471',drv:'Ravi K',st:'shipped',stops:6,done:3,ld:48,is:30,rc:22,amt:9653,recv:5120},
+  {id:'TS-02',n:'KPHB → Kukatpally',van:'TS08 HK 2290',drv:'Mahesh B',st:'shipped',stops:7,done:5,ld:52,is:40,rc:31,amt:11240,recv:8800},
+  {id:'TS-03',n:'Nizampet loop',van:'TS07 EX 1185',drv:'Anil R',st:'notstarted',stops:5,done:0,ld:0,is:0,rc:0,amt:7310,recv:0},
+  {id:'TS-04',n:'Bachupally → Pragathi',van:'TS09 UC 0912',drv:'Srinu V',st:'recpending',stops:6,done:6,ld:44,is:44,rc:39,amt:10420,recv:9900},
+  {id:'TS-05',n:'JNTU → Hafeezpet',van:'TS09 UA 7765',drv:'Prasad T',st:'reccomplete',stops:5,done:5,ld:36,is:36,rc:36,amt:8120,recv:8120}],
+ stops:[
+  {rid:'r3',done:true},{rid:'r7',done:true},{rid:'r2',done:true},
+  {rid:'r1',done:false,items:{tm:48,fc:24,cd:10,bm:30}},{rid:'r4',done:false,items:{tm:48,cd:20,pn:10}},{rid:'r6',done:false,items:{tm:120,fc:48,cd:40}}],
+ indent:'draft',
+ ledger:[{d:'May 5',t:'Delivery · INV-20455',a:-1150},{d:'May 5',t:'UPI payment',a:1240},{d:'May 4',t:'Delivery · INV-20398',a:-1190},{d:'May 4',t:'Scheme credit · Buttermilk',a:60},{d:'May 3',t:'Delivery · INV-20341',a:-1120},{d:'May 3',t:'UPI payment',a:1200}],
+ assets:[
+  {id:'VC-1042',t:'Visi-cooler 300L',at:'Naresh Kirana',st:'In use',ut:86,scan:'Today 6:12 AM'},
+  {id:'VC-0977',t:'Visi-cooler 300L',at:'Lakshmi Dairy Point',st:'In use',ut:91,scan:'Today 5:58 AM'},
+  {id:'VC-1103',t:'Deep freezer 200L',at:'Fresh Mart',st:'Maintenance',ut:0,scan:'2 days ago'},
+  {id:'CR-LOT-88',t:'Crates · lot of 120',at:'Route TS-01',st:'In transit',ut:74,scan:'Today 4:40 AM'},
+  {id:'VC-0815',t:'Visi-cooler 150L',at:'Warehouse · Miyapur',st:'Idle',ut:12,scan:'Yesterday'}],
+ beat:[
+  {n:'Naresh Kirana',a:'Kukatpally',km:1.2,st:'pending'},{n:'Sri Balaji Stores',a:'KPHB',km:0.4,st:'done'},{n:'Lakshmi Dairy Point',a:'Miyapur',km:3.1,st:'done'},{n:'Fresh Mart',a:'JNTU',km:2.2,st:'pending'},{n:'Pavani Super Bazar',a:'Bachupally',km:4.8,st:'pending'},{n:'KD Milk Centre',a:'Pragathi Ngr',km:5.5,st:'pending'}],
+ punched:false,points:395,salesQty:450,
+ feed:[{t:'Route TS-05 reconciled · ₹8,120 collected',m:'Delivery',time:'6:40 AM'},{t:'Sri Balaji Stores paid ₹1,840 via UPI',m:'Payments',time:'6:22 AM'}],
+ paid:0,pauseSel:'tom',filters:{notstarted:true,shipped:true,recpending:true,reccomplete:true},stockMode:'cat',sheet:null,payMode:'upi',billMode:'adv',scheduled:false,
+ outlet:{step:0,stock:{tm:6,fc:2,cd:4},ord:{tm:24,cd:10},note:''}
+}}
+let D=JSON.parse(localStorage.getItem('do_state')||'null')||seed();
+const save=()=>{try{localStorage.setItem('do_state',JSON.stringify(D))}catch(e){}};
+const R=()=>D.retailers[0];
+const sumOrder=o=>Object.entries(o||{}).reduce((a,[k,q])=>a+q*PM[k].p,0);
+const qtyOrder=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
+const cratesOf=o=>Object.entries(o||{}).reduce((a,[k,q])=>a+Math.ceil(q/PM[k].cr),0);
+function log(t,m){const d=new Date();D.feed.unshift({t,m,time:d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})});D.feed=D.feed.slice(0,12);save()}
+
+/* ---------- roles & modules ---------- */
+const ROLES=[
+ {id:'retailer',n:'Retailer',sub:'Customer app · Naresh Y',ic:'home',home:'home'},
+ {id:'distributor',n:'Distributor',sub:'Supplier app · Sri Sai Agencies',ic:'truck',home:'home'},
+ {id:'field',n:'Field officer',sub:'Sathya · HSO3',ic:'pin',home:'home'},
+ {id:'agent',n:'Delivery agent',sub:'Ravi K · Route TS-01',ic:'route',home:'trip'},
+ {id:'company',n:'Dairy company',sub:'Company app · Suprabhat',ic:'grid',home:'home'},
+ {id:'web',n:'Company console',sub:'Web · hierarchy & reports',ic:'chart',home:'overview'}];
+const MODS=[
+ {n:'Order management',r:'retailer',s:'catalog',hits:['retailer/catalog','retailer/cart','retailer/placed','distributor/orders','distributor/onbehalf','web/orders']},
+ {n:'Field force',r:'field',s:'home',hits:['field/home','field/beat','field/outlet','web/field']},
+ {n:'Secondary & tertiary sales',r:'distributor',s:'stock',hits:['distributor/stock','retailer/offers','distributor/txns','distributor/crates','distributor/avg']},
+ {n:'Digital payments',r:'retailer',s:'pay',hits:['retailer/pay','retailer/paid','retailer/account','distributor/dues','web/payments']},
+ {n:'Delivery & live tracking',r:'agent',s:'trip',hits:['agent/trip','agent/stop','agent/done','retailer/track','distributor/deliveries','distributor/route']},
+ {n:'Target vs achievement',r:'company',s:'targets',hits:['company/targets','web/targets']},
+ {n:'Reports & analytics',r:'web',s:'overview',hits:['web/overview','web/reports','company/analytics','web/distributors','web/customer']},
+ {n:'Asset tracking',r:'company',s:'assets',hits:['company/assets','company/asset','web/assets']}];
+
+let S={role:'retailer',screen:'home',p:{}};let toastT;
+function go(role,screen,p){if(role!==S.role)D.sheet=null;S={role,screen:screen||ROLES.find(r=>r.id===role).home,p:p||{}};history.replaceState(null,'','#/'+S.role+'/'+S.screen+(S.p.id?'/'+S.p.id:''));render();const b=document.querySelector('.bd,.wmain');if(b)b.scrollTop=0}
+function toast(t){clearTimeout(toastT);document.querySelectorAll('.toast').forEach(e=>e.remove());const host=document.querySelector('.scr')||document.querySelector('.web');if(!host)return;const e=document.createElement('div');e.className='toast';e.textContent=t;host.appendChild(e);toastT=setTimeout(()=>e.remove(),2200)}
+
+/* ---------- charts ---------- */
+function line(vals,{w=300,h=90,c='#F07A2A',dots=true,area=true}={}){const mx=Math.max(...vals)*1.1,mn=Math.min(...vals)*.85;const X=i=>8+i*(w-16)/(vals.length-1),Y=v=>h-10-(v-mn)/(mx-mn)*(h-22);let d='';vals.forEach((v,i)=>{if(!i)d=`M${X(i)},${Y(v)}`;else{const px=X(i-1),py=Y(vals[i-1]),cx=(px+X(i))/2;d+=` C${cx},${py} ${cx},${Y(v)} ${X(i)},${Y(v)}`}});return `<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none">${[0,1,2].map(i=>`<line x1="0" x2="${w}" y1="${12+i*(h-22)/2}" y2="${12+i*(h-22)/2}" stroke="#EEE" stroke-dasharray="3 3"/>`).join('')}${area?`<path d="${d} L${X(vals.length-1)},${h} L${X(0)},${h}Z" fill="${c}" opacity=".08"/>`:''}<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2"/>${dots?vals.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3.2" fill="#fff" stroke="${c}" stroke-width="2"/>`).join(''):''}</svg>`}
+function bars(vals,labels,{h=120,c='#F07A2A',hi=-1}={}){const mx=Math.max(...vals);return `<div style="display:flex;align-items:flex-end;gap:8px;height:${h}px">${vals.map((v,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end"><span style="font-size:10px;color:var(--g2)">${v}</span><i style="width:100%;max-width:26px;height:${v/mx*(h-34)}px;background:${c};opacity:${i===hi?1:.4};border-radius:6px 6px 3px 3px;display:block;transition:height .4s"></i><span style="font-size:10.5px;color:var(--g2)">${labels[i]}</span></div>`).join('')}</div>`}
+function donut(p,c='#F07A2A',s=64){const r=26,C=2*Math.PI*r;return `<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="${r}" stroke="#F0F0F2" stroke-width="8" fill="none"/><circle cx="32" cy="32" r="${r}" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C*p/100} ${C}" transform="rotate(-90 32 32)"/><text x="32" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#1D1E21">${p}%</text></svg>`}
+
+/* ---------- phone shell ---------- */
+const NAVS={
+ retailer:[['home','Home','home'],['catalog','Orders','cart'],['pause','Pause supply','pause'],['offers','Offers','tag'],['account','My account','user']],
+ distributor:[['home','Home','home'],['orders','Orders','cart'],['deliveries','Deliveries','truck'],['dues','Collections','wallet'],['txns','More','more']],
+ field:[['home','Today','chart'],['beat','Beat plan','map'],['attendance','Attendance','clock']],
+ agent:[['trip','Trip','route'],['done','Summary','file']],
+ company:[['home','Home','home'],['assets','Assets','qr'],['targets','Targets','target'],['analytics','Analytics','chart']]};
+const NAVMAP={cart:'catalog',placed:'catalog',track:'home',pay:'home',paid:'home',onbehalf:'orders',stock:'home',route:'deliveries',statement:'txns',crates:'txns',avg:'txns',invoice:'txns',outlet:'beat',stop:'trip',asset:'assets'};
+function phone(v){const navs=NAVS[S.role];const cur=NAVMAP[S.screen]||S.screen;return `<div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span class="isl"></span><span style="display:flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11"><path d="M1 10h2V7H1zM5 10h2V5H5zM9 10h2V3H9zM13 10h2V1h-2z" fill="#111"/></svg><svg width="24" height="11" viewBox="0 0 24 11"><rect x=".5" y=".5" width="20" height="10" rx="3" stroke="#111" fill="none"/><rect x="2" y="2" width="15" height="7" rx="1.5" fill="#111"/></svg></span></div>
+ <div class="hd ${v.or?'or':''}">${v.back?`<button class="ib" data-go="${v.back}">${ic('back')}</button>`:`<svg width="30" height="30" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="${v.or?'#fff':'#FFF2E8'}"/><path d="M10 13h14l-1.4 11.2a2 2 0 0 1-2 1.8h-7.2a2 2 0 0 1-2-1.8L10 13Z" fill="#F07A2A"/><path d="M13.5 13v-1.5a3.5 3.5 0 0 1 7 0V13" stroke="#F07A2A" stroke-width="1.8" fill="none"/><circle cx="17" cy="19" r="2.4" fill="#fff"/></svg>`}<h1>${v.title}</h1>${v.right||`<button class="ib" data-a="notif">${ic('bell')}</button><button class="ib" data-a="search">${ic('search')}</button>`}</div>
+ <div class="bd">${v.body}</div>${v.foot?`<div class="foot">${v.foot}</div>`:''}
+ ${v.nonav?'':`<div class="nav">${navs.map(([s,l,i])=>`<button class="${cur===s?'on':''}" data-go="${S.role}/${s}">${ic(i,22)}<span>${l}</span></button>`).join('')}</div>`}
+ ${D.sheet?sheets[D.sheet]():''}</div></div>`}
+const stepper=(k,q,act='q')=>q?`<div class="stp"><button data-a="${act}" data-k="${k}" data-d="-1">${ic('minus',16,2.2)}</button><b>${q}</b><button data-a="${act}" data-k="${k}" data-d="1">${ic('plus',16,2.2)}</button></div>`:`<button class="add" data-a="${act}" data-k="${k}" data-d="1">Add</button>`;
+const step=(k)=>({tm:6,fc:6,dt:6,cd:5,bm:10,ls:10,pn:5,gh:1}[k]||1);
+
+/* ---------- sheets ---------- */
+const sheets={
+ filter:()=>`<div class="sheet" data-a="closesheet"><div data-stop><div class="row"><b class="t" style="font-size:17px">Filter routes</b><span class="sp"></span><button data-a="closesheet">${ic('x')}</button></div>${[['notstarted','Route not started'],['shipped','Route shipped'],['recpending','Reconciliation pending'],['reccomplete','Reconciliation completed']].map(([k,l])=>`<div class="ck ${D.filters[k]?'on':''}" data-a="flt" data-k="${k}"><i>${ic('check',14,3)}</i>${l}</div>`).join('')}<div class="row" style="margin-top:6px"><button class="btn ln" style="flex:1" data-a="fltclear">Clear filter</button><button class="btn" style="flex:1" data-a="closesheet">Apply filter</button></div></div></div>`,
+ notif:()=>`<div class="sheet" data-a="closesheet"><div data-stop><div class="row"><b class="t" style="font-size:17px">Notifications</b><span class="sp"></span><button data-a="closesheet">${ic('x')}</button></div><div class="list">${D.feed.slice(0,5).map(f=>`<div class="li"><div class="ic" style="width:34px;height:34px">${ic('bell',16)}</div><div><div style="font-size:13.5px">${f.t}</div><div class="s">${f.m} · ${f.time}</div></div></div>`).join('')}</div></div></div>`,
+ scan:()=>`<div class="sheet" data-a="closesheet"><div data-stop style="align-items:center;text-align:center"><b class="t" style="font-size:17px">Scan asset QR</b><div style="width:220px;height:220px;border-radius:18px;background:#111;position:relative;overflow:hidden;display:grid;place-items:center">${ic('qr',90,1.2).replace('currentColor','#555')}<i style="position:absolute;left:16px;right:16px;height:2px;background:var(--o);box-shadow:0 0 12px var(--o);animation:scanl 1.6s ease-in-out infinite alternate"></i></div><style>@keyframes scanl{from{top:20px}to{top:196px}}</style><p class="s">Point at the QR on the cooler door or crate lot tag.</p><button class="btn w" data-a="scandone">Simulate scan · VC-1042</button></div></div>`
+};
+
+/* ---------- RETAILER ---------- */
+const scr={retailer:{},distributor:{},field:{},agent:{},company:{},web:{}};
+function cutoff(){const n=new Date(),c=new Date();c.setHours(21,0,0,0);if(n>c)c.setDate(c.getDate()+1);const ms=c-n,h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+scr.retailer.home=()=>{const r=R();const bal=r.adv-r.due;const ordered=!!r.order;return{title:'Daily Orders',body:`
+ <div class="banner"><span>Festive scheme · this week</span><b>Offer on Ghee</b><span>Flat 8% off on 1 L tins · auto-applied on invoice</span></div>
+ <div class="card row"><div class="ic" style="border-radius:50%">${ic('user')}</div><div><div class="t">${r.n} <span class="pill" style="margin-left:4px">ID ${r.rid}</span></div><div class="s">${r.shop} · ${r.area} · via Sri Sai Agencies</div></div></div>
+ ${r.paused?`<div class="card row" style="background:var(--warnb)"><div class="ic" style="background:#fff;color:var(--warn)">${ic('pause')}</div><div class="sp"><div class="t">Supply paused</div><div class="s">${r.paused}</div></div><button class="btn sm ln" data-a="resume">Resume</button></div>`:
+ `<div class="cut">${ic('clock',22)}<div class="sp"><div style="font-size:12px;opacity:.7">${ordered?'Tomorrow\'s order placed · editable till 9 PM':'Tomorrow\'s 5 AM order closes in'}</div><div class="tm" id="cd">${ordered?inr(sumOrder(r.order))+' · '+cratesOf(r.order)+' crates':cutoff()}</div></div><button class="btn sm" data-go="retailer/${ordered?'cart':'catalog'}">${ordered?'Edit':'Order now'}</button></div>`}
+ <div class="card"><div class="row"><div><div class="k">Total balance <span style="color:var(--g3)">(${bal>=0?'Advance':'Due'})</span></div><div class="v" style="color:${bal>=0?'var(--ink)':'var(--bad)'}">${inr2(Math.abs(bal))}</div><div class="s">Security deposit: ₹0 · Crates with you: ${r.crates}</div></div><span class="sp"></span><button class="btn" data-go="retailer/pay">Pay</button></div></div>
+ <div class="card tap" data-go="retailer/track"><div class="row"><div class="sp"><div class="row" style="gap:8px"><span class="t">Today's delivery</span><span class="pill ${r.status==='Delivered'?'ok':'or'}">${r.status}</span></div><div class="s" style="margin-top:4px">Total items: 4 · Total amount: ${inr(sumOrder(r.last))}<br>Van TS09 UB 4471 · ETA ${r.status==='Delivered'?'—':'6:25 AM'}</div></div>${ic('chev',20)}</div></div>
+ <div class="card tap" data-go="retailer/account"><div class="row"><div class="sp"><span class="t">Month to date</span><div class="s" style="margin-top:4px">May 1 → May 5 · consumed qty 560 pkts</div></div><b style="font-size:17px">${inr(5810)}</b>${ic('chev',20)}</div></div>
+ <div class="grid2"><button class="card row" style="text-align:left" data-a="repeat"><div class="ic" style="width:34px;height:34px">${ic('refresh',18)}</div><div><div class="t" style="font-size:13px">Repeat order</div><div class="s">Same as yesterday</div></div></button><button class="card row" style="text-align:left" data-go="retailer/pause"><div class="ic" style="width:34px;height:34px">${ic('pause',18)}</div><div><div class="t" style="font-size:13px">Pause supply</div><div class="s">Holiday / closed</div></div></button></div>
+ <div class="card tap" data-go="retailer/catalog" style="background:linear-gradient(120deg,#fff 55%,var(--o3));"><div class="row"><div class="sp"><div style="font-family:var(--fd);font-size:20px;font-weight:700;color:var(--o2)">Product catalog</div><div class="s">Milk, curd, ghee, paneer & more · 8 SKUs</div></div>${ic('chev',22)}</div></div>`}};
+scr.retailer.catalog=()=>{const cat=S.p.cat||'All';const cats=['All','Milk','Curd','Beverages','Fresh','Ghee'];const list=PRODUCTS.filter(p=>cat==='All'||p.c===cat);const q=qtyOrder(D.cart),t=sumOrder(D.cart);const ob=S.p.ob;return{title:ob?'Order for '+D.retailers.find(x=>x.id===ob).shop:'Order for tomorrow',back:ob?'distributor/orders':null,body:`
+ ${ob?`<div class="card row" style="background:var(--o3)"><div class="ic" style="background:#fff">${ic('users')}</div><div class="s"><b style="color:var(--ink)">On-behalf order</b><br>Placed by Sri Sai Agencies · retailer gets an SMS to confirm</div></div>`:`<div class="row" style="gap:8px"><span class="pill or">${ic('cal',13)} Tomorrow · 5:00–6:30 AM</span><span class="pill">${ic('clock',13)} Closes 9:00 PM</span></div>`}
+ <div class="chips">${cats.map(c=>`<button class="${c===cat?'on':''}" data-a="cat" data-k="${c}">${c}</button>`).join('')}</div>
+ <div class="card list" style="padding:4px 14px">${list.map(p=>`<div class="li"><div class="prod">${pIcon(p.c)}</div><div class="sp"><div class="t" style="font-size:13.5px">${p.n}</div><div class="s">${p.sz} · ${inr(p.p)}/pkt${D.cart[p.id]?` · <b style="color:var(--o2)">${Math.ceil(D.cart[p.id]/p.cr)} crate${Math.ceil(D.cart[p.id]/p.cr)>1?'s':''}</b>`:''}</div></div>${stepper(p.id,D.cart[p.id])}</div>`).join('')}</div>
+ <p class="s" style="text-align:center">Quantities step in half-crate packs · 1 crate = 24 pkts of milk</p>`,
+ foot:`<button class="btn w" ${q?'':'disabled'} data-go="retailer/cart${ob?'':''}" data-ob="${ob||''}"><span>${q} pkts · ${cratesOf(D.cart)} crates</span><span class="sp"></span><span>${inr(t)} · Review ${ic('chev',16,2.4)}</span></button>`,nonav:!!ob}};
+scr.retailer.cart=()=>{const ob=S.p.ob;const t=sumOrder(D.cart);const r=ob?D.retailers.find(x=>x.id===ob):R();return{title:'Review order',back:'retailer/catalog',nonav:true,body:`
+ <div class="card list" style="padding:4px 14px">${Object.entries(D.cart).map(([k,q])=>`<div class="li"><div class="prod">${pIcon(PM[k].c)}</div><div class="sp"><div class="t" style="font-size:13.5px">${PM[k].n}</div><div class="s">${q} pkts × ${inr(PM[k].p)}</div></div><b>${inr(q*PM[k].p)}</b></div>`).join('')||'<div class="li s">Cart is empty</div>'}</div>
+ <div class="card"><div class="row"><div class="ic">${ic('truck')}</div><div class="sp"><div class="t">Delivery slot</div><div class="s">Tomorrow · 5:00–6:30 AM · ${r.shop}</div></div><span class="pill or">${cratesOf(D.cart)} crates</span></div></div>
+ <div class="sec">Make this a standing order</div>
+ <div class="card row"><div class="sp"><div class="t" style="font-size:13.5px">Repeat daily until I change it</div><div class="s">Skips automatically on paused dates</div></div><button data-a="sched" style="width:46px;height:28px;border-radius:99px;background:${D.scheduled?'var(--o)':'var(--g4)'};position:relative;transition:.2s"><i style="position:absolute;top:3px;left:${D.scheduled?21:3}px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s"></i></button></div>
+ <div class="sec">Billing</div>
+ ${[['adv','Adjust from advance balance',`Available ${inr2(Math.max(0,r.adv-r.due))}`],['post','Add to monthly bill','Postpaid · billed on 1st'],['pay','Pay now','UPI / NEFT / Wallet']].map(([k,a,b])=>`<div class="radio ${D.billMode===k?'on':''}" data-a="bill" data-k="${k}"><span class="dot"></span><div><div class="t" style="font-size:13.5px">${a}</div><div class="s">${b}</div></div></div>`).join('')}
+ <div class="card"><div class="row s"><span>Item total</span><span class="sp"></span><span>${inr(t)}</span></div><div class="row s" style="margin-top:6px"><span>Scheme · Buttermilk 5%</span><span class="sp"></span><span style="color:var(--ok)">−${inr((D.cart.bm||0)*12*.05)}</span></div><div class="row" style="margin-top:10px"><b>To pay</b><span class="sp"></span><b>${inr(t-(D.cart.bm||0)*12*.05)}</b></div></div>`,
+ foot:`<button class="btn w" ${t?'':'disabled'} data-a="place">Place order · ${inr(t-(D.cart.bm||0)*12*.05)}</button>`}};
+scr.retailer.placed=()=>{const ob=S.p.ob;return{title:'Order placed',nonav:true,back:ob?'distributor/orders':'retailer/home',body:`
+ <div class="big-ok"><div class="c">${ic('check',38,2.6)}</div><div style="font-family:var(--fd);font-size:24px;font-weight:700">Order confirmed</div><div class="s">#DO-${S.p.oid||'40921'} · arrives tomorrow 5:00–6:30 AM</div></div>
+ <div class="card"><div class="tl">
+  <div class="dn"><i>${ic('check',12,3)}</i><div><div class="t" style="font-size:13.5px">Order placed</div><div class="s">Now · ${ob?'by distributor on your behalf':'from your app'}</div></div></div>
+  <div class="cu"><i></i><div><div class="t" style="font-size:13.5px">Added to distributor indent</div><div class="s">Sri Sai Agencies consolidates by 10 PM</div></div></div>
+  <div><i></i><div><div class="t" style="font-size:13.5px">Packed at plant · Miyapur</div><div class="s">~2:30 AM</div></div></div>
+  <div><i></i><div><div class="t" style="font-size:13.5px">Out for delivery</div><div class="s">Live tracking opens at dispatch</div></div></div></div></div>
+ ${D.scheduled&&!ob?`<div class="card row" style="background:var(--okb)">${ic('refresh')}<div class="s" style="color:var(--ink)">Standing order is on — it repeats daily until you change it.</div></div>`:''}`,
+ foot:`<button class="btn w ${ob?'':'ln'}" data-go="${ob?'distributor/orders':'retailer/home'}">${ob?'Back to orders':'Back to home'}</button>`}};
+scr.retailer.track=()=>{const r=R();const dl=r.status==='Delivered';return{title:'Track delivery',back:'retailer/home',nonav:true,body:`
+ <div class="map"><svg viewBox="0 0 360 230" width="100%" height="230"><rect width="360" height="230" fill="#EEF0EC"/>
+ <path d="M0 60h360M0 170h360M70 0v230M250 0v230M150 0v230" stroke="#fff" stroke-width="10"/><path d="M0 115 C 100 115, 120 40, 220 60 S 330 150, 360 140" stroke="#fff" stroke-width="14" fill="none"/>
+ <rect x="90" y="80" width="40" height="70" rx="6" fill="#E2E5DF"/><rect x="170" y="90" width="60" height="60" rx="6" fill="#E2E5DF"/><rect x="270" y="20" width="70" height="30" rx="6" fill="#E2E5DF"/><circle cx="300" cy="200" r="26" fill="#DCEBD6"/>
+ <path id="rt" d="M30 170 H150 V115 C 190 70, 230 60, 250 60 V30 H300" stroke="#F07A2A" stroke-width="4" fill="none" stroke-dasharray="1 0" stroke-linecap="round"/>
+ <g transform="translate(300 30)"><circle r="14" fill="#F07A2A" opacity=".2"/><circle r="7" fill="#F07A2A"/><circle r="3" fill="#fff"/></g>
+ ${dl?`<g transform="translate(300 30)"><rect x="-14" y="-10" width="28" height="20" rx="5" fill="#1D1E21"/></g>`:`<g><rect x="-14" y="-10" width="28" height="20" rx="5" fill="#1D1E21"/><path d="M-6 -3h8v6h-8zM2 -1h3l2 2v2h-5" stroke="#fff" stroke-width="1.4" fill="none"/><animateMotion dur="14s" repeatCount="indefinite" keyPoints="0;0.72" keyTimes="0;1" calcMode="linear"><mpath href="#rt"/></animateMotion></g>`}
+ </svg><div style="position:absolute;left:12px;bottom:12px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:var(--sh);font-size:12px"><b style="font-size:15px">${dl?'Delivered 6:18 AM':'ETA 6:25 AM'}</b><br><span class="s">${dl?'Crates & payment recorded':'2 stops away · 1.4 km'}</span></div></div>
+ <div class="card row"><div class="ic" style="border-radius:50%;background:var(--ink);color:#fff">${ic('truck')}</div><div class="sp"><div class="t">Ravi K · TS09 UB 4471</div><div class="s">Route TS-01 · Miyapur → JP Nagar</div></div><button class="btn sm gh" data-a="call">${ic('phone',15)} Call</button></div>
+ <div class="card"><div class="tl">
+  <div class="dn"><i>${ic('check',12,3)}</i><div><div class="t" style="font-size:13.5px">Indent confirmed</div><div class="s">10:02 PM · 4 SKUs · ${cratesOf(r.last)} crates</div></div></div>
+  <div class="dn"><i>${ic('check',12,3)}</i><div><div class="t" style="font-size:13.5px">Dispatched from plant</div><div class="s">3:48 AM · Miyapur plant gate</div></div></div>
+  <div class="${dl?'dn':'cu'}"><i>${dl?ic('check',12,3):''}</i><div><div class="t" style="font-size:13.5px">Out for delivery</div><div class="s">5:10 AM · live GPS on</div></div></div>
+  <div class="${dl?'dn':''}"><i>${dl?ic('check',12,3):''}</i><div><div class="t" style="font-size:13.5px">Delivered & signed</div><div class="s">${dl?'6:18 AM · 3 crates in, 3 crates out':'Digital signature + crate count'}</div></div></div></div></div>
+ ${dl?'':`<p class="s" style="text-align:center">Tip: switch to <b>Delivery agent</b> and complete stop 4 to see this update live.</p>`}`}};
+scr.retailer.pay=()=>{const r=R();const due=Math.max(0,r.due-r.adv);const amt=S.p.amt!=null?S.p.amt:(due||1000);return{title:'Pay',back:'retailer/home',nonav:true,body:`
+ <div class="card" style="text-align:center;padding:20px"><div class="k">${due?'Outstanding due':'Add advance'}</div><div style="font-family:var(--fd);font-size:40px;font-weight:700;letter-spacing:-1px;margin:4px 0">${inr(amt)}</div><div class="chips" style="justify-content:center">${[500,1000,2000,5000].map(a=>`<button class="${a===amt?'on':''}" data-a="amt" data-k="${a}">${inr(a)}</button>`).join('')}</div></div>
+ <div class="sec">Pay with</div>
+ ${[['upi','UPI','PhonePe · GPay · Paytm','phone'],['neft','NEFT / RTGS','Virtual account · auto-reconciled','file'],['wallet','DailyOrders wallet','Balance ₹340','wallet'],['credit','Bank credit line','Tie-up bank liquid fund · ₹15,000 available','rupee']].map(([k,a,b,i])=>`<div class="radio ${D.payMode===k?'on':''}" data-a="pmode" data-k="${k}"><span class="dot"></span><div class="ic" style="width:34px;height:34px">${ic(i,17)}</div><div class="sp"><div class="t" style="font-size:13.5px">${a}</div><div class="s">${b}</div></div></div>`).join('')}
+ ${D.payMode==='credit'?`<div class="card s" style="background:var(--o3);color:var(--ink)">The bank settles the dairy today; you repay within 15 days. A small partial charge applies — shown on the receipt before you confirm.</div>`:''}`,
+ foot:`<button class="btn w" data-a="dopay" data-k="${amt}">Pay ${inr(amt)} securely</button>`}};
+scr.retailer.paid=()=>({title:'Receipt',nonav:true,back:'retailer/home',body:`
+ <div class="big-ok"><div class="c">${ic('check',38,2.6)}</div><div style="font-family:var(--fd);font-size:24px;font-weight:700">${inr(S.p.amt||0)} paid</div><div class="s">Ref UPI/4419·2207 · ${new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</div></div>
+ <div class="card"><div class="row s"><span>Paid to</span><span class="sp"></span><b style="color:var(--ink)">Suprabhat Dairy via Sri Sai Agencies</b></div><div class="row s" style="margin-top:8px"><span>Ledger</span><span class="sp"></span><span class="pill ok">Reconciled instantly</span></div><div class="row s" style="margin-top:8px"><span>New balance</span><span class="sp"></span><b style="color:var(--ink)">${inr2(R().adv-R().due)} ${R().adv-R().due>=0?'advance':'due'}</b></div></div>
+ <button class="btn w ln" data-a="toast" data-k="Receipt PDF shared to WhatsApp">${ic('file',17)} Share receipt</button>`,foot:`<button class="btn w" data-go="retailer/home">Done</button>`});
+scr.retailer.pause=()=>{const r=R();const opts=[['tom','Tomorrow only','Sat, May 6'],['wk','This weekend','Sat 6 – Sun 7 May'],['cus','Custom dates','Pick a range']];return{title:'Pause supply',body:`
+ <div class="card s">Shop closed or on holiday? Pausing stops your standing order and tells your distributor — no calls needed.</div>
+ ${opts.map(([k,a,b])=>`<div class="radio ${D.pauseSel===k?'on':''}" data-a="psel" data-k="${k}"><span class="dot"></span><div><div class="t" style="font-size:13.5px">${a}</div><div class="s">${b}</div></div></div>`).join('')}
+ ${D.pauseSel==='cus'?`<div class="card"><div class="k" style="margin-bottom:8px">May 2019</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12.5px">${['S','M','T','W','T','F','S'].map(d=>`<b class="s">${d}</b>`).join('')}${Array.from({length:31},(_,i)=>`<span style="padding:7px 0;border-radius:8px;${i+1>=8&&i+1<=10?'background:var(--o);color:#fff;font-weight:600':i+1<6?'color:var(--g3)':''}">${i+1}</span>`).join('')}</div></div>`:''}
+ <div class="sec">Reason (optional)</div><div class="chips">${['Shop closed','Festival','Low demand','Other'].map((c,i)=>`<button class="${i===0?'on':''}">${c}</button>`).join('')}</div>
+ ${r.paused?`<div class="card row" style="background:var(--warnb)">${ic('pause')}<span class="s" style="color:var(--ink)">Currently paused: ${r.paused}</span></div>`:''}`,
+ foot:`<button class="btn w" data-a="pause">Pause supply</button>`}};
+scr.retailer.offers=()=>({title:'Offers & schemes',body:`
+ <div class="banner"><span>Valid till 15 May</span><b>Flat 8% on Cow Ghee 1 L</b><span>Auto-applied on invoice · no code</span></div>
+ ${[['Buy 10 crates of milk','Get 1 crate buttermilk free',62,'6.2 / 10 crates this week'],['Monthly slab · ₹25,000','2% cashback to wallet',78,'₹19,540 so far'],['Curd combo','5% off when curd ≥ 20 pkts/day',40,'Avg 10 pkts/day']].map(([a,b,p,c])=>`<div class="card"><div class="row"><div class="ic">${ic('tag')}</div><div class="sp"><div class="t" style="font-size:14px">${a}</div><div class="s">${b}</div></div></div><div class="bar" style="margin-top:12px"><i style="width:${p}%"></i></div><div class="s" style="margin-top:6px">${c}</div></div>`).join('')}`});
+scr.retailer.account=()=>{const r=R();return{title:'My account',body:`
+ <div class="card row"><div class="ic" style="border-radius:50%;width:52px;height:52px">${ic('user',26)}</div><div><div class="t" style="font-size:16px">${r.n}</div><div class="s">${r.shop} · ID ${r.rid}<br>+91 98•••• 4410</div></div></div>
+ <div class="grid2"><div class="card"><div class="k">Balance</div><div class="v" style="font-size:18px">${inr2(r.adv-r.due)}</div></div><div class="card"><div class="k">Crates with you</div><div class="v" style="font-size:18px">${r.crates}</div></div></div>
+ <div class="row"><div class="sec">Ledger · May</div><span class="sp"></span><button class="btn sm gh" data-a="toast" data-k="Statement PDF downloaded">${ic('file',14)} Statement</button></div>
+ <div class="card list" style="padding:2px 14px">${D.ledger.map(l=>`<div class="li"><div class="sp"><div style="font-size:13.5px">${l.t}</div><div class="s">${l.d}</div></div><b style="color:${l.a>0?'var(--ok)':'var(--ink)'}">${l.a>0?'+':'−'}${inr(Math.abs(l.a))}</b></div>`).join('')}</div>`}};
+
+/* ---------- DISTRIBUTOR ---------- */
+const indentTotals=()=>{const t={};D.retailers.forEach(r=>{if(r.order)Object.entries(r.order).forEach(([k,q])=>t[k]=(t[k]||0)+q)});return t};
+scr.distributor.home=()=>{const ord=D.retailers.filter(r=>r.order).length;const dues=D.retailers.reduce((a,r)=>a+Math.max(0,r.due-r.adv),0);const it=indentTotals();return{title:'Supplier',body:`
+ <div class="cut" style="background:${D.indent==='submitted'?'var(--ok)':'var(--ink)'}">${ic('box',22)}<div class="sp"><div style="font-size:12px;opacity:.75">${D.indent==='submitted'?'Indent submitted to plant':'Tomorrow\'s indent · submit by 10 PM'}</div><div class="tm" style="color:#fff">${cratesOf(it)} crates · ${inr(sumOrder(it))}</div></div><button class="btn sm ${D.indent==='submitted'?'ln':''}" data-go="distributor/orders" data-tab="indent">${D.indent==='submitted'?'View':'Review'}</button></div>
+ <div class="tiles" style="display:flex;flex-direction:column;gap:10px">
+ ${[['users','Customers',`Active ${ord}/${D.retailers.length} ordered for tomorrow`,`Today's sale value is ${inr(54900)}`,'distributor/orders'],['truck','Deliveries','48/123 Deliveries','45 delivered · 75 to be delivered · 3 undelivered','distributor/deliveries'],['clock','Dues',`Rs: ${inr2(dues)}`,`${D.retailers.filter(r=>r.due>r.adv).length} dues · 43 cleared`,'distributor/dues'],['box','Stock capture','Closing stock · 6 SKUs','Category / SKU wise · Sept 18','distributor/stock'],['file','Catalog','8 products in your catalog','2 schemes active','distributor/txns'],['chart','Analytics','Sales, Logistics & Payments','Week on week +6.4%','distributor/txns']].map(([i,l,a,b,g])=>`<div class="card tap" data-go="${g}"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:62px"><div class="ic">${ic(i)}</div><span class="ttl">${l}</span></div><div class="sp"><div class="t">${a}</div><div class="s">${b}</div></div>${ic('chev',18)}</div>`).join('')}</div>`}};
+scr.distributor.orders=()=>{const tab=S.p.tab||'ret';const it=indentTotals();return{title:'Orders',body:`
+ <div class="seg"><button class="${tab==='ret'?'on':''}" data-a="tab" data-k="ret">Retailer orders</button><button class="${tab==='indent'?'on':''}" data-a="tab" data-k="indent">Consolidated indent</button></div>
+ ${tab==='ret'?`<div class="row s"><span>${D.retailers.filter(r=>r.order).length} of ${D.retailers.length} ordered for tomorrow</span><span class="sp"></span><span class="pill">${ic('clock',12)} 9 PM cut-off</span></div>
+ <div class="card list" style="padding:2px 14px">${D.retailers.map(r=>`<div class="li"><div class="ic" style="width:36px;height:36px;border-radius:50%;background:${r.order?'var(--okb)':r.paused?'var(--warnb)':'var(--bg)'};color:${r.order?'var(--ok)':r.paused?'var(--warn)':'var(--g2)'}">${ic(r.order?'check':r.paused?'pause':'clock',16)}</div><div class="sp"><div class="t" style="font-size:13.5px">${r.shop}</div><div class="s">${r.area} · ${r.order?qtyOrder(r.order)+' pkts · '+inr(sumOrder(r.order)):r.paused?'Paused · '+r.paused:'Not ordered · usual '+qtyOrder(r.last)+' pkts'}</div></div>${r.order||r.paused?'':`<button class="btn sm gh" data-a="onbehalf" data-k="${r.id}">On behalf</button>`}</div>`).join('')}</div>`
+ :`<div class="card"><div class="row"><div><div class="k">Indent for tomorrow</div><div class="v">${cratesOf(it)} crates</div></div><span class="sp"></span><span class="pill ${D.indent==='submitted'?'ok':'wa'}">${D.indent==='submitted'?'Submitted':'Draft'}</span></div><div class="s" style="margin-top:4px">Auto-built from ${D.retailers.filter(r=>r.order).length} retailer orders · ${inr(sumOrder(it))}</div></div>
+ <div class="card" style="padding:0;overflow:hidden"><table><tr><th>SKU</th><th style="text-align:right">Pkts</th><th style="text-align:right">Crates</th></tr>${Object.entries(it).map(([k,q])=>`<tr><td><b style="font-weight:600">${PM[k].n}</b><div class="s">${PM[k].sz}</div></td><td style="text-align:right">${q}</td><td style="text-align:right">${Math.ceil(q/PM[k].cr)}</td></tr>`).join('')}</table></div>
+ <div class="card row" style="background:var(--o3)"><div class="s" style="color:var(--ink)"><b>Buffer suggestion:</b> +2 crates Toned Milk — Saturday demand is 6% higher on average.</div></div>`}`,
+ foot:tab==='indent'?`<button class="btn w" ${D.indent==='submitted'?'disabled':''} data-a="submitindent">${D.indent==='submitted'?'Submitted to Miyapur plant':'Submit indent to plant'}</button>`:null}};
+scr.distributor.stock=()=>{const m=D.stockMode;const rows=PRODUCTS.slice(0,6).map((p,i)=>({p,cs:[23,14,9,18,31,7][i],ob:[41,33,12,26,38,19][i],as:i%3!==2}));return{title:'Stock capture',back:'distributor/home',or:true,body:`
+ <div class="card" style="padding:10px 12px"><div class="row s"><span>Distributor: <b style="color:var(--ink)">Sri Sai Agencies</b></span><span class="sp"></span><span>Code: 4471</span></div></div>
+ <div class="seg"><button class="${m==='cat'?'on':''}" data-a="smode" data-k="cat">Category wise</button><button class="${m==='sku'?'on':''}" data-a="smode" data-k="sku">SKU wise</button></div>
+ <div class="row" style="justify-content:center;gap:14px;color:var(--o2);font-weight:600;font-size:13px"><button data-a="toast" data-k="Previous day">${ic('back',16)}</button>Sept 18, 2016<button data-a="toast" data-k="Next day">${ic('chev',16)}</button></div>
+ ${m==='cat'?['Milk','Curd','Beverages','Fresh'].map((c,i)=>`<div class="card"><div class="row"><div class="sp"><div class="k">Category</div><div class="t">${c}</div></div><div style="text-align:right"><div class="k">Closing stock</div><div class="t">${[46,18,49,7][i]} <span class="s">${c==='Fresh'?'kg':'Ltrs'}</span></div></div></div><div class="bar" style="margin-top:10px"><i style="width:${[70,45,82,20][i]}%"></i></div><div class="s" style="margin-top:5px">Outlets billed ${[41,33,38,19][i]} · sell-through ${[70,45,82,20][i]}%</div></div>`).join(''):
+ rows.map(r=>`<div class="card"><div class="row"><div class="prod" style="width:38px;height:38px">${pIcon(r.p.c)}</div><div class="sp"><div class="t" style="font-size:13.5px">${r.p.n}</div><div class="s">Category ${r.p.c} · UOM Ltrs</div></div><div style="text-align:right"><div class="k">Closing</div><b>${r.cs}</b></div></div><div class="row s" style="margin-top:8px"><span>Outlets billed <b style="color:var(--ink)">${r.ob}</b></span><span class="sp"></span><span>With asset <b style="color:var(--ink)">${r.as?'Yes':'No'}</b></span></div></div>`).join('')}`}};
+scr.distributor.deliveries=()=>{const lab={notstarted:['Route not started','bad'],shipped:['Route shipped','or'],recpending:['Reconciliation pending','wa'],reccomplete:['Reconciliation completed','ok']};const cnt=k=>D.routes.filter(r=>r.st===k).length;const vis=D.routes.filter(r=>D.filters[r.st]);return{title:'Delivery summary',right:`<button class="ib" data-a="refresh">${ic('refresh')}</button>`,body:`
+ <div class="card"><div class="row s"><span>Sales office: <b style="color:var(--ink)">TS-HSO3</b></span><span class="sp"></span><span>Today</span></div><div class="list" style="margin-top:6px">${Object.keys(lab).map(k=>`<div class="li" style="padding:8px 0"><span class="pill ${lab[k][1]}" style="width:10px;height:10px;padding:0"></span><span class="sp" style="font-size:13px">${lab[k][0]}</span><b>${cnt(k)}</b></div>`).join('')}<div class="li" style="padding:8px 0"><b class="sp">Total</b><b>${D.routes.length}</b></div></div></div>
+ <div class="row"><input class="inp" placeholder="Search by route no. or name" style="padding:9px 12px"><button class="btn ln sm" style="height:40px" data-a="sheet" data-k="filter">${ic('filter',16)}</button></div>
+ ${vis.map(r=>`<div class="card tap" data-go="distributor/route" data-id="${r.id}"><div class="row"><div class="sp"><div class="k">Route ${r.id}</div><div class="t">${r.n}</div></div><div style="text-align:right"><div class="k">Delivered</div><b>${r.done}/${r.stops}</b></div></div><div class="kv" style="margin-top:10px;grid-template-columns:1fr 1fr"><div>Vehicle<b>${r.van}</b></div><div>Driver<b>${r.drv}</b></div></div><div class="row" style="margin-top:10px"><div class="bar sp"><i style="width:${r.done/r.stops*100}%"></i></div><span class="pill ${lab[r.st][1]}">${lab[r.st][0]}</span></div></div>`).join('')||'<p class="s" style="text-align:center">No routes match the filter</p>'}`}};
+scr.distributor.route=()=>{const r=D.routes.find(x=>x.id===S.p.id)||D.routes[0];return{title:'Delivery details',back:'distributor/deliveries',or:true,nonav:true,body:`
+ <div class="card row"><div class="sp"><div class="k">Route ${r.id}</div><div class="t">${r.n}</div></div><span class="pill or">${r.done}/${r.stops} stops</span></div>
+ <div class="grid2"><button class="btn gh" data-a="toast" data-k="Loaded qty saved">Add loaded qty</button><button class="btn gh" data-a="toast" data-k="Leakage recorded: 2 pkts">Add leakage qty</button></div>
+ <div class="card"><div class="t" style="margin-bottom:10px">Delivery details</div><div class="kv">
+ <div>Order qty<b>${(r.amt/27).toFixed(0)}</b></div><div>Invoice qty<b>${(r.amt/27*.98).toFixed(0)}</b></div><div>Delivered qty<b>${(r.amt/27*.98*r.done/r.stops).toFixed(0)}</b></div>
+ <div>Loaded crates<b>${r.ld}</b></div><div>Issued crates<b>${r.is}</b></div><div>Received crates<b>${r.rc}</b></div>
+ <div>Total amount<b>${inr(r.amt)}</b></div><div>Received amt<b>${inr(r.recv)}</b></div><div>Balance<b style="color:var(--bad)">${inr(r.amt-r.recv)}</b></div>
+ <div>Customers<b>${r.stops}</b></div><div>Delivered<b>${r.done}</b></div><div>Start<b>4:52 AM</b></div></div></div>
+ <div class="card"><div class="t" style="margin-bottom:8px">Crate reconciliation</div><div class="row s"><span>Issued ${r.is}</span><span class="sp"></span><span>Received ${r.rc}</span><span class="sp"></span><b style="color:${r.is-r.rc?'var(--warn)':'var(--ok)'}">Gap ${r.is-r.rc}</b></div><div class="bar g" style="margin-top:8px"><i style="width:${r.is?r.rc/r.is*100:0}%"></i></div></div>`,
+ foot:`<button class="btn w" data-a="toast" data-k="Driver ${r.drv} notified">${ic('phone',16)} Contact driver</button>`}};
+scr.distributor.dues=()=>{const list=D.retailers.filter(r=>r.due>r.adv).sort((a,b)=>b.due-a.due);const tot=list.reduce((a,r)=>a+r.due-r.adv,0);return{title:'Collections',body:`
+ <div class="card"><div class="k">Outstanding from retailers</div><div class="v">${inr2(tot)}</div><div class="row s" style="margin-top:6px"><span>${list.length} retailers due</span><span class="sp"></span><span>Collected today <b style="color:var(--ok)">${inr(14630+D.paid)}</b></span></div></div>
+ <div class="card list" style="padding:2px 14px">${list.map(r=>`<div class="li"><div class="sp"><div class="t" style="font-size:13.5px">${r.shop}</div><div class="s">${r.area} · ${r.due>2500?'<span style="color:var(--bad)">Over 7 days</span>':'Current cycle'}</div></div><b>${inr(r.due-r.adv)}</b><button class="btn sm gh" data-a="remind" data-k="${r.id}">Remind</button></div>`).join('')||'<div class="li s">All clear 🎉</div>'}</div>
+ <button class="btn w ln" data-a="toast" data-k="Cash receipt #C-221 recorded">${ic('plus',16)} Record cash collection</button>`}};
+scr.distributor.txns=()=>({title:'Transactions',body:`<div class="card list" style="padding:2px 14px">${[['user','Customer statement','statement'],['crate','Crates reconciliation','crates'],['file','Invoice','invoice'],['chart','Average quantity','avg'],['tag','Schemes','offers'],['wallet','Digital payments','dues']].map(([i,l,g])=>`<div class="li tap" data-go="${g==='offers'?'retailer/offers':'distributor/'+g}"><div class="ic" style="width:34px;height:34px">${ic(i,17)}</div><span class="sp t" style="font-size:14px">${l}</span>${ic('chev',18)}</div>`).join('')}</div>`});
+scr.distributor.statement=()=>({title:'Customers ordered',back:'distributor/txns',or:true,nonav:true,body:`<div class="row s"><b style="color:var(--ink)">Milk · All</b><span class="sp"></span><span>Total customers: ${D.retailers.length}</span></div>${D.retailers.map(r=>`<div class="card"><div class="t" style="font-size:13.5px">${r.shop}</div><div class="kv" style="margin-top:6px"><div>ID<b>${r.rid}</b></div><div>Indent qty<b>${qtyOrder(r.order||r.last)}</b></div><div>Delivered<b>${r.status==='Delivered'?qtyOrder(r.order||r.last):0}</b></div></div></div>`).join('')}`});
+scr.distributor.crates=()=>({title:'Crates reconciliation',back:'distributor/txns',or:true,nonav:true,body:`<div class="card row"><span class="pill or">Dec 2019</span><span class="sp"></span><span class="s">Opening 214 · Closing 236</span></div>${['Dec 18','Dec 17','Dec 16','Dec 15','Dec 14'].map((d,i)=>`<div class="card"><div class="row"><b>${d}, 2019</b><span class="sp"></span><span class="s">Profit center: Hyderabad</span></div><div class="kv" style="margin-top:8px"><div>Issued<b>${[44,40,46,38,42][i]}</b></div><div>Received<b>${[41,40,43,38,39][i]}</b></div><div>Closing<b>${236-i*3}</b></div></div></div>`).join('')}`});
+scr.distributor.invoice=()=>({title:'Invoice',back:'distributor/txns',or:true,nonav:true,body:`${['Dec 18','Dec 17','Dec 16','Dec 15','Dec 14','Dec 13'].map((d,i)=>`<div class="card row"><div class="sp"><b>${d}, 2019</b><div class="s">Bill of supply · ${[12,11,12,10,12,9][i]} SKUs</div></div><b>${inr([52140,49870,51210,47380,50990,44120][i])}</b><button class="ib" data-a="toast" data-k="Invoice PDF downloaded">${ic('file',18)}</button></div>`).join('')}`});
+scr.distributor.avg=()=>({title:'Average quantity',back:'distributor/txns',or:true,nonav:true,body:`<div class="grid2"><div class="card s">From <b style="color:var(--ink)">Aug 1, 2020</b></div><div class="card s">To <b style="color:var(--ink)">Aug 31, 2020</b></div></div><div class="card"><div class="row"><span class="k">Milk · TM 500 ml</span><span class="sp"></span><b>Avg 151.7 Ltrs</b></div><div style="margin-top:12px">${bars([142,155,149,160,171,138,147],['Mo','Tu','We','Th','Fr','Sa','Su'],{hi:4})}</div></div>${['Aug 1','Aug 2','Aug 3','Aug 4','Aug 5'].map((d,i)=>`<div class="card row s"><span style="color:var(--ink)">${d}, 2020</span><span class="sp"></span><b style="color:var(--ink)">${[148,152,155,149,151][i]} Ltrs</b></div>`).join('')}`});
+
+/* ---------- FIELD ---------- */
+scr.field.home=()=>{const tab=S.p.tab||'Distance';const data={Distance:[69,61,73,66,47,61,76],Time:[8,7,9,8,6,7,9],Sales:[62,54,70,58,40,66,72],Points:[14,12,16,13,9,13,17]};return{title:'Field force',body:`
+ <div class="card row" style="border-radius:40px;padding:8px 18px 8px 8px"><div class="ic" style="border-radius:50%;width:54px;height:54px;background:var(--ink);color:#fff;font-weight:700;font-size:18px">S</div><div class="sp"><div class="t" style="font-size:17px">Sathya</div><div class="s">308, Kukatpally, HSO3</div></div><span class="pill ${D.punched?'ok':'wa'}">${D.punched?'On duty':'Not punched'}</span></div>
+ <div class="sec">Month analysis · Mar</div>
+ <div class="card"><div class="grid2" style="gap:14px"><div><div class="t" style="font-weight:500">Distance</div><div class="s">124 Kms</div></div><div><div class="t" style="font-weight:500">Time</div><div class="s">150 Hours</div></div><div><div class="t" style="font-weight:500">Points</div><div class="s">${D.points}</div></div><div><div class="t" style="font-weight:500">Sales</div><div class="s">${D.salesQty} Qty</div></div></div><div class="s" style="margin-top:14px">Sales target</div><div class="row"><div class="bar g sp"><i style="width:${D.salesQty/512*100}%"></i></div><span class="s">${D.salesQty}/512</span></div></div>
+ <div class="chips">${Object.keys(data).map(k=>`<button class="${k===tab?'on':''}" data-a="ftab" data-k="${k}">${k}</button>`).join('')}</div>
+ <div class="card" style="background:var(--ink);color:#fff"><div class="row" style="justify-content:space-between;font-weight:600;margin-bottom:10px"><span>${ic('back',16)}</span>MARCH · week 2<span>${ic('chev',16)}</span></div><div style="--g2:#aaa">${bars(data[tab],['3','4','5','6','7','8','9'],{c:'#F07A2A',hi:6})}</div><p style="font-size:11px;opacity:.6;margin-top:8px">Tap a day to see outlet-wise details</p></div>
+ <button class="btn w" data-go="field/beat">${ic('map',17)} Start today's beat · ${D.beat.filter(b=>b.st!=='done').length} outlets left</button>`}};
+scr.field.beat=()=>({title:"Today's beat plan",body:`
+ <div class="map" style="height:170px"><svg viewBox="0 0 360 170" width="100%" height="170"><rect width="360" height="170" fill="#EEF0EC"/><path d="M0 50h360M0 120h360M90 0v170M230 0v170" stroke="#fff" stroke-width="9"/><path d="M40 140 L90 120 L150 120 L230 90 L230 50 L310 30" stroke="#F07A2A" stroke-width="3" stroke-dasharray="6 5" fill="none"/>${[[40,140],[90,120],[150,120],[230,90],[230,50],[310,30]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><circle r="10" fill="${D.beat[i].st==='done'?'#2E9E5B':'#fff'}" stroke="${D.beat[i].st==='done'?'#2E9E5B':'#F07A2A'}" stroke-width="2.5"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="${D.beat[i].st==='done'?'#fff':'#D9611A'}">${i+1}</text></g>`).join('')}</svg></div>
+ <div class="row s"><span>${D.beat.filter(b=>b.st==='done').length}/${D.beat.length} visited · optimised route 17.2 km</span></div>
+ <div class="card list" style="padding:2px 14px">${D.beat.map((b,i)=>`<div class="li tap" data-go="field/outlet" data-id="${i}"><div class="ic" style="width:32px;height:32px;border-radius:50%;background:${b.st==='done'?'var(--okb)':'var(--o3)'};color:${b.st==='done'?'var(--ok)':'var(--o2)'};font-weight:700;font-size:12px">${b.st==='done'?ic('check',15,2.6):i+1}</div><div class="sp"><div class="t" style="font-size:13.5px">${b.n}</div><div class="s">${b.a} · ${b.km} km</div></div>${b.st==='done'?'<span class="pill ok">Visited</span>':ic('chev',18)}</div>`).join('')}</div>`});
+scr.field.outlet=()=>{const i=+S.p.id||0;const b=D.beat[i];const o=D.outlet;const st=o.step;const steps=['Check in','Stock','Order','Notes'];return{title:b.n,back:'field/beat',nonav:true,body:`
+ <div class="row" style="gap:4px">${steps.map((s,j)=>`<div class="sp" style="text-align:center"><div class="bar"><i style="width:${j<=st?100:0}%"></i></div><div class="s" style="margin-top:5px;${j===st?'color:var(--o2);font-weight:600':''}">${s}</div></div>`).join('')}</div>
+ ${st===0?`<div class="map" style="height:200px"><svg viewBox="0 0 360 200" width="100%" height="200"><rect width="360" height="200" fill="#EEF0EC"/><path d="M0 90h360M170 0v200" stroke="#fff" stroke-width="10"/><circle cx="200" cy="110" r="56" fill="#F07A2A" opacity=".12" stroke="#F07A2A" stroke-dasharray="4 4"/><g transform="translate(200 110)"><path d="M0 -26c-9 0-15 7-15 15 0 11 15 24 15 24s15-13 15-24c0-8-6-15-15-15z" fill="#F07A2A"/><circle cy="-11" r="5" fill="#fff"/></g><circle cx="218" cy="128" r="7" fill="#3A6FD8" stroke="#fff" stroke-width="3"/></svg></div>
+  <div class="card row"><div class="ic" style="background:var(--okb);color:var(--ok)">${ic('pin')}</div><div class="sp"><div class="t">You're 38 m from the outlet</div><div class="s">Inside the 100 m geofence · GPS ±6 m</div></div></div>`:''}
+ ${st===1?`<div class="card s">Count what's on the shelf/cooler. This feeds tertiary sales and the next suggested order.</div><div class="card list" style="padding:2px 14px">${Object.entries(o.stock).map(([k,q])=>`<div class="li"><div class="prod" style="width:38px;height:38px">${pIcon(PM[k].c)}</div><div class="sp"><div class="t" style="font-size:13.5px">${PM[k].n}</div><div class="s">On shelf (pkts)</div></div>${stepper(k,q,'ostk')}</div>`).join('')}</div><div class="card row" style="background:var(--o3)"><div class="ic" style="background:#fff">${ic('qr',18)}</div><div class="sp s" style="color:var(--ink)">Cooler <b>VC-1042</b> scanned · door seal OK · 4°C</div></div>`:''}
+ ${st===2?`<div class="card s">Suggested from stock & last 7 days. Adjust and the order joins the distributor's indent.</div><div class="card list" style="padding:2px 14px">${Object.entries(o.ord).map(([k,q])=>`<div class="li"><div class="prod" style="width:38px;height:38px">${pIcon(PM[k].c)}</div><div class="sp"><div class="t" style="font-size:13.5px">${PM[k].n}</div><div class="s">${inr(PM[k].p)}/pkt · ${Math.ceil(q/PM[k].cr)} crate</div></div>${stepper(k,q,'oord')}</div>`).join('')}</div><div class="card row"><b class="sp">Order value</b><b>${inr(sumOrder(o.ord))}</b></div>`:''}
+ ${st===3?`<div class="sec">Visit notes</div><textarea rows="4" id="note" placeholder="e.g. Asked for paneer 100 g packs; competitor offering 3% margin">${o.note}</textarea><div class="grid2"><button class="card row" data-a="toast" data-k="Photo attached"><div class="ic" style="width:34px;height:34px">${ic('camera',17)}</div><span class="t" style="font-size:13px">Shelf photo</span></button><button class="card row" data-a="toast" data-k="Voice note recorded (0:14)"><div class="ic" style="width:34px;height:34px">${ic('phone',17)}</div><span class="t" style="font-size:13px">Voice note</span></button></div>`:''}`,
+ foot:`<button class="btn w" data-a="ostep" data-k="${i}">${['Check in','Save stock & continue','Place order & continue','Check out · +12 points'][st]}</button>`}};
+scr.field.attendance=()=>({title:'Attendance',body:`<div class="card" style="text-align:center;padding:24px"><div class="s">${new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}</div><div style="font-family:var(--fd);font-size:44px;font-weight:700;letter-spacing:-1px">${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</div><div class="s" style="margin-bottom:16px">Kukatpally HSO3 · geo-verified</div><button class="btn w ${D.punched?'ln':''}" data-a="punch">${D.punched?'Punch out':'Punch in'}</button></div>${['Mon','Tue','Wed','Thu','Fri'].map((d,i)=>`<div class="card row"><b style="width:40px">${d}</b><span class="s sp">8:5${i} AM → 6:1${i} PM</span><span class="pill ok">9h ${10+i*4}m</span></div>`).join('')}`});
+
+/* ---------- AGENT ---------- */
+scr.agent.trip=()=>{const done=D.stops.filter(s=>s.done).length;const next=D.stops.find(s=>!s.done);return{title:'Route TS-01',right:`<span class="pill or" style="margin-right:6px">Live GPS</span>`,body:`
+ <div class="card"><div class="row"><div><div class="k">Miyapur → JP Nagar</div><div class="v">${done}/${D.stops.length} stops</div></div><span class="sp"></span>${donut(Math.round(done/D.stops.length*100))}</div><div class="kv" style="margin-top:10px"><div>Van<b>TS09 UB 4471</b></div><div>Crates loaded<b>48</b></div><div>Collected<b>${inr(5120+D.stops.filter(s=>s.done&&s.paid).reduce((a,s)=>a+s.paid,0))}</b></div></div></div>
+ ${next?`<div class="card tap" data-go="agent/stop" data-id="${D.stops.indexOf(next)}" style="border:2px solid var(--o)"><div class="row"><span class="pill or">Next stop · ${D.stops.indexOf(next)+1}</span><span class="sp"></span><span class="s">1.4 km · 6 min</span></div><div class="t" style="margin-top:8px;font-size:16px">${D.retailers.find(r=>r.id===next.rid).shop}</div><div class="s">${D.retailers.find(r=>r.id===next.rid).area} · ${qtyOrder(next.items)} pkts · ${cratesOf(next.items)} crates</div><div class="row" style="margin-top:12px"><button class="btn sm ln" data-a="toast" data-k="Opening navigation…">${ic('map',15)} Navigate</button><span class="sp"></span><span class="btn sm">Start delivery ${ic('chev',15,2.4)}</span></div></div>`:`<div class="card row" style="background:var(--okb)">${ic('check')}<div class="sp t">All stops delivered</div><button class="btn sm" data-go="agent/done">End trip</button></div>`}
+ <div class="card list" style="padding:2px 14px">${D.stops.map((s,i)=>{const r=D.retailers.find(x=>x.id===s.rid);return `<div class="li ${s.done?'':'tap'}" ${s.done?'':`data-go="agent/stop" data-id="${i}"`}><div class="ic" style="width:30px;height:30px;border-radius:50%;font-size:12px;font-weight:700;background:${s.done?'var(--okb)':'var(--bg)'};color:${s.done?'var(--ok)':'var(--g2)'}">${s.done?ic('check',14,2.6):i+1}</div><div class="sp"><div style="font-size:13.5px;font-weight:600">${r.shop}</div><div class="s">${r.area}</div></div>${s.done?'<span class="pill ok">Delivered</span>':''}</div>`}).join('')}</div>`}};
+scr.agent.stop=()=>{const i=+S.p.id;const s=D.stops[i];const r=D.retailers.find(x=>x.id===s.rid);s.cin=s.cin??cratesOf(s.items);s.cout=s.cout??r.crates;s.pm=s.pm||'upi';return{title:'Stop '+(i+1)+' · '+r.shop,back:'agent/trip',nonav:true,body:`
+ <div class="card list" style="padding:2px 14px">${Object.entries(s.items).map(([k,q])=>`<div class="li"><div class="prod" style="width:36px;height:36px">${pIcon(PM[k].c)}</div><div class="sp"><div style="font-size:13.5px;font-weight:600">${PM[k].n}</div><div class="s">Ordered ${q}</div></div>${stepper(k,q,'dq')}</div>`).join('')}</div>
+ <div class="card"><div class="t" style="margin-bottom:8px">Crates</div><div class="row"><span class="sp s">Issued (full)</span>${stepper('cin',s.cin,'cr')}</div><div class="row" style="margin-top:8px"><span class="sp s">Collected (empty)</span>${stepper('cout',s.cout,'cr')}</div></div>
+ <div class="card"><div class="row"><span class="t sp">Collect payment</span><b>${inr(sumOrder(s.items))}</b></div><div class="seg" style="margin-top:10px">${[['cash','Cash'],['upi','UPI QR'],['later','On account']].map(([k,l])=>`<button class="${s.pm===k?'on':''}" data-a="spm" data-k="${k}">${l}</button>`).join('')}</div></div>
+ <div class="card"><div class="row"><span class="t sp">Retailer signature</span><button class="s" data-a="clrsig" style="color:var(--o2);font-weight:600">Clear</button></div><canvas class="sig" id="sig" width="640" height="220" style="margin-top:8px"></canvas></div>`,
+ foot:`<button class="btn w" data-a="deliver" data-k="${i}">${ic('check',17,2.4)} Confirm delivery</button>`}};
+scr.agent.done=()=>{const left=D.stops.filter(s=>!s.done).length;return{title:'Trip summary',body:`<div class="card"><div class="kv"><div>Stops<b>${D.stops.length-left}/${D.stops.length}</b></div><div>Crates issued<b>${30+D.stops.filter(s=>s.done&&s.cin).reduce((a,s)=>a+s.cin,0)}</b></div><div>Crates back<b>${22+D.stops.filter(s=>s.done&&s.cout).reduce((a,s)=>a+s.cout,0)}</b></div><div>Cash<b>₹1,240</b></div><div>UPI<b>${inr(3880+D.stops.filter(s=>s.done&&s.paid).reduce((a,s)=>a+s.paid,0))}</b></div><div>Leakage<b>2 pkts</b></div></div></div>${left?`<div class="card row" style="background:var(--warnb)">${ic('clock')}<span class="s" style="color:var(--ink)">${left} stops pending — finish them to close the trip.</span></div>`:`<button class="btn w" data-a="endtrip">Submit for reconciliation</button>`}`}};
+
+/* ---------- COMPANY (mobile) ---------- */
+scr.company.home=()=>({title:'Company',body:`
+ ${D.indent==='submitted'?`<div class="card row" style="border:2px solid var(--o)"><div class="ic">${ic('box')}</div><div class="sp"><div class="t">New indent · Sri Sai Agencies</div><div class="s">${cratesOf(indentTotals())} crates · ${inr(sumOrder(indentTotals()))} · for tomorrow</div></div><button class="btn sm" data-a="toast" data-k="Indent approved → production plan">Approve</button></div>`:''}
+ <div class="tiles" style="display:flex;flex-direction:column;gap:10px">${[['users','Customers','Active 123/119 today',"Today's sale value is ₹5,49,000",'company/analytics'],['truck','Deliveries','48/123 Deliveries','45 delivered · 75 to be delivered','company/analytics'],['clock','Dues','Rs: 8,374.00','80 dues · 43 cleared','company/analytics'],['chart','Analytics','Sales, Logistics & Payments','Region · area · hierarchy','company/analytics'],['qr','Asset tracking','Asset allocation and monitoring',`${D.assets.length} tagged · 1 in maintenance`,'company/assets'],['target','Target vs achievement','May · 78% of volume target','SKU, region & hierarchy','company/targets']].map(([i,l,a,b,g])=>`<div class="card tap" data-go="${g}"><div style="display:flex;flex-direction:column;align-items:center;gap:4px;width:70px"><div class="ic">${ic(i)}</div><span class="ttl" style="text-align:center">${l}</span></div><div class="sp"><div class="t">${a}</div><div class="s">${b}</div></div>${ic('chev',18)}</div>`).join('')}</div>`});
+scr.company.assets=()=>({title:'Asset tracking',right:`<button class="ib" data-a="sheet" data-k="scan">${ic('scan')}</button>`,body:`
+ <div class="grid2"><div class="card"><div class="k">Crates in market</div><div class="v">18,420</div><div class="s" style="color:var(--warn)">212 overdue &gt; 3 days</div></div><div class="card"><div class="k">Coolers deployed</div><div class="v">1,136</div><div class="s">Avg utilisation 71%</div></div></div>
+ <button class="btn w gh" data-a="sheet" data-k="scan">${ic('scan',17)} Scan QR / RFID / barcode</button>
+ <div class="card list" style="padding:2px 14px">${D.assets.map(a=>`<div class="li tap" data-go="company/asset" data-id="${a.id}"><div class="ic" style="width:36px;height:36px">${ic(a.id.startsWith('CR')?'crate':'box',17)}</div><div class="sp"><div style="font-size:13.5px;font-weight:600">${a.id} · ${a.t}</div><div class="s">${a.at} · ${a.scan}</div></div><span class="pill ${a.st==='In use'?'ok':a.st==='Maintenance'?'bad':a.st==='Idle'?'wa':'or'}">${a.st}</span></div>`).join('')}</div>`});
+scr.company.asset=()=>{const a=D.assets.find(x=>x.id===S.p.id)||D.assets[0];return{title:a.id,back:'company/assets',nonav:true,body:`
+ <div class="card row"><div class="ic" style="width:52px;height:52px">${ic('box',26)}</div><div class="sp"><div class="t">${a.t}</div><div class="s">${a.at}</div></div>${donut(a.ut,a.ut>60?'#2E9E5B':'#F07A2A')}</div>
+ <div class="card"><div class="t" style="margin-bottom:12px">Lifecycle</div><div class="tl">${[['Sourced','Jan 2018 · PO-7781 · Vendor: Frigoglass'],['Deployed','Mar 2018 · agreement signed'],['In use','Last scan '+a.scan+' · 4°C'],['Maintenance','AMC till Mar 2020'],['End of life','Est. 2025']].map(([t,s],j)=>`<div class="${j<2||(j===2&&a.st==='In use')?'dn':j===3&&a.st==='Maintenance'?'cu':''}"><i>${j<2||(j===2&&a.st==='In use')?ic('check',12,3):''}</i><div><div class="t" style="font-size:13.5px">${t}</div><div class="s">${s}</div></div></div>`).join('')}</div></div>
+ <div class="card"><div class="t">Utilisation · last 7 days</div>${line([62,70,74,81,86,84,a.ut||10],{h:80})}</div>`,foot:`<button class="btn w ln" data-a="toast" data-k="Service ticket SR-552 raised">Raise service ticket</button>`}};
+scr.company.targets=()=>({title:'Target vs achievement',body:`
+ <div class="card row"><div class="sp"><div class="k">May · volume</div><div class="v">3.9 L / 5 L ltrs</div><div class="s">Day 23 of 31 · on pace for 101%</div></div>${donut(78)}</div>
+ <div class="seg"><button class="on">SKU wise</button><button data-a="toast" data-k="Volume view">Volume</button><button data-a="toast" data-k="Value view">Value</button></div>
+ <div class="card">${PRODUCTS.slice(0,6).map((p,i)=>{const v=[84,71,92,63,58,49][i];return `<div style="margin:6px 0 12px"><div class="row s"><span style="color:var(--ink);font-weight:600">${p.n}</span><span class="sp"></span><span>${v}%</span></div><div class="bar ${v>=80?'g':''}" style="margin-top:5px"><i style="width:${v}%"></i></div></div>`}).join('')}</div>
+ <div class="sec">Top performers</div><div class="card list" style="padding:2px 14px">${[['Sri Sai Agencies','Kukatpally',112],['Venkata Traders','Ameerpet',104],['Sathya · FO','HSO3',96]].map(([a,b,c],i)=>`<div class="li"><b style="width:22px;color:var(--o2)">#${i+1}</b><div class="sp"><div style="font-size:13.5px;font-weight:600">${a}</div><div class="s">${b}</div></div><span class="pill ok">${c}%</span></div>`).join('')}</div>`});
+scr.company.analytics=()=>({title:'Analytics',body:`<div class="chips"><button class="on">Today</button><button>Week</button><button>Month</button></div>${[['Sales',[42,48,45,53,61,57,64],'₹5.49 L','+6.4%'],['Collections',[38,44,47,45,50,49,55],'₹4.82 L','+3.1%'],['Coverage',[71,78,80,77,81,79,84],'84% outlets','+5 pts']].map(([t,d,v,c])=>`<div class="card"><div class="row"><span class="t sp">${t}</span><b>${v}</b><span class="pill ok">${c}</span></div>${line(d,{h:80})}</div>`).join('')}`});
+
+/* ---------- WEB CONSOLE ---------- */
+const WNAV=[['overview','Overview','grid'],['orders','Orders & indents','cart'],['distributors','Distributors','users'],['field','Field force','pin'],['payments','Payments','wallet'],['targets','Targets','target'],['assets','Assets','qr'],['reports','Reports','chart']];
+function web(v){return `<div class="web"><div class="wbar"><i></i><i></i><i></i><span class="url">🔒 suprabhat.dailyorders.in/console/${S.screen}</span></div><div class="wb"><nav class="wside"><div class="lg"><svg width="26" height="26" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#F07A2A"/><path d="M10 13h14l-1.4 11.2a2 2 0 0 1-2 1.8h-7.2a2 2 0 0 1-2-1.8L10 13Z" fill="#fff"/><circle cx="17" cy="19" r="2.4" fill="#F07A2A"/></svg>DailyOrders</div>${WNAV.map(([s,l,i])=>`<button class="${(S.screen===s||(s==='distributors'&&S.screen==='customer'))?'on':''}" data-go="web/${s}">${ic(i,17)}${l}</button>`).join('')}<div style="margin-top:auto;padding:12px 10px;font-size:12px;color:var(--g2)">Suprabhat Dairy<br><b style="color:var(--ink)">Sales Head · Admin</b></div></nav><div class="wmain"><div class="wtop"><h2>${v.title}</h2><span class="sel">Region: Hyderabad West ${ic('chev',13)}</span><span class="sel">Area: Kukatpally ${ic('chev',13)}</span><span class="sel">${ic('back',13)} Nov 14, 2019 ${ic('chev',13)}</span><button style="color:var(--o2);font-size:12.5px;font-weight:600">View today's</button></div><div class="wcon">${v.body}</div></div></div></div>`}
+const H=[['Suppliers',12,'40,000','45,000'],['Super Super Stockist',43,'2,10,000','2,40,000'],['Super Stockist',123,'4,60,000','5,10,000'],['Distributors',230,'6,20,000','6,90,000'],['Wholesalers',890,'3,10,000','3,45,000'],['Retailers',1201,'4,80,000','5,49,000'],['Consumers','56,890','—','—'],['Field officers',64,'—','—']];
+scr.web.overview=()=>({title:'Overview',body:`
+ <div class="hgrid">${H.map(([n,c,col,sal],i)=>`<div class="card ${i===3||i===5?'tap':''}" ${i===3?'data-go="web/distributors"':i===5?'data-go="web/customer"':''}><div class="k" style="white-space:nowrap">${n}</div><b style="font-size:24px;letter-spacing:-.5px;display:block;margin:2px 0 6px">${c}</b><div class="s">Collections ₹${col}<br>Sales total ₹${sal}</div></div>`).join('')}</div>
+ <div class="cgrid">${[['Sales',[42,38,46,44,58,51,50,46],'#F07A2A'],['Collections',[30,44,45,40,40,44,41,44],'#D9611A'],['Coverage',[20,46,46,42,45,45,40,47],'#3A3C41']].map(([t,d,c])=>`<div class="card"><div class="row"><b class="sp">${t}</b><span class="pill ok">+${(Math.random()*6+1).toFixed(1)}%</span></div>${line(d,{h:120,c})}<div class="row s" style="justify-content:space-between">${['Nov 7','8','9','10','11','12','13','14'].map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')}</div>
+ <div class="cgrid" style="grid-template-columns:2fr 1fr"><div class="card"><div class="row"><b class="sp">Hierarchy flow · today</b><span class="s">litres</span></div><div style="display:flex;align-items:center;gap:6px;margin-top:14px">${[['Plant','3.4 L'],['SSS','3.1 L'],['SS','2.9 L'],['Distributors','2.8 L'],['Retailers','2.7 L'],['Consumers','2.6 L']].map(([a,b],i)=>`<div style="flex:1;text-align:center"><div style="height:${80-i*7}px;background:linear-gradient(180deg,var(--o),var(--o2));opacity:${1-i*.11};border-radius:8px;margin-bottom:6px"></div><b style="font-size:12px">${a}</b><div class="s">${b}</div></div>${i<5?ic('chev',14):''}`).join('')}</div></div>
+ <div class="card"><b>Live activity</b><div class="feed" style="margin-top:10px">${D.feed.slice(0,4).map(f=>`<div>${f.t}<small>${f.m} · ${f.time}</small></div>`).join('')}</div></div></div>`});
+scr.web.distributors=()=>({title:'Distributors',body:`
+ <div class="crumbs"><button data-go="web/overview">Overview</button>›<span>Distributors</span><span class="pill" style="margin-left:6px">Level 4</span></div>
+ <div class="card" style="display:grid;grid-template-columns:220px 1fr 1fr;gap:20px;align-items:center"><div><div class="row"><b class="sp">Distributors</b><b>230</b></div><div class="s" style="margin-top:6px">Collections ₹6,20,000<br>Sales total ₹6,90,000</div></div><div><b style="font-size:13px">Sales</b>${line([40,30,42,38,56,48,46,40],{h:80,c:'#3A6FD8'})}</div><div><b style="font-size:13px">Collections</b>${line([30,26,40,36,52,44,44,36],{h:80,c:'#3A6FD8'})}</div></div>
+ <div class="card" style="padding:0;overflow:hidden"><div style="padding:14px 16px"><b>List of 230 Distributors</b> <span class="s">under Hyderabad West · Kukatpally</span></div><table><tr><th>Distributor name</th><th>No. of retailers</th><th>Sale / day</th><th>Collection / day</th><th>Joined</th><th>Status</th><th></th></tr>${[['Sri Sai Agencies',D.retailers.length+116,'₹54,900','₹48,300','Jan 28, 2016','Active'],['Venkata Traders',98,'₹46,200','₹44,100','Mar 3, 2016','Active'],['Ganesh Distributors',87,'₹39,800','₹31,950','Jun 12, 2017','Active'],['Annapurna Milk Agency',72,'₹33,100','₹29,400','Aug 9, 2017','Overdue'],['Sai Krishna Enterprises',64,'₹28,600','₹28,600','Feb 2, 2018','Active']].map((r,i)=>`<tr class="tap" data-go="web/customer"><td><b style="font-weight:600">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="pill ${r[5]==='Active'?'ok':'bad'}">${r[5]}</span></td><td><button class="btn sm ln">View details</button></td></tr>`).join('')}</table></div>`});
+scr.web.customer=()=>{const r=R();return{title:'Particular customer',body:`
+ <div class="crumbs"><button data-go="web/overview">Overview</button>›<button data-go="web/distributors">Distributors</button>›<span>Sri Sai Agencies</span>›<b style="color:var(--ink)">${r.shop}</b></div>
+ <div class="cgrid"><div class="card"><div class="row"><div class="ic" style="border-radius:50%">${ic('user')}</div><div><b>${r.shop}</b><div class="s">${r.n} · ID ${r.rid} · ${r.area}</div></div></div><div class="kv" style="margin-top:14px;grid-template-columns:1fr 1fr"><div>Balance<b>${inr2(r.adv-r.due)}</b></div><div>Crates held<b>${r.crates}</b></div><div>Tomorrow<b>${r.order?inr(sumOrder(r.order)):r.paused?'Paused':'Not ordered'}</b></div><div>Asset<b>VC-1042 · 86%</b></div></div></div>
+ <div class="card"><b style="font-size:13px">Sales · 8 days</b>${line([1050,1120,1090,1180,1150,1190,1240,1210],{h:110})}</div><div class="card"><b style="font-size:13px">Collections · 8 days</b>${line([1000,1150,1100,1150,1200,1150,1240,1200],{h:110,c:'#2E9E5B'})}</div></div>
+ <div class="card" style="padding:0;overflow:hidden"><div style="padding:14px 16px"><b>Ledger</b></div><table><tr><th>Date</th><th>Entry</th><th style="text-align:right">Amount</th><th>Reconciled</th></tr>${D.ledger.map(l=>`<tr><td>${l.d}</td><td>${l.t}</td><td style="text-align:right;color:${l.a>0?'var(--ok)':'inherit'}">${l.a>0?'+':'−'}${inr(Math.abs(l.a))}</td><td><span class="pill ok">Yes</span></td></tr>`).join('')}</table></div>`}};
+scr.web.orders=()=>({title:'Orders & indents',body:`<div class="hgrid">${[['Indents received','184 / 230'],['Crates planned','9,412'],['On-behalf orders','312'],['Paused outlets','27']].map(([a,b])=>`<div class="card"><div class="k">${a}</div><div class="v">${b}</div></div>`).join('')}</div><div class="card" style="padding:0;overflow:hidden"><table><tr><th>Distributor</th><th>Retailers ordered</th><th>Crates</th><th>Value</th><th>Submitted</th><th>Status</th><th></th></tr>${[['Sri Sai Agencies',`${D.retailers.filter(r=>r.order).length+112}/123`,cratesOf(indentTotals())+260,inr(sumOrder(indentTotals())+52000),D.indent==='submitted'?'Just now':'—',D.indent==='submitted'?'Submitted':'Draft'],['Venkata Traders','96/98',241,'₹46,850','9:41 PM','Approved'],['Ganesh Distributors','80/87',198,'₹38,220','9:55 PM','Approved'],['Annapurna Milk Agency','61/72',150,'₹31,400','—','Draft']].map(r=>`<tr><td><b style="font-weight:600">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td><span class="pill ${r[5]==='Approved'?'ok':r[5]==='Submitted'?'or':'wa'}">${r[5]}</span></td><td>${r[5]==='Submitted'?'<button class="btn sm" data-a="toast" data-k="Approved → production plan">Approve</button>':''}</td></tr>`).join('')}</table></div>`});
+scr.web.field=()=>({title:'Field force',body:`<div class="hgrid">${[['On duty','58 / 64'],['Outlets covered','1,034'],['Distance today','1,912 km'],['Orders captured','412']].map(([a,b])=>`<div class="card"><div class="k">${a}</div><div class="v">${b}</div></div>`).join('')}</div><div class="card" style="padding:0;overflow:hidden"><table><tr><th>Executive</th><th>Beat</th><th>Time worked</th><th>Distance</th><th>Outlets</th><th>Orders</th><th>Target</th></tr>${[['Sathya','HSO3 · Kukatpally','150 h','124 km',D.points,D.salesQty,Math.round(D.salesQty/512*100)],['Pradeep','HSO1 · Ameerpet','142 h','131 km',372,430,90],['Swathi','HSO2 · SR Nagar','148 h','98 km',401,468,97],['Rahul','HSO5 · Miyapur','121 h','140 km',298,322,68]].map(r=>`<tr><td><b style="font-weight:600">${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td style="width:160px"><div class="row"><div class="bar ${r[6]>=90?'g':''} sp"><i style="width:${Math.min(100,r[6])}%"></i></div><span class="s">${r[6]}%</span></div></td></tr>`).join('')}</table></div>`});
+scr.web.payments=()=>({title:'Payments & reconciliation',body:`<div class="hgrid">${[['Collected today',inr(482000+D.paid)],['Auto-reconciled','97.8%'],['Bank credit line used','₹1,84,000'],['Exceptions','6']].map(([a,b])=>`<div class="card"><div class="k">${a}</div><div class="v">${b}</div></div>`).join('')}</div><div class="cgrid" style="grid-template-columns:1fr 2fr"><div class="card"><b>By mode</b>${[['UPI',54],['NEFT / RTGS',21],['Cash (agent)',13],['Wallet',7],['Bank credit',5]].map(([a,b])=>`<div style="margin-top:12px"><div class="row s"><span style="color:var(--ink)">${a}</span><span class="sp"></span>${b}%</div><div class="bar" style="margin-top:4px"><i style="width:${b}%"></i></div></div>`).join('')}</div><div class="card" style="padding:0;overflow:hidden"><table><tr><th>Time</th><th>From</th><th>Mode</th><th style="text-align:right">Amount</th><th>Status</th></tr>${[[new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}),'Naresh Kirana','UPI',D.paid||1000,'Reconciled'],['6:22 AM','Sri Balaji Stores','UPI',1840,'Reconciled'],['6:05 AM','Route TS-05 · cash','Cash',2310,'Reconciled'],['5:48 AM','Venkata Traders','NEFT',44100,'Reconciled'],['Yesterday','Annapurna Milk Agency','Bank credit',15000,'Exception']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td style="text-align:right">${inr(r[3])}</td><td><span class="pill ${r[4]==='Reconciled'?'ok':'bad'}">${r[4]}</span></td></tr>`).join('')}</table></div></div>`});
+scr.web.targets=()=>({title:'Target vs achievement',body:`<div class="cgrid">${[['Volume','3.9 L / 5 L',78],['Value','₹1.52 Cr / ₹1.9 Cr',80],['Outlet coverage','1,034 / 1,201',86]].map(([a,b,c])=>`<div class="card row"><div class="sp"><div class="k">${a}</div><div class="v" style="font-size:18px">${b}</div><div class="s">May · day 23/31</div></div>${donut(c)}</div>`).join('')}</div><div class="card" style="padding:0;overflow:hidden"><div style="padding:14px 16px"><b>Hierarchy consolidation</b> <span class="s">targets roll up from retailer → distributor → SS → region</span></div><table><tr><th>Level</th><th>Name</th><th>Target</th><th>Achieved</th><th style="width:220px">Progress</th><th>Rank</th></tr>${[['Region','Hyderabad West','1.8 L ltrs','1.46 L',81,2],['Super stockist','Kukatpally SS','62,000','51,400',83,1],['Distributor','Sri Sai Agencies','18,000','20,160',112,1],['Distributor','Annapurna Milk Agency','14,000','8,820',63,41],['Field officer','Sathya · HSO3','512 qty',D.salesQty,Math.round(D.salesQty/512*100),3]].map(r=>`<tr><td><span class="pill">${r[0]}</span></td><td><b style="font-weight:600">${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td><td><div class="row"><div class="bar ${r[4]>=90?'g':''} sp"><i style="width:${Math.min(100,r[4])}%"></i></div><span class="s">${r[4]}%</span></div></td><td>#${r[5]}</td></tr>`).join('')}</table></div>`});
+scr.web.assets=()=>({title:'Asset tracking',body:`<div class="hgrid">${[['Crates in market','18,420'],['Overdue crates','212'],['Coolers deployed','1,136'],['Under maintenance','23']].map(([a,b])=>`<div class="card"><div class="k">${a}</div><div class="v">${b}</div></div>`).join('')}</div><div class="card" style="padding:0;overflow:hidden"><table><tr><th>Asset ID</th><th>Type</th><th>Location</th><th>Last scan</th><th style="width:180px">Utilisation</th><th>Status</th></tr>${D.assets.map(a=>`<tr><td><b style="font-weight:600">${a.id}</b></td><td>${a.t}</td><td>${a.at}</td><td>${a.scan}</td><td><div class="row"><div class="bar sp"><i style="width:${a.ut}%"></i></div><span class="s">${a.ut}%</span></div></td><td><span class="pill ${a.st==='In use'?'ok':a.st==='Maintenance'?'bad':a.st==='Idle'?'wa':'or'}">${a.st}</span></td></tr>`).join('')}</table></div>`});
+scr.web.reports=()=>{const wards=['Kukatpally','KPHB','Miyapur','Nizampet','Bachupally','JNTU','Pragathi Ngr','Hafeezpet'];return{title:'Reports & analytics',body:`<div class="card"><div class="row"><b class="sp">Sales heat map · ward × day</b><span class="s">litres sold · darker = higher</span></div><div class="heat" style="margin-top:14px"><span></span>${Array.from({length:14},(_,i)=>`<span class="s" style="text-align:center">${i+1}</span>`).join('')}${wards.map((w,wi)=>`<span style="font-size:12px">${w}</span>${Array.from({length:14},(_,d)=>{const v=(Math.sin(wi*1.7+d*.6)+1)/2*.75+.15+(d%7>4?.1:0);return `<i title="${w} · day ${d+1}" style="background:rgba(240,122,42,${Math.min(1,v).toFixed(2)})"></i>`}).join('')}`).join('')}</div></div><div class="cgrid">${[['Pre-built reports','100+','Sales, logistics, payments, assets'],['Scheduled to email','38','Daily 7 AM digest to 14 managers'],['AI demand forecast','±4.2%','Next-day indent error, 30-day avg']].map(([a,b,c])=>`<div class="card"><div class="k">${a}</div><div class="v">${b}</div><div class="s">${c}</div></div>`).join('')}</div><div class="card list" style="padding:2px 16px">${['Daily sales register · SKU × outlet','Route-wise delivery & crate reconciliation','Collection ageing (0–7 / 8–15 / 15+ days)','Scheme utilisation & cost','Ward / village census coverage mapping','Field force productivity'].map(t=>`<div class="li"><div class="ic" style="width:32px;height:32px">${ic('file',16)}</div><span class="sp">${t}</span><button class="btn sm ln" data-a="toast" data-k="Exported to Excel">Export</button></div>`).join('')}</div>`}};
+
+/* ---------- guide ---------- */
+const G={
+ retailer:['Order milk for tomorrow',`The retailer's day starts with one question: <i>is tomorrow's order in?</i> The cut-off timer, balance and today's delivery sit at the top.`,[['Tap <button data-go="retailer/catalog">Order now</button>, add a few SKUs, review and place'],['Open <button data-go="retailer/pay">Pay</button> and pay by UPI or the bank credit line'],['<button data-go="retailer/track">Track today\'s delivery</button> live on the map'],['<button data-go="retailer/pause">Pause supply</button> for a holiday'],['Switch to <b>Distributor</b>: your order is already in the indent']]],
+ distributor:['Run the morning & the indent',`The distributor's three jobs: get tomorrow's indent right, get today's crates and money back, chase dues.`,[['Open <button data-go="distributor/orders">Orders</button> and place an order <b>on behalf</b> of a retailer'],['Review the <b>Consolidated indent</b> and submit to the plant'],['<button data-go="distributor/deliveries">Delivery summary</button> → use the filter dialog → open a route'],['<button data-go="distributor/stock">Stock capture</button>: toggle Category / SKU wise'],['<button data-go="distributor/dues">Collections</button>: remind a retailer']]],
+ field:['Work a beat',`Field officers cover outlets on a beat. Every visit captures stock, an order and a note — that becomes tertiary sales data.`,[['<button data-go="field/attendance">Punch in</button> (geo-verified)'],['Open the <button data-go="field/beat">Beat plan</button> and tap outlet 1'],['Check in → count stock → order → notes → check out'],['Watch points and the sales target move on <button data-go="field/home">Today</button>']]],
+ agent:['Deliver a route',`One screen per stop: adjust quantities, count crates in and out, collect money, get a signature.`,[['Open the <button data-go="agent/trip">next stop</button> — Naresh Kirana'],['Adjust crates, choose UPI, sign on the pad'],['Confirm — then switch to <b>Retailer</b> and open Track'],['Finish all stops and submit the <button data-go="agent/done">trip summary</button>']]],
+ company:['See the whole chain',`The dairy's mobile view: approve indents, watch assets and targets from anywhere.`,[['Approve a new indent (submit one as Distributor first)'],['<button data-go="company/assets">Asset tracking</button> → scan a QR → see its lifecycle'],['<button data-go="company/targets">Targets</button>: SKU-wise and top performers'],['<button data-go="company/analytics">Analytics</button>: sales, collections, coverage']]],
+ web:['Drill down the hierarchy',`The console follows the supply-chain hierarchy: Overview → level → one distributor → one shop, with the same filters everywhere.`,[['On <button data-go="web/overview">Overview</button>, click the Distributors tile'],['Click a distributor row → the particular customer'],['Check <button data-go="web/payments">Payments</button> — your retailer payment shows up'],['<button data-go="web/reports">Reports</button>: ward-wise heat map'],['<button data-go="web/targets">Targets</button>: hierarchy consolidation']]]};
+function renderGuide(){const g=G[S.role];const key=S.role+'/'+S.screen;const mods=MODS.filter(m=>m.hits.includes(key));document.getElementById('guide').innerHTML=`<div>${mods.map(m=>`<span class="chip-mod">${ic('box',12)} ${m.n}</span> `).join('')||'<span class="chip-mod">Dashboard</span>'}</div><div><h3>${g[0]}</h3><p style="margin-top:6px">${g[1]}</p></div><div><div class="lab" style="padding:0;color:var(--g3)">Try this</div><ol class="steps">${g[2].map(s=>`<li><span>${s[0]}</span></li>`).join('')}</ol></div><div><div class="lab" style="padding:0;color:var(--g3)">Live supply-chain feed</div><div class="feed">${D.feed.map(f=>`<div>${f.t}<small>${f.m} · ${f.time}</small></div>`).join('')}</div></div>`}
+
+/* ---------- render ---------- */
+function render(){
+ document.getElementById('roles').innerHTML=ROLES.map(r=>`<button class="${S.role===r.id?'on':''}" data-go="${r.id}"><span class="av">${ic(r.ic,16)}</span><span>${r.n}<small>${r.sub}</small></span></button>`).join('');
+ const key=S.role+'/'+S.screen;
+ document.getElementById('mods').innerHTML=MODS.map((m,i)=>`<button class="${m.hits.includes(key)?'hit':''}" data-go="${m.r}/${m.s}"><i>${i+1}</i>${m.n}</button>`).join('');
+ const f=(scr[S.role][S.screen]||scr[S.role][ROLES.find(r=>r.id===S.role).home]);
+ const v=f();document.getElementById('stage').innerHTML=S.role==='web'?web(v):phone(v);
+ renderGuide();initSig();
+}
+setInterval(()=>{const e=document.getElementById('cd');if(e&&!R().order)e.textContent=cutoff()},1000);
+function initSig(){const c=document.getElementById('sig');if(!c)return;const x=c.getContext('2d');x.lineWidth=3.2;x.lineCap='round';x.strokeStyle='#1D1E21';let dn=false;const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};c.onpointerdown=e=>{dn=true;c.dataset.signed=1;x.beginPath();x.moveTo(...pt(e))};c.onpointermove=e=>{if(!dn)return;x.lineTo(...pt(e));x.stroke()};c.onpointerup=c.onpointerleave=()=>dn=false}
+
+/* ---------- actions ---------- */
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-stop]')&&!e.target.closest('[data-a]'))return;
+ const g=e.target.closest('[data-go]');const a=e.target.closest('[data-a]');
+ if(a&&(!g||g.contains(a))){act(a.dataset.a,a.dataset.k,a.dataset.d,a);e.stopPropagation();return}
+ if(g){const[r,s]=g.dataset.go.split('/');const p={};if(g.dataset.id!=null)p.id=g.dataset.id;if(g.dataset.tab)p.tab=g.dataset.tab;if(g.dataset.ob)p.ob=g.dataset.ob;if(r==='retailer'&&s==='cart'&&S.p.ob)p.ob=S.p.ob;if(r==='retailer'&&s==='catalog'&&S.screen==='cart'&&S.p.ob)p.ob=S.p.ob;go(r,s,p)}
+});
+function act(a,k,d,el){const r=R();
+ switch(a){
+ case 'q':{const n=Math.max(0,(D.cart[k]||0)+(+d)*step(k));if(n)D.cart[k]=n;else delete D.cart[k];break}
+ case 'cat':S.p.cat=k;break;
+ case 'repeat':D.cart={...r.last};toast('Yesterday\'s order added to cart');go('retailer','cart');return;
+ case 'sched':D.scheduled=!D.scheduled;break;
+ case 'bill':D.billMode=k;break;
+ case 'place':{const ob=S.p.ob;const tgt=ob?D.retailers.find(x=>x.id===ob):r;tgt.order={...D.cart};const oid=40921+Math.floor(Math.random()*80);log(`${tgt.shop} ordered ${qtyOrder(D.cart)} pkts · ${inr(sumOrder(D.cart))} for tomorrow${ob?' (on behalf)':''}`,'Order management');D.cart={};if(D.indent==='submitted')D.indent='draft';save();go('retailer','placed',{oid,ob});return}
+ case 'amt':S.p.amt=+k;break;
+ case 'pmode':D.payMode=k;break;
+ case 'dopay':{const amt=+k;r.adv+=amt;const net=Math.min(r.due,r.adv);r.due-=net;r.adv-=net;D.paid+=amt;D.ledger.unshift({d:'Today',t:({upi:'UPI',neft:'NEFT',wallet:'Wallet',credit:'Bank credit line'})[D.payMode]+' payment',a:amt});log(`Naresh Kirana paid ${inr(amt)} via ${({upi:'UPI',neft:'NEFT',wallet:'wallet',credit:'bank credit line'})[D.payMode]} · auto-reconciled`,'Digital payments');save();go('retailer','paid',{amt});return}
+ case 'psel':D.pauseSel=k;break;
+ case 'pause':r.paused={tom:'Tomorrow · Sat, May 6',wk:'Sat 6 – Sun 7 May',cus:'Wed 8 – Fri 10 May'}[D.pauseSel];r.order=null;log(`Naresh Kirana paused supply · ${r.paused}`,'Order management');save();toast('Supply paused · distributor notified');go('retailer','home');return;
+ case 'resume':r.paused=null;log('Naresh Kirana resumed supply','Order management');toast('Supply resumed');break;
+ case 'tab':S.p.tab=k;break;
+ case 'onbehalf':D.cart={...D.retailers.find(x=>x.id===k).last};go('retailer','catalog',{ob:k});return;
+ case 'submitindent':D.indent='submitted';log(`Sri Sai Agencies submitted indent · ${cratesOf(indentTotals())} crates to Miyapur plant`,'Order management');toast('Indent submitted to plant');break;
+ case 'smode':D.stockMode=k;break;
+ case 'sheet':D.sheet=k;break;
+ case 'closesheet':D.sheet=null;break;
+ case 'notif':D.sheet='notif';break;
+ case 'search':toast('Search products, outlets, invoices…');return;
+ case 'flt':D.filters[k]=!D.filters[k];break;
+ case 'fltclear':Object.keys(D.filters).forEach(x=>D.filters[x]=true);break;
+ case 'refresh':toast('Synced · just now');return;
+ case 'remind':{const x=D.retailers.find(y=>y.id===k);log(`Payment reminder sent to ${x.shop} · ${inr(x.due-x.adv)}`,'Digital payments');toast('WhatsApp + SMS reminder sent');break}
+ case 'ftab':S.p.tab=k;break;
+ case 'punch':D.punched=!D.punched;log(`Sathya punched ${D.punched?'in':'out'} · Kukatpally HSO3`,'Field force');toast(D.punched?'Punched in · geo-verified':'Punched out');break;
+ case 'ostk':D.outlet.stock[k]=Math.max(0,D.outlet.stock[k]+(+d));break;
+ case 'oord':D.outlet.ord[k]=Math.max(0,D.outlet.ord[k]+(+d)*step(k));break;
+ case 'ostep':{const o=D.outlet;const n=document.getElementById('note');if(n)o.note=n.value;if(o.step<3){o.step++;if(o.step===2)log(`Sathya captured stock at ${D.beat[+k].n}`,'Secondary & tertiary sales')}else{D.beat[+k].st='done';D.points+=12;const q=qtyOrder(o.ord);D.salesQty+=Math.round(q/6);log(`Sathya visited ${D.beat[+k].n} · order ${inr(sumOrder(o.ord))}`,'Field force');D.outlet={step:0,stock:{tm:6,fc:2,cd:4},ord:{tm:24,cd:10},note:''};save();toast('Checked out · +12 points');go('field','beat');return}break}
+ case 'dq':{const s=D.stops[+S.p.id];s.items[k]=Math.max(0,s.items[k]+(+d)*step(k));break}
+ case 'cr':{const s=D.stops[+S.p.id];s[k]=Math.max(0,s[k]+(+d));break}
+ case 'spm':D.stops[+S.p.id].pm=k;break;
+ case 'clrsig':{const c=document.getElementById('sig');c.getContext('2d').clearRect(0,0,c.width,c.height);c.dataset.signed='';return}
+ case 'deliver':{const c=document.getElementById('sig');if(!c.dataset.signed){toast('Ask the retailer to sign first');return}const s=D.stops[+k];s.done=true;const x=D.retailers.find(y=>y.id===s.rid);x.status='Delivered';x.crates=x.crates+s.cin-s.cout;if(s.pm!=='later'){s.paid=sumOrder(s.items)}else{x.due+=sumOrder(s.items)}D.routes[0].done++;D.routes[0].is+=s.cin;D.routes[0].rc+=s.cout;log(`Delivered to ${x.shop} · ${s.cin} crates out, ${s.cout} back · ${s.pm==='later'?'on account':inr(sumOrder(s.items))+' '+s.pm.toUpperCase()}`,'Delivery & tracking');save();toast('Delivery confirmed');go('agent','trip');return}
+ case 'endtrip':D.routes[0].st='recpending';log('Route TS-01 submitted for reconciliation','Delivery & tracking');toast('Trip closed · sent for reconciliation');break;
+ case 'scandone':D.sheet=null;go('company','asset',{id:'VC-1042'});toast('VC-1042 · Naresh Kirana');return;
+ case 'call':toast('Calling Ravi K…');return;
+ case 'toast':toast(k);return;
+ case 'reset':localStorage.removeItem('do_state');D=seed();toast('Demo data reset');break;
+ }
+ save();render();
+}
+/* boot */
+(function(){if(new URLSearchParams(location.search).has('embed'))document.body.classList.add('embed');const h=location.hash.replace(/^#\/?/,'').split('/');if(h[0]&&ROLES.find(r=>r.id===h[0])){S.role=h[0];S.screen=h[1]&&scr[h[0]][h[1]]?h[1]:ROLES.find(r=>r.id===h[0]).home;if(h[2])S.p.id=h[2]}render()})();
+window.addEventListener('hashchange',()=>{const h=location.hash.replace(/^#\/?/,'').split('/');if(h[0]&&ROLES.find(r=>r.id===h[0])&&(h[0]!==S.role||h[1]!==S.screen)){S={role:h[0],screen:h[1]&&scr[h[0]][h[1]]?h[1]:ROLES.find(r=>r.id===h[0]).home,p:h[2]?{id:h[2]}:{}};render()}});
+</script>
+</body>
+</html>
