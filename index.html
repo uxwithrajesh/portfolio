@@ -51,6 +51,7 @@ nav ul a:hover{color:var(--ink)}
   <ul>
     <li><a href="#work">Work</a></li>
     <li><a href="dailyorders.html">DailyOrders</a></li>
+    <li><a href="synapse.html">Synapse</a></li>
     <li><a href="https://www.behance.net/rajeshkunchey">Behance</a></li>
   </ul>
 </nav>
@@ -82,7 +83,7 @@ h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;letter-spacing:-.04em;margi
 .box svg{font-family:Inter,-apple-system,system-ui,sans-serif;overflow:hidden}
 .pop{transform-box:fill-box;transform-origin:center}
 .vig{background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
-.chap{display:grid;grid-template-columns:repeat(8,minmax(0,1fr)) auto;gap:0 14px;align-items:end;margin-top:18px}
+.chap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) auto;gap:0 14px;align-items:end;margin-top:18px}
 .chap button{all:unset;cursor:pointer;display:block;padding:12px 0 14px;min-height:44px;color:var(--mute);font-size:14px;font-weight:500;position:relative}
 .chap button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
 .chap button i{position:absolute;left:0;bottom:0;height:1px;background:var(--ink);width:0;z-index:1}
@@ -139,12 +140,12 @@ body.filming .chap,body.filming .desc,body.filming .csbtn{display:none}
 @media(max-width:640px){.cs-sec{grid-template-columns:1fr}.cs-card{border-radius:18px}}
 </style>
 <div class="film">
-<section class="stage" aria-label="Animated showreel of eight case studies">
+<section class="stage" aria-label="Animated showreel of nine case studies">
   <div class="box">
     <div class="glow" id="gA"></div>
     <div class="glow" id="gB" style="background:#7d8597"></div>
     <canvas id="snB" aria-hidden="true"></canvas>
-    <svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kinetic chapters for Aevlo Health, IntelliAssist, network operations, the IntelliAssist AI tool, DailyOrders, UX to AX, Pharma UX and UX Take"></svg>
+    <svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kinetic chapters for Aevlo Health, IntelliAssist, network operations, the IntelliAssist AI tool, DailyOrders, Synapse, UX to AX, Pharma UX and UX Take"></svg>
     <canvas id="snF" aria-hidden="true"></canvas>
     <div class="vig"></div>
     <button class="csbtn" id="csbtn" type="button"><i></i><span>View case study</span></button>
@@ -191,13 +192,15 @@ const P=[
  {n:'Network operations',t:'Network ops',acc:'#5b8cff',d:'Overview, topology and diagnostics merged into one experience, from monitoring to confident action.',u:B+'255951465/Network-Operations-Experience-Redesign',m:'8',ml:'validated research findings'},
  {n:'IntelliAssist AI tool',t:'AI tool',acc:'#c3a6ff',d:'Federated search and governed data sources behind source-attributed answers.',u:B+'250894287/Intelliassist-AI-tool',m:'94%',ml:'task accuracy'},
  {n:'DailyOrders',t:'DailyOrders',acc:'#ff7a2f',page:'https://uxwithrajesh.github.io/portfolio/dailyorders.html',d:'Order, delivery and payment app for dairy sales and distribution, built with Vasista. Core UX, UI and business design.',u:B+'259655275/DailyOrders-Dairy-Supply-Chain-SaaS-UX-Case-Study',m:'60k+',ml:'people use the app'},
+ {n:'Synapse',t:'Synapse',acc:'#ff5247',page:'https://uxwithrajesh.github.io/portfolio/synapse.html',d:'Enterprise AI platform that carries use cases from governance to delivery. Role model, access flows, wireframes, mockups, logo motion and dev handoff.',u:'https://uxwithrajesh.github.io/portfolio/synapse.html',m:'6 roles',ml:'one chain of responsibility'},
  {n:'UX to AX shifting',t:'UX to AX',acc:'#7fe0b0',d:'An essay on agent-centric design: designing how the agent works, not just how the interface looks.',u:B+'238891705/UX-to-AX-Shifting',m:'AX',ml:'agent experience'},
  {n:'Pharma UX',t:'Pharma UX',acc:'#e8b86a',d:'The UX thought process behind the enhancement phase of a pharmacy SaaS product.',u:B+'181933955/Pharma-UX-thought-process-Enhancement',m:'2023',ml:'enhancement phase'},
  {n:'UX Take',t:'UX Take',acc:'#f08bb0',d:'Online education and social platform for guided career learning, researched with students and recruitment team members.',u:B+'138515147/UX-Take-Product',m:'5 + 5',ml:'empathy research participants'},
  {n:'Travelo Rentals',d:'Product and interaction design for a travel rentals app.',u:B+'177815089/Travelo-Rentals',m:'2023',ml:'product design'},
  {n:'Wallet App',d:'Interaction and product design for a mobile wallet.',u:B+'177081365/Wallet-App',m:'2023',ml:'interaction design'}
 ];
-const CH=8;
+const CH=9;
+const ORD=[1,2,3,4,5,10,6,7,8]; // scene id for each chapter, in list order
 const CS=[
  {k:'Aevlo Health · 2026',h:'The space between visits.',l:'A physician-led care model that keeps doctor, patient and navigator connected between appointments.',meta:['Healthcare ecosystem','Doctor, patient and navigator apps','Figma','Illustrator','After Effects'],
   stats:[['3','roles, one care journey'],['14-day','care plans'],['6.8%','HbA1c tracked in the patient app']],
@@ -230,6 +233,12 @@ const CS=[
    ['Solution',[],['<b>Daily orders.</b> Distributors place daily shipment orders digitally, tracked by route, crates and order value.','<b>Billing.</b> Every retailer’s billing details and dues, with tie-up banks providing liquid funds to fill the gap.','<b>Field force.</b> A market summary of time worked, distance travelled, outlets covered and sales orders fulfilled.']],
    ['Process',['Curiosity first: five whys, stakeholder interviews, user surveys and team brainstorming. Then personas, a high-level revamp, stock capture, transaction flows, sales overview and field force.']],
    ['Impact',['Streamlined payments and order management, from manufacturing to delivery tracking, now used by 60k+ people.']]]},
+ {k:'Synapse · enterprise AI platform · 2026',h:'Governed AI, from approval to delivery.',l:'A platform that carries AI use cases through governance, architecture, provisioning and delivery for a global MedTech organisation. Client and product names are anonymised.',meta:['Senior Technical Lead and UX Designer','Responsive web portal','System design','Logo and motion','Dev handoff'],
+  stats:[['6','roles, one chain of responsibility'],['9','access states, each naming the next owner'],['1','reusable Manage Access panel']],
+  sec:[['Problem',['An AI council could approve a use case, but nothing carried it forward. Architecture, provisioning, connectors and access lived in emails and tickets, so owners could not see progress and engineers did not know they had been assigned.']],
+   ['Design goal',['At any moment every person can answer four questions: why do I have access, what is my responsibility, what is expected of me, and what happens next.']],
+   ['What I designed',[],['<b>System model.</b> One record moving through business, governance and platform lanes, with a single designed stop: the governance gate.','<b>Role model.</b> Business Owner, IT Lead, Lead Provisioner, Developers and Members in a chain, plus a Platform Lead who manages users and fills IT Lead gaps.','<b>Manage Access.</b> One side panel and one six-step pattern for invite, request, reassign and revoke.','<b>Brand.</b> A network mark (a core with seven use-case nodes) and its load animation.']],
+   ['Process',['Requirements, system mapping, role and permission model, user flows, five greyscale wireframes, high-fidelity mockups, then a handoff of tokens, component states, the permission rule as code, notification events and acceptance criteria.']]]},
  {k:'UX to AX shifting · essay · 2025',h:'Design how the agent works, not just how it looks.',l:'Why the future belongs to agent-centric design.',meta:['Design thinking','Interaction design','Essay'],
   stats:[['5','qualities of a good agent'],['AX','agent experience']],
   sec:[['The shift',['Users won’t always use an app in the traditional sense. They will give intent, and agents will do the heavy lifting.']],
@@ -335,7 +344,7 @@ c5+=sweepEl(5,900,110,160,700)+`</g>`;
 c5+=`<g id="f5" class="pop">${glass(730,500,220,150,22)}${T(752,546,15,'At launch, VST produced',`fill="${MU}"`)}${T(752,594,36,'140,000 L',`fill="${BONE}" font-weight="600" letter-spacing="-1.5"`)}${T(752,624,15,'of milk every day',`fill="${MU}"`)}</g></g>`;
 
 // 6. UX to AX, the agent loop (from the essay)
-const A6=P[5].acc,AX=['Understands what the user wants','Decides what to do','Performs actions on its own','Explains itself clearly','Lets the user stay in control'];
+const A6=P[6].acc,AX=['Understands what the user wants','Decides what to do','Performs actions on its own','Explains itself clearly','Lets the user stay in control'];
 let c6=`<g id="g6">`+kin(6,A6,'UX to AX shifting, essay, 2025',['Design how the','agent works, not just','how it looks.'],{to:1,f:()=>'AX',l:'agent experience'});
 c6+=`<g id="v6"><g id="ib" class="pop">${glass(800,160,660,110,24)}${T(830,202,13,'Intent, not clicks',`fill="${A6}" font-weight="600"`)}${T(830,234,18,'“Find me a cheap flight next Friday,',`fill="${BONE}"`)}${T(830,258,18,'and only morning departures.”',`fill="${BONE}"`)}</g>
 <line x1="850" y1="330" x2="850" y2="650" stroke="rgba(255,255,255,.14)"/><line id="xl" x1="850" y1="330" x2="850" y2="650" stroke="${A6}" stroke-width="2" pathLength="1" stroke-dasharray="1"/>`;
@@ -343,24 +352,39 @@ AX.forEach((t,i)=>{const y=330+i*80;c6+=`<g id="xs${i}"><circle id="xn${i}" cx="
 c6+='</g></g>';
 
 // 7. Pharma UX, enhancement phase (project facts from Behance)
-const A7=P[6].acc,PR=[['Product','Pharmacy SaaS'],['Phase','Enhancement'],['Disciplines','Product design, interaction design, UI/UX'],['Tools','Figma, Illustrator, Photoshop'],['Published','October 2023']];
+const A7=P[7].acc,PR=[['Product','Pharmacy SaaS'],['Phase','Enhancement'],['Disciplines','Product design, interaction design, UI/UX'],['Tools','Figma, Illustrator, Photoshop'],['Published','October 2023']];
 let c7=`<g id="g7">`+kin(7,A7,'Pharma UX, 2023',['The UX thought','process behind an','enhancement phase.'],{to:23,f:v=>String(2000+Math.round(v)),l:'pharmacy SaaS, enhancement phase'});
 c7+=`<g id="v7" class="pop">${glass(820,170,640,540,28)}<g id="pt">${T(860,250,15,'UX thought process',`fill="${A7}" font-weight="600"`)}${T(860,306,46,'Pharmacy SaaS',`fill="${BONE}" font-weight="600" letter-spacing="-2"`)}</g>`;
 PR.forEach(([k,v],i)=>{const y=380+i*64;c7+=`<g id="pr${i}"><line x1="860" y1="${y-28}" x2="1420" y2="${y-28}" stroke="rgba(255,255,255,.12)"/>${T(860,y,14,k,`fill="${MU}"`)}${T(1040,y,17,v,`fill="${BONE}" font-weight="500"`)}</g>`});
 c7+='</g></g>';
 
 // 8. UX Take, research board (from the case study)
-const A8=P[7].acc;
+const A8=P[8].acc;
 let c8=`<g id="g8">`+kin(8,A8,'UX Take, product, 2022',['Guided career','learning for final-','year students.'],{to:5,f:v=>{const n=Math.round(v);return n+' + '+n},l:'students and CRT members in empathy research'});
 c8+=`<g id="v8"><g id="u0" class="pop">${glass(800,150,660,96,22)}${T(828,190,13,'The very beginning',`fill="${A8}" font-weight="600"`)}${T(828,224,22,'Stakeholder insights',`fill="${BONE}" font-weight="600" letter-spacing="-.5"`)}</g>`;
 [['Students',800],['CRT members',1140]].forEach(([h,x],c)=>{c8+=`<g id="uh${c}">${T(x,300,15,h,`fill="${MU}" font-weight="500"`)}</g>`;['Empathy map','Persona','User journey'].forEach((t,i)=>{const y=318+i*112;c8+=`<g id="uc${c}${i}" class="pop">${glass(x,y,320,92,18)}${T(x+24,y+52,19,t,`fill="${BONE}" font-weight="500"`)}<rect x="${x+216}" y="${y+32}" width="82" height="28" rx="14" fill="none" stroke="${A8}" stroke-opacity=".6"/>${T(x+257,y+51,12,'Random 5',`fill="${A8}" text-anchor="middle" font-weight="500"`)}</g>`})});
 c8+='</g></g>';
 
+
+// 10. Synapse, Team & Access panel and the network mark (from the case study)
+const A10=P[5].acc,ZR=[['Business Owner','Priya Nair',1],['IT Lead','Daniel Brooks',0],['Lead Provisioner','Meera Iyer',0],['Developers','Sam Lee, Ana Ruiz',0]];
+const ZS=[[60,16],[91.5,35.4],[105.6,66.4],[80.1,92.2],[43.5,100.8],[21.4,70.4],[24.5,32.3]],ZQ=[6,5,7,4.5,6,5,6.5];
+let c10=`<g id="g10">`+kin(10,A10,'Synapse, enterprise AI platform, 2026',['Governed AI, from','approval to delivery.'],{to:6,f:v=>Math.max(1,Math.round(v))+' roles',l:'One chain of responsibility. Anonymised client.'});
+defs+=`<clipPath id="vc10"><rect x="790" y="150" width="710" height="440" rx="28"/></clipPath>`;
+c10+=`<g id="v10" class="pop">${panel(790,150,710,440,28)}<circle cx="832" cy="198" r="15" fill="${A10}"/><circle cx="832" cy="198" r="5.5" fill="#0d0d14"/>${T(860,194,17,'Team & Access',`fill="${BONE}" font-weight="600"`)}${T(860,215,13,'Quality Event Summarizer · UC-2025-0312',`fill="${MU}"`)}<line x1="790" y1="240" x2="1500" y2="240" stroke="rgba(255,255,255,.1)"/>`;
+ZR.forEach(([r,n,a],i)=>{const y=290+i*72;c10+=`<g id="zr${i}">${T(822,y,15,r,`fill="${BONE}" font-weight="600"`)}${T(1030,y,15,n,`fill="${MU}"`)}<rect id="zb${i}" x="1340" y="${y-19}" width="124" height="28" rx="14" fill="${a?'rgba(90,209,154,.16)':'rgba(242,193,78,.16)'}"/><text id="zt${i}" x="1402" y="${y}" font-size="13" font-weight="600" text-anchor="middle" fill="${a?'#5ad19a':'#f2c14e'}">${a?'Active':'Pending'}</text>${i<3?`<line x1="822" y1="${y+28}" x2="1470" y2="${y+28}" stroke="rgba(255,255,255,.07)"/>`:''}</g>`});
+c10+=sweepEl(10,700,150,200,440)+`</g>`;
+c10+=`<g id="zm" class="pop">${glass(1090,618,230,170,24)}<g transform="translate(1145 643) scale(1)">`;
+ZS.forEach(([x,y],i)=>{const a=Math.atan2(y-60,x-60);c10+=`<line id="zs${i}" x1="${60+15*Math.cos(a)}" y1="${60+15*Math.sin(a)}" x2="${x}" y2="${y}" stroke="${BONE}" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/>`});
+c10+=`<circle cx="60" cy="60" r="15" fill="${A10}"/><circle cx="60" cy="60" r="5.5" fill="#fff"/>`;
+ZS.forEach(([x,y],i)=>c10+=`<circle id="zn${i}" class="pop" cx="${x}" cy="${y}" r="${ZQ[i]}" fill="${BONE}"/>`);
+c10+=`</g></g><g id="zp" class="pop">${glass(800,618,270,170,24)}${T(824,656,14,'Platform Lead',`fill="#b99bff" font-weight="600"`)}${T(824,686,19,'Fills IT Lead gaps on',`fill="${BONE}" font-weight="500"`)}${T(824,712,19,'existing use cases.',`fill="${BONE}" font-weight="500"`)}${T(824,756,13,'Same panel, same flow.',`fill="${MU}"`)}</g></g>`;
+
 // Film-only title and end card
 defs+=`<clipPath id="mi0"><rect x="0" y="330" width="1600" height="140"/></clipPath><clipPath id="mo1"><rect x="0" y="380" width="1600" height="130"/></clipPath>`;
 const c0=`<g id="g0"><g clip-path="url(#mi0)"><text id="i0" x="800" y="440" font-size="128" font-weight="600" fill="${BONE}" text-anchor="middle" letter-spacing="-6">Rajesh Kunchey</text></g><line id="i1" x1="640" y1="492" x2="960" y2="492" stroke="${BONE}" stroke-opacity=".5" pathLength="1" stroke-dasharray="1"/><g id="i2">${T(800,548,26,'Product and UX design for healthcare, AI and enterprise',`fill="${MU}" text-anchor="middle"`)}</g></g>`;
 const c9=`<g id="g9"><g id="o0">${T(800,380,24,'Selected work, 2017 to 2026',`fill="${MU}" text-anchor="middle"`)}</g><g clip-path="url(#mo1)"><text id="o1" x="800" y="478" font-size="88" font-weight="600" fill="${BONE}" text-anchor="middle" letter-spacing="-4">behance.net/rajeshkunchey</text></g><g id="o2">${T(800,548,24,'Rajesh Kunchey, Hyderabad',`fill="${MU}" text-anchor="middle"`)}</g></g>`;
-document.getElementById('sv').innerHTML=`<defs>${defs}</defs>`+c0+c1+c2+c3+c4+c5+c6+c7+c8+c9;
+document.getElementById('sv').innerHTML=`<defs>${defs}</defs>`+c0+c1+c2+c3+c4+c5+c6+c7+c8+c9+c10;
 
 const $=id=>document.getElementById(id);
 const cl=x=>Math.max(0,Math.min(1,x)),seg=(p,a,b)=>cl((p-a)/(b-a));
@@ -392,10 +416,13 @@ const SC=[
   [0,1].forEach(i=>pop('r4'+i,e5(seg(p,.38+i*.05,.5+i*.05))));[0,1,2].forEach(i=>{fade('gv'+i,e5(seg(p,.52+i*.05,.64+i*.05)),10);const g=$('gb'+i);g.setAttribute('width',g.dataset.w*eio(seg(p,.6+i*.05,.8+i*.05)))})},
  p=>{kinA(5,p);vis('v5',p);sweep('sw5',p);const o=outK(p);DB.forEach((v,i)=>{const r=$('db'+i),h=v*2*eo(seg(p,.3+i*.03,.5+i*.03));r.setAttribute('height',h);r.setAttribute('y',522-h)});pop('f5',e5(seg(p,.5,.64))*o)},
  p=>{kinA(6,p);const o=outK(p),v=$('v6');v.style.opacity=o;pop('ib',e5(seg(p,.1,.24)));draw('xl',eio(seg(p,.3,.85)));
-  AX.forEach((t,i)=>{const a=seg(p,.3+i*.11,.36+i*.11);fade('xs'+i,.35+.65*e5(a),0);$('xn'+i).setAttribute('fill',a>0?P[5].acc:'#06070a')})},
+  AX.forEach((t,i)=>{const a=seg(p,.3+i*.11,.36+i*.11);fade('xs'+i,.35+.65*e5(a),0);$('xn'+i).setAttribute('fill',a>0?P[6].acc:'#06070a')})},
  p=>{kinA(7,p);vis('v7',p);fade('pt',e5(seg(p,.2,.34)));PR.forEach((r,i)=>fade('pr'+i,e5(seg(p,.32+i*.06,.46+i*.06)),12))},
  p=>{kinA(8,p);const o=outK(p),v=$('v8');v.style.opacity=o;pop('u0',e5(seg(p,.12,.26)));[0,1].forEach(c=>{fade('uh'+c,e5(seg(p,.24,.36)));[0,1,2].forEach(i=>pop('uc'+c+i,e5(seg(p,.3+i*.07+c*.03,.44+i*.07+c*.03))))})},
- p=>{fade('o0',e5(seg(p,.04,.3)));$('o1').setAttribute('transform',`translate(0 ${(1-e5(seg(p,.1,.42)))*130})`);fade('o2',e5(seg(p,.3,.6)))}
+ p=>{fade('o0',e5(seg(p,.04,.3)));$('o1').setAttribute('transform',`translate(0 ${(1-e5(seg(p,.1,.42)))*130})`);fade('o2',e5(seg(p,.3,.6)))},
+ p=>{kinA(10,p);vis('v10',p);sweep('sw10',p);const o=outK(p);
+  ZR.forEach((r,i)=>{fade('zr'+i,e5(seg(p,.2+i*.05,.32+i*.05)),12);if(i){const on=p>.5+i*.08;$('zb'+i).setAttribute('fill',on?'rgba(90,209,154,.16)':'rgba(242,193,78,.16)');const t=$('zt'+i);t.setAttribute('fill',on?'#5ad19a':'#f2c14e');t.textContent=on?'Active':'Pending'}});
+  pop('zm',e5(seg(p,.4,.52))*o);ZS.forEach((z,i)=>{draw('zs'+i,eio(seg(p,.46+i*.02,.58+i*.02)));pop('zn'+i,e5(seg(p,.52+i*.025,.62+i*.025)))});pop('zp',e5(seg(p,.56,.68))*o)}
 ];
 
 // Chapter accent glow and fine snow, both driven by time so film and page match
@@ -408,8 +435,8 @@ function snow(cv,fl,t){const r=cv.getBoundingClientRect(),dpr=Math.min(2,deviceP
 function glow(acc,p,t){const g=$('gA');g.style.background=acc;g.style.width='46%';g.style.height='70%';g.style.left=(46+Math.sin(t*.15)*3)+'%';g.style.top=(8+Math.cos(t*.12)*3)+'%';g.style.opacity=.16+.1*Math.sin(Math.PI*p);
  const b=$('gB');b.style.width='40%';b.style.height='60%';b.style.left='-12%';b.style.top='40%';b.style.opacity=.08}
 
-const ACC=['#9aa3b5',...P.slice(0,CH).map(p=>p.acc),'#9aa3b5'];
-const LIVE=Array.from({length:CH},(_,i)=>({s:i+1,d:6.5})),FILM=[{s:0,d:4},...LIVE,{s:CH+1,d:4.5}];
+const ACC={0:'#9aa3b5',9:'#9aa3b5'};ORD.forEach((s,i)=>ACC[s]=P[i].acc);
+const LIVE=ORD.map(s=>({s,d:6.5})),FILM=[{s:0,d:4},...LIVE,{s:9,d:4.5}];
 const dur=tl=>tl.reduce((a,b)=>a+b.d,0);
 let cur=-1;
 function render(t,tl,T){
@@ -417,8 +444,8 @@ function render(t,tl,T){
  const {s,d}=tl[i],p=cl(t/d);
  for(let g=0;g<=CH+1;g++)$('g'+g).style.display=g==s?'':'none';
  SC[s](p);glow(ACC[s],p,T);snow($('snB'),FB,T);snow($('snF'),FF,T);
- if(s>=1&&s<=CH){const bs=chap.querySelectorAll('[data-i]');bs.forEach((b,j)=>b.querySelector('i').style.width=(j<s-1?100:j==s-1?p*100:0)+'%');
-  if(cur!==s){cur=s;bs.forEach((b,j)=>b.setAttribute('aria-current',j===s-1));const q=P[s-1];$('dT').textContent=q.d;$('csbtn').style.setProperty('--acc',q.acc);$('csbtn').setAttribute('aria-label','View case study: '+q.n)}
+ const pos=ORD.indexOf(s);if(pos>=0){const bs=chap.querySelectorAll('[data-i]');bs.forEach((b,j)=>b.querySelector('i').style.width=(j<pos?100:j==pos?p*100:0)+'%');
+  if(cur!==pos+1){cur=pos+1;bs.forEach((b,j)=>b.setAttribute('aria-current',j===pos));const q=P[pos];$('dT').textContent=q.d;$('csbtn').style.setProperty('--acc',q.acc);$('csbtn').setAttribute('aria-label','View case study: '+q.n)}
   $('csbtn').style.opacity=Math.min(seg(p,.12,.24),1-seg(p,.9,.97));$('csbtn').style.visibility=p>.97||p<.12?'hidden':'visible'}
 }
 const chap=$('chap');

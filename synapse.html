@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synapse · UX Case Study</title>
+<meta name="claude:search" content="A long-scroll UX case study for Synapse, an enterprise AI platform that moves approved AI use cases from governance to provisioned, delivered solutions. Readers replay an animated network-style logo, follow an abstract system map, step through role-based access flows, compare greyscale wireframes with finished mockups, then read the design system and developer handoff. Red, white and near-black, like a product design portfolio write-up.">
+<meta property="og:title" content="Synapse · UX case study · Rajesh Kunchey">
+<meta property="og:description" content="Governed AI, from approval to delivery: role model, access flows, wireframes, mockups, logo motion and dev handoff.">
+<meta property="og:image" content="https://uxwithrajesh.github.io/portfolio/synapse/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="End-to-end UX case study: Synapse, an enterprise AI platform. From requirements and role model to Manage Access, logo animation, design system and developer handoff.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, enterprise, precise — a product designer walking a hiring manager through real decisions.
+   IDEA: a neuron — one core (the platform) with signals travelling out to use cases; every section is a signal reaching a role.
+   PICTURE: the Synapse mark, drawn live in the hero, then the product itself recreated in HTML.
+   COLOUR and TYPE: signal red #E5251B on white and near-black #111214; Space Grotesk titles, Inter body (matches the portfolio).
+   LAYOUT: dark hero and dark logo band, light working sections, full-width bands, 1200px content. */
+:root{color-scheme:light dark;--r:#E5251B;--r2:#C21C13;--r3:light-dark(#FFF0EE,#2A1514);--ink:light-dark(#141518,#ECEDEF);--g1:light-dark(#3B3D43,#C4C6CC);--g2:light-dark(#696C74,#9A9DA5);--line:light-dark(#E6E7EA,#2A2C31);--bg:light-dark(#FFFFFF,#0F1012);--alt:light-dark(#F5F5F7,#16171A);--card:light-dark(#FFFFFF,#1B1C20);--am:#C98A05;--amb:light-dark(#FFF6DD,#2B2410);--gr:#1F9D57;--grb:light-dark(#E7F7EE,#12271B);--bl:#2E63D9;--blb:light-dark(#EAF0FF,#141D33);--gy:light-dark(#EEEFF1,#25272C);--f:Inter,system-ui,sans-serif;--fd:'Space Grotesk',Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--fd);letter-spacing:-.03em;line-height:1.05;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,52px)}h3{font-size:24px;letter-spacing:-.02em;line-height:1.2}h4{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+p{color:var(--g1)}.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{padding:clamp(72px,9vw,120px) 0}section.alt{background:var(--alt)}section.dk{background:#111214;color:#ECEDEF}.dk p{color:#A6A8AF}
+.kick{font-size:14px;font-weight:600;color:var(--r);margin-bottom:14px}.lead{font-size:20px;line-height:1.55;max-width:760px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.dk .card{background:#1A1B1F;border-color:#2A2C31}
+:focus-visible{outline:2px solid var(--r);outline-offset:3px;border-radius:6px}
+[data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}[data-r].in,.nojs [data-r]{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body class="nojs">
+
+<style>
+.top{position:sticky;top:0;z-index:50;background:rgba(17,18,20,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .in{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px;min-height:60px}
+.bk{color:#9C9EA6;text-decoration:none;font-size:13.5px;display:inline-flex;align-items:center;min-height:44px;flex:none}.bk:hover{color:#fff}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 17px var(--fd);flex:none}
+.brand svg{width:30px;height:30px;color:#fff}
+.idx{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.idx::-webkit-scrollbar{display:none}
+.idx a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13.5px;color:#9C9EA6;text-decoration:none;border-radius:8px}
+.idx a:hover,.idx a.on{color:#fff}.idx a.on::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--r);margin-left:6px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--r);width:0}
+@media(max-width:900px){.top{position:static}}
+</style>
+<nav class="top" aria-label="Sections"><div class="in">
+<a class="bk" href="./">← Portfolio</a><a class="brand" href="#top"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>Synapse</a>
+<div class="idx scroll">
+<a href="#brief">Brief</a><a href="#system-map">System</a><a href="#roles">Roles</a><a href="#access">Flows</a><a href="#wire">Wireframes</a><a href="#screens">Mockups</a><a href="#logo">Logo</a><a href="#system">Design system</a><a href="#handoff">Handoff</a>
+</div></div><i class="prog" id="prog"></i></nav>
+
+<!-- reusable mark -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="mk" fill="currentColor" stroke="currentColor" stroke-linecap="round">
+<g stroke-width="4"><line x1="60" y1="45" x2="60" y2="16"/><line x1="71.8" y1="50.8" x2="91.5" y2="35.4"/><line x1="74.9" y1="62.1" x2="105.6" y2="66.4"/><line x1="67.9" y1="72.7" x2="80.1" y2="92.2"/><line x1="54.4" y1="73.9" x2="43.5" y2="100.8"/><line x1="45.5" y1="63.9" x2="21.4" y2="70.4"/><line x1="48.2" y1="50.8" x2="24.5" y2="32.3"/></g>
+<g stroke="none"><circle cx="60" cy="60" r="16"/><circle cx="60" cy="16" r="6"/><circle cx="91.5" cy="35.4" r="5"/><circle cx="105.6" cy="66.4" r="7"/><circle cx="80.1" cy="92.2" r="4.5"/><circle cx="43.5" cy="100.8" r="6"/><circle cx="21.4" cy="70.4" r="5"/><circle cx="24.5" cy="32.3" r="6.5"/></g>
+</g></defs></svg>
+
+<style>
+.hero{background:#111214;color:#fff;padding:clamp(56px,7vw,96px) 0 80px;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:980px;height:980px;right:-300px;top:-320px;background:radial-gradient(circle,rgba(229,37,27,.42),rgba(229,37,27,0) 62%);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 65%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 10%,transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:.94;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--r)}
+.hero .lead{color:#B4B6BC}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:48px;padding-top:24px;border-top:1px solid #2A2C31;grid-column:1/-1}
+.meta div{font-size:14.5px;color:#E3E4E7;line-height:1.45}.meta b{display:block;font-size:13px;color:#7D8088;font-weight:500;margin-bottom:6px}
+.stage{aspect-ratio:1;max-width:520px;width:100%;justify-self:center;position:relative}
+.stage svg{width:100%;height:100%;overflow:visible}
+.orb{position:absolute;inset:8%;border:1px dashed rgba(255,255,255,.12);border-radius:50%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:64px;border:1px solid #2A2C31;border-radius:20px;overflow:hidden;position:relative}
+.stats div{padding:22px;border-right:1px solid #2A2C31}.stats div:last-child{border:0}
+.stats b{display:block;font:700 clamp(28px,3.2vw,40px)/1 var(--fd);letter-spacing:-.04em}.stats span{font-size:13.5px;color:#9C9EA6;display:block;margin-top:8px;line-height:1.4}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:340px;order:-1}.meta{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid #2A2C31}}
+/* logo animation (shared) */
+.lg .sp line{stroke-dasharray:1;stroke-dashoffset:1}
+.lg.play .core{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both;transform-origin:60px 60px;transform-box:view-box}
+.lg.play .sp line{animation:draw .5s cubic-bezier(.6,0,.2,1) forwards}
+.lg.play .sat circle{animation:pop .45s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:center}
+.lg.play .pulse{animation:breathe 3.2s ease-in-out 2.4s infinite;transform-origin:60px 60px;transform-box:view-box}
+.lg .sig{opacity:0}.lg.play .sig{animation:fade .3s 2.2s forwards}
+@keyframes pop{from{transform:scale(0)}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade{to{opacity:1}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.0}50%{transform:scale(1.9);opacity:.35}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+<div>
+<p class="kick" style="color:#FF6A5F">UX case study · Enterprise AI platform</p>
+<h1>Governed AI, from <em>approval</em> to delivery.</h1>
+<p class="lead">An enterprise platform that carries AI use cases through governance, architecture, provisioning and delivery for a global MedTech organisation. The design problem was not the screens. It was making responsibility visible at every step.</p>
+</div>
+<div class="stage"><i class="orb"></i>
+<svg class="lg" id="heroLogo" viewBox="0 0 120 120" role="img" aria-label="Synapse logo: a core with seven connected use-case nodes">
+<circle class="pulse" cx="60" cy="60" r="16" fill="#E5251B"/>
+<g class="sp" stroke="#fff" stroke-width="3.2" stroke-linecap="round">
+<line pathLength="1" x1="60" y1="45" x2="60" y2="16" style="animation-delay:.55s"/><line pathLength="1" x1="71.8" y1="50.8" x2="91.5" y2="35.4" style="animation-delay:.65s"/><line pathLength="1" x1="74.9" y1="62.1" x2="105.6" y2="66.4" style="animation-delay:.75s"/><line pathLength="1" x1="67.9" y1="72.7" x2="80.1" y2="92.2" style="animation-delay:.85s"/><line pathLength="1" x1="54.4" y1="73.9" x2="43.5" y2="100.8" style="animation-delay:.95s"/><line pathLength="1" x1="45.5" y1="63.9" x2="21.4" y2="70.4" style="animation-delay:1.05s"/><line pathLength="1" x1="48.2" y1="50.8" x2="24.5" y2="32.3" style="animation-delay:1.15s"/>
+</g>
+<circle class="core" cx="60" cy="60" r="16" fill="#E5251B"/><circle class="core" cx="60" cy="60" r="6.5" fill="#fff"/>
+<g class="sat" fill="#fff"><circle cx="60" cy="16" r="6" style="animation-delay:1s"/><circle cx="91.5" cy="35.4" r="5" style="animation-delay:1.1s"/><circle cx="105.6" cy="66.4" r="7" style="animation-delay:1.2s"/><circle cx="80.1" cy="92.2" r="4.5" style="animation-delay:1.3s"/><circle cx="43.5" cy="100.8" r="6" style="animation-delay:1.4s"/><circle cx="21.4" cy="70.4" r="5" style="animation-delay:1.5s"/><circle cx="24.5" cy="32.3" r="6.5" style="animation-delay:1.6s"/></g>
+<g class="sig" fill="#FF6A5F">
+<circle r="1.8"><animateMotion dur="2.4s" repeatCount="indefinite" path="M60 45 L60 16"/></circle>
+<circle r="1.8"><animateMotion dur="2.8s" begin=".6s" repeatCount="indefinite" path="M74.9 62.1 L105.6 66.4"/></circle>
+<circle r="1.8"><animateMotion dur="2.6s" begin="1.1s" repeatCount="indefinite" path="M54.4 73.9 L43.5 100.8"/></circle>
+<circle r="1.8"><animateMotion dur="3s" begin=".3s" repeatCount="indefinite" path="M48.2 50.8 L24.5 32.3"/></circle>
+</g></svg></div>
+<div class="meta">
+<div><b>My role</b>Senior Technical Lead &amp; UX Designer</div>
+<div><b>Scope</b>Requirements, system model, flows, wireframes, UI, brand, dev handoff</div>
+<div><b>Platform</b>Responsive web portal, desktop first</div>
+<div><b>Team</b>Product, AI CoE, platform engineering, governance</div>
+</div>
+<div class="stats" style="grid-column:1/-1">
+<div><b>6</b><span>roles, each with its own view of the same use case</span></div>
+<div><b>9</b><span>lifecycle stages from approval to deploy</span></div>
+<div><b>9</b><span>access states with a clear next owner</span></div>
+<div><b>10</b><span>notification types, all deep-linked</span></div>
+<div><b>1</b><span>reusable Manage Access panel</span></div>
+</div>
+</div></header>
+
+<style>
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.q div{border-radius:16px;padding:22px;background:var(--r3);font:600 19px/1.3 var(--fd);letter-spacing:-.01em;color:var(--ink)}
+.q small{display:block;font:500 13px var(--f);color:var(--r);margin-bottom:10px}
+ul.ck{list-style:none;display:grid;gap:10px;margin-top:18px}ul.ck li{padding-left:28px;position:relative;color:var(--g1)}
+ul.ck li:before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;border:4px solid var(--r)}
+.proc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:44px}
+.proc div{border-top:3px solid var(--r);padding-top:12px;font-size:14px;color:var(--g2);line-height:1.4}.proc b{display:block;font:600 16px var(--fd);color:var(--ink);margin-bottom:4px}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}.g4,.q{grid-template-columns:1fr 1fr}.proc{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.g4,.q{grid-template-columns:1fr}}
+</style>
+<section id="brief"><div class="wrap">
+<div class="g2" data-r>
+<div><p class="kick">The brief</p><h2>Approved AI ideas were stalling between governance and delivery.</h2></div>
+<div><p>An AI council could approve a use case, but nothing carried it forward. Architecture, cloud provisioning, connectors and access were handled in emails and tickets, so owners couldn't see progress and engineers didn't know they'd been assigned anything.</p>
+<p style="margin-top:14px">The ask was one portal where a business owner submits an idea, governance reviews it, and the platform team provisions a governed workspace, with the right people pulled in at each stage.</p></div>
+</div>
+<div data-r><p class="kick" style="margin-top:64px">Design goal: at any moment, every person can answer four questions</p>
+<div class="q"><div><small>Access</small>Why do I have access?</div><div><small>Responsibility</small>What is my responsibility?</div><div><small>Action</small>What action is expected from me?</div><div><small>Outcome</small>What happens next?</div></div></div>
+<div class="g3" style="margin-top:56px" data-r>
+<div class="card"><h4>Requirements</h4><ul class="ck small"><li>Submit, track and resume AI use cases</li><li>Show governance and provisioning status side by side</li><li>Role-based team assignment with accept and reject</li><li>Platform-wide user management (added in v2)</li></ul></div>
+<div class="card"><h4>Constraints</h4><ul class="ck small"><li>Regulated industry: every access change needs a reason and an audit entry</li><li>Existing 9-stage lifecycle must stay unchanged</li><li>Some cloud services not yet supported, so the UI must say so up front</li></ul></div>
+<div class="card"><h4>Success looks like</h4><ul class="ck small"><li>No use case waiting on someone who doesn't know it</li><li>One pattern for every access change</li><li>Engineers can build from the spec without design meetings</li></ul></div>
+</div>
+<div class="proc" data-r>
+<div><b>Requirements</b>Stakeholder workshops, lifecycle audit</div><div><b>Discovery</b>Role interviews, ticket analysis</div><div><b>Roles</b>Hierarchy and permission matrix</div><div><b>Flows</b>Assign, request, accept, revoke</div><div><b>Wireframes</b>Five greyscale frames, reviewed</div><div><b>Mockups</b>High fidelity in Figma</div><div><b>Brand</b>Logo and motion</div><div><b>Handoff</b>Tokens, states, rules, criteria</div>
+</div>
+</div></section>
+<style>
+.sysd{margin-top:44px;background:#111214;border-radius:22px;padding:clamp(16px,3vw,32px);overflow-x:auto;color-scheme:dark}
+.sysd svg{display:block;min-width:820px;width:100%;height:auto}
+.sysd text{font-family:Inter,system-ui,sans-serif}
+.sysk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.sysk div{border-top:2px solid var(--line);padding-top:12px;font-size:14.5px;color:var(--g1);line-height:1.5}.sysk b{display:block;color:var(--ink);font:600 16px var(--fd);margin-bottom:4px}
+@media(max-width:820px){.sysk{grid-template-columns:1fr}}
+.sysd .flow{stroke-dasharray:6 8;animation:flow 1.6s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}
+</style>
+<section id="system-map"><div class="wrap">
+<div class="g2" data-r><div><p class="kick">The system, abstracted</p><h2>Three lanes, one record, a gate in the middle.</h2></div>
+<p>Before any screen, I mapped the platform as a single record moving through three lanes of responsibility. The governance gate is the only place the record can stop by design; everywhere else, a stall means someone hasn't been told. That reframing drove the whole access model.</p></div>
+<div class="sysd" data-r>
+<svg viewBox="0 0 1000 390" role="img" aria-label="Use case record moving from Submit through Review, the governance gate, Plan, Provision, Connect and Deliver across business, governance and platform lanes">
+<g font-size="12.5" font-weight="600" fill="#7D8088"><text x="18" y="80">Business</text><text x="18" y="200">Governance</text><text x="18" y="320">Platform and</text><text x="18" y="337">engineering</text></g>
+<g stroke="#26282D"><line x1="130" y1="135" x2="985" y2="135"/><line x1="130" y1="255" x2="985" y2="255"/></g>
+<g font-size="12" fill="#9C9EA6" text-anchor="middle"><text x="190" y="28">Submit</text><text x="320" y="28">Review</text><text x="450" y="28">Gate</text><text x="580" y="28">Plan</text><text x="710" y="28">Provision</text><text x="830" y="28">Connect</text><text x="945" y="28">Deliver</text></g>
+<path class="flow" d="M190 75 C 250 75, 260 195, 320 195 L 450 195 C 510 195, 520 315, 580 315 L 830 315 C 890 315, 890 75, 945 75" fill="none" stroke="#E5251B" stroke-width="2.5"/>
+<g fill="#111214" stroke="#ECEDEF" stroke-width="2"><circle cx="190" cy="75" r="14"/><circle cx="320" cy="195" r="14"/><circle cx="580" cy="315" r="14"/><circle cx="710" cy="315" r="14"/><circle cx="830" cy="315" r="14"/></g>
+<rect x="436" y="181" width="28" height="28" transform="rotate(45 450 195)" fill="#E5251B"/>
+<circle cx="945" cy="75" r="20" fill="#E5251B"/><circle cx="945" cy="75" r="7" fill="#fff"/>
+<g font-size="12" fill="#ECEDEF" text-anchor="middle"><text x="190" y="112">Business Owner</text><text x="320" y="232">AI council</text><text x="450" y="240">Approve or reject</text><text x="580" y="352">IT Lead</text><text x="710" y="352">Lead Provisioner</text><text x="830" y="352">Developers</text><text x="945" y="118">Owner and users</text></g>
+<g font-size="11.5" fill="#E5251B" font-weight="600"><text x="655" y="262">Manage Access chain starts here</text></g>
+<path d="M660 268 L 596 304" stroke="#E5251B" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+<g font-size="11.5" fill="#A57BFF" font-weight="600"><text x="655" y="200">Platform Lead fills IT Lead gaps</text></g>
+<path d="M660 206 L 588 300" stroke="#7A3FE0" stroke-width="1.2" fill="none" stroke-dasharray="3 3"/>
+</svg></div>
+<div class="sysk" data-r>
+<div><b>One record, never copied</b>Governance, provisioning and access all read and write the same use case. There is no hand-off document.</div>
+<div><b>Stops are designed, stalls are bugs</b>The gate can hold a use case. Anywhere else, waiting must name a person and appear in their action strip.</div>
+<div><b>Lanes, not departments</b>Roles map to lanes of responsibility, so the model survives reorganisations and new roles like the Platform Lead.</div>
+</div>
+</div></section>
+
+<style>
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:48px}
+.tier{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.tier+.tier{margin-top:34px;position:relative}.tier+.tier:before{content:"";position:absolute;top:-30px;left:50%;height:24px;border-left:2px dashed var(--g2);opacity:.5}
+.rl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;width:250px;text-align:left;transition:border-color .2s,transform .2s}
+.rl:hover,.rl.on{border-color:var(--r);transform:translateY(-2px)}
+.rl b{font:600 17px var(--fd);display:flex;align-items:center;gap:8px}.rl span{display:block;font-size:13.5px;color:var(--g2);margin-top:4px;line-height:1.45}
+.rl i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.new{font:600 11.5px var(--f);background:var(--r);color:#fff;padding:2px 8px;border-radius:99px;margin-left:auto}
+.rdet{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.rdet .card h4{font-size:15px;color:var(--g2);font-family:var(--f);font-weight:600;letter-spacing:0;margin-bottom:6px}
+@media(max-width:820px){.rdet{grid-template-columns:1fr}.rl{width:100%}.tier{width:100%;flex-direction:column}}
+</style>
+<section class="alt" id="roles"><div class="wrap">
+<div data-r><p class="kick">Users and roles</p><h2>Six roles, one chain of responsibility.</h2>
+<p class="lead">Most access problems turned out to be handoff problems, not permission problems. So the model is a chain: each role brings in the one below it, and nobody acts until they've accepted. Pick a role to see what it owns.</p></div>
+<div class="tree" id="tree" data-r></div>
+<div class="rdet" id="rdet" aria-live="polite"></div>
+</div></section>
+
+<style>
+.ia{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px}
+.ia .card{padding:20px}.ia h4{display:flex;align-items:center;gap:8px}.ia h4:before{content:"";width:8px;height:8px;border-radius:2px;background:var(--r)}
+.ia ul{list-style:none;margin-top:12px;display:grid;gap:7px;font-size:14.5px;color:var(--g1)}.ia li{padding:8px 10px;background:var(--alt);border-radius:9px}
+.ia li.k{background:var(--r3);color:var(--ink);font-weight:600}
+.lc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;margin-top:22px}
+.lc div{text-align:center;font-size:12.5px;line-height:1.3;color:var(--g2)}
+.lc i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 8px;border-radius:50%;background:var(--grb);color:var(--gr);font:700 13px var(--fd);font-style:normal}
+.lc .cur i{background:var(--r);color:#fff;box-shadow:0 0 0 5px var(--r3)}.lc .nx i{background:var(--gy);color:var(--g2)}
+@media(max-width:900px){.ia{grid-template-columns:1fr 1fr}.lc{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
+@media(max-width:520px){.ia{grid-template-columns:1fr}}
+</style>
+<section id="ia"><div class="wrap">
+<div data-r><p class="kick">Structure</p><h2>Access lives inside the use case, not in a separate admin screen.</h2>
+<p class="lead">Early drafts had a standalone access modal, which hid access away from where people actually work. It became the Team &amp; Access section of each use case, reachable from notifications, an action strip and the use case itself.</p></div>
+<div class="ia" data-r>
+<div class="card"><h4>Home</h4><ul><li>Start a new use case</li><li>Resume a draft</li><li>Active pipeline</li><li>Explore examples</li></ul></div>
+<div class="card"><h4>Use Cases</h4><ul><li class="k">Needs your action strip</li><li>My Use Cases</li><li>Assigned to Me</li><li>Explore Use Cases</li></ul></div>
+<div class="card"><h4>Use Case Details</h4><ul><li>Overview and governance</li><li class="k">Team &amp; Access</li><li>Lifecycle and provisioning</li><li>Activity history</li></ul></div>
+<div class="card"><h4>Platform Admin <span class="new" style="margin-left:6px">v2</span></h4><ul><li class="k">Users</li><li>Use cases without an IT Lead</li><li>Access audit</li><li>Agent Catalog, Knowledge Fabric</li></ul></div>
+</div>
+<div class="card" style="margin-top:22px" data-r><h4>The 9-stage lifecycle, kept as is</h4><p class="small" style="font-size:14.5px;margin-top:4px">Each stage shows owner, duration and date on hover. The current stage expands into a provisioning card with per-resource progress.</p>
+<div class="lc"><div><i>✓</i>Approved</div><div><i>✓</i>Data &amp; Knowledge</div><div><i>✓</i>Tools &amp; Agents</div><div><i>✓</i>Channels</div><div><i>✓</i>Memory State</div><div class="cur"><i>6</i>Operating Requirements</div><div class="nx"><i>7</i>Model &amp; Capacity</div><div class="nx"><i>8</i>Region Readiness</div><div class="nx"><i>9</i>Infra &amp; Deploy</div></div></div>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:22px;margin-top:44px;align-items:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);font-size:14.5px;font-weight:600;background:var(--card)}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{list-style:none;margin-top:18px;display:grid;gap:8px}
+.steps li button{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14.5px;line-height:1.45;color:var(--g1)}
+.steps li button b{display:block;color:var(--ink);font-size:15px}
+.steps li button i{width:26px;height:26px;border-radius:50%;background:var(--gy);display:grid;place-items:center;font:700 12px var(--fd);font-style:normal;color:var(--g2)}
+.steps li button.on{border-color:var(--r);box-shadow:0 8px 24px -12px rgba(229,37,27,.45)}.steps li button.on i{background:var(--r);color:#fff}
+.steps li button.done i{background:var(--grb);color:var(--gr)}
+.nav2{display:flex;gap:8px;margin-top:14px}.nav2 button{min-height:44px;padding:0 18px;border-radius:12px;background:var(--r);color:#fff;font-weight:600;font-size:14.5px}.nav2 button.ln{background:transparent;border:1px solid var(--line);color:var(--ink)}
+/* product UI (always light: it's the product) */
+.ui{background:#fff;color:#16171A;border-radius:18px;border:1px solid #E3E4E8;box-shadow:0 30px 70px -30px rgba(20,21,24,.35);overflow:hidden;font-size:13.5px;color-scheme:light}
+.ui .bar{background:#E5251B;color:#fff;display:flex;align-items:center;gap:8px;padding:10px 14px;font:700 14px var(--fd)}.ui .bar svg{width:22px;height:22px;color:#fff}
+.ui .bar .who{margin-left:auto;font:500 12px var(--f);background:rgba(0,0,0,.18);padding:4px 10px;border-radius:99px}
+.ui .bd{padding:16px}
+.ui h5{font:700 16px var(--fd);letter-spacing:-.01em}.ui .sub{color:#6B6E76;font-size:12.5px}
+.ban{margin-top:12px;padding:10px 12px;border-radius:10px;background:#FFF0EE;color:#7A1912;font-size:13px;line-height:1.45}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #EEEFF2}
+.row:last-child{border:0}.row .rn{font-weight:600}.row .pn{color:#3B3D43;overflow-wrap:anywhere}.row .pn small{display:block;color:#8A8D95;font-size:11.5px}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.bdg:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-act{background:#E7F7EE;color:#167A43}.b-pen{background:#FFF6DD;color:#8A5E00}.b-dec{background:#FDEBEA;color:#B4231A}.b-req{background:#EAF0FF;color:#2450B5}.b-gy{background:#EEEFF1;color:#5A5D65}.b-na{background:#F5F5F7;color:#8A8D95}
+.ab{font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid #E3E4E8;white-space:nowrap}.ab.p{background:#E5251B;color:#fff;border-color:#E5251B}
+.toast{margin-top:12px;padding:10px 12px;border-radius:10px;background:#16171A;color:#fff;font-size:12.5px;display:flex;gap:8px;align-items:center}.toast:before{content:"✓";color:#4CC38A;font-weight:700}
+.noti{margin-top:12px;border:1px solid #EEEFF2;border-radius:10px;padding:10px 12px;font-size:12.5px;display:grid;grid-template-columns:8px 1fr;gap:10px}.noti i{width:8px;height:8px;border-radius:50%;background:#E5251B;margin-top:5px}
+.noti b{display:block;font-size:13px}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+@media(max-width:480px){.row{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="alt" id="access"><div class="wrap">
+<div data-r><p class="kick">Manage Access, the core flow</p><h2>Every access change uses the same six-step pattern.</h2>
+<p class="lead">Select role, search person, select, review, add a reason, confirm. No extra confirmation screens. Run through the three real scenarios below and watch the Team &amp; Access panel update.</p></div>
+<div class="sim" data-r>
+<div>
+<div class="tabs" role="tablist" id="scTabs"></div>
+<ol class="steps" id="steps"></ol>
+<div class="nav2"><button class="ln" id="prev">Back</button><button id="next">Next step</button></div>
+</div>
+<div class="ui" aria-live="polite"><div class="bar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>Synapse<span class="who" id="who"></span></div>
+<div class="bd" id="panel"></div></div>
+</div>
+<p class="small" style="font-size:13px;color:var(--g2);margin-top:14px">People and use case names are sample data.</p>
+</div></section>
+
+<style>
+.mx{margin-top:40px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.mx table{border-collapse:collapse;width:100%;min-width:860px;font-size:14px}
+.mx th,.mx td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mx thead th{font:600 13.5px var(--f);color:var(--g2);background:var(--alt)}
+.mx th button{min-height:36px;font-weight:600;text-align:left;border-radius:8px;padding:0 4px}
+.mx td.y{color:var(--gr);font-weight:600}.mx td.n{color:var(--g2)}
+.mx .hl{background:var(--r3)}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.st div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--g1);line-height:1.45}
+.st .bdg{margin-bottom:8px}
+@media(max-width:820px){.st{grid-template-columns:1fr}}
+</style>
+<section id="perm"><div class="wrap">
+<div class="g2" data-r><div><p class="kick">Permission model</p><h2>You act on one level below you. Nobody changes their own role.</h2></div>
+<p>The rule fits in one sentence, so people could predict what they'd be allowed to do before trying. The Platform Lead sits beside the chain rather than in it: they manage users across the platform and fill IT Lead gaps on existing use cases, without touching delivery roles. Click a column heading to highlight a role.</p></div>
+<div class="mx" data-r><table id="mx"></table></div>
+<h3 style="margin-top:56px" data-r>Status model: every badge names the next owner</h3>
+<div class="st" id="st" data-r></div>
+</div></section>
+<style>
+/* wireframes */
+.wfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
+.wfc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wfc>h4{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}.wfc>h4 small{font:500 13px var(--f);color:var(--g2);letter-spacing:0}
+.wf{position:relative;background:#FBFBFC;border:1.5px solid #CFD2D8;border-radius:10px;padding:12px;display:grid;gap:9px;color-scheme:light;aspect-ratio:16/10;align-content:start;overflow:hidden;font:600 10px var(--f);color:#8A8D95}
+.wfc .wf{aspect-ratio:auto;min-height:220px}
+.wf .r{display:flex;gap:8px;align-items:center}.wf .c{display:grid;gap:6px;align-content:start}
+.wf i{display:block;background:#DADDE2;border-radius:4px;height:8px;flex:none}
+.wf i.t{height:16px;background:#B9BDC5}.wf i.k{height:12px;background:#C7CAD1}.wf i.f{flex:1}
+.wf b{display:grid;place-items:center;border:1.5px dashed #B9BDC5;border-radius:8px;background:#F1F2F4;font-weight:600}
+.wf u{display:inline-block;text-decoration:none;height:18px;border-radius:99px;background:#9DA1AA;flex:none}
+.wf u.o{background:none;border:1.5px solid #B9BDC5}
+.wf s{display:block;border:1.5px solid #D6D9DE;border-radius:7px;padding:7px;text-decoration:none;background:#fff}
+.wf em{display:block;width:12px;height:12px;border-radius:50%;background:#C7CAD1;flex:none}
+.wf .bar{height:22px;background:#E6E8EB;border-radius:6px;display:flex;align-items:center;gap:6px;padding:0 8px}
+.pin{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--r);color:#fff;font:700 11px/20px var(--f);text-align:center;box-shadow:0 0 0 3px rgba(229,37,27,.18)}
+.notes{list-style:none;margin-top:12px;display:grid;gap:6px;font-size:13.5px;color:var(--g1);counter-reset:n}
+.notes li{display:grid;grid-template-columns:22px 1fr;gap:8px;line-height:1.45}.notes li:before{counter-increment:n;content:counter(n);width:18px;height:18px;border-radius:50%;background:var(--r3);color:var(--r);font:700 10.5px/18px var(--f);text-align:center;margin-top:2px}
+@media(max-width:900px){.wfg{grid-template-columns:1fr}}
+</style>
+<section class="alt" id="wire"><div class="wrap">
+<div class="g2" data-r><div><p class="kick">Wireframes</p><h2>Structure first, settled in greyscale.</h2></div>
+<p>Five low-fidelity frames set hierarchy, density and where decisions happen before any colour was added. Each was reviewed with product, governance and platform engineering, and the numbered notes record what changed or was fixed at this stage.</p></div>
+<div class="wfg">
+
+<div class="wfc" data-r><h4>Home <small>Wireframe 01</small></h4>
+<div class="wf" id="wf1">
+<div class="bar"><em></em><i style="width:60px"></i><i class="f" style="background:none"></i><u style="width:40px"></u></div>
+<div class="r" style="justify-content:center"><u style="width:46px"></u><u class="o" style="width:46px"></u><u class="o" style="width:60px"></u><u class="o" style="width:60px"></u><u class="o" style="width:52px"></u></div>
+<div class="r" style="align-items:stretch;gap:12px"><div class="c" style="flex:1"><i class="t" style="width:90%"></i><i class="t" style="width:70%"></i><i style="width:95%"></i><i style="width:80%"></i><u style="width:90px;margin-top:4px"></u><s><i style="width:60%"></i></s></div><b style="flex:1;min-height:90px">Orchestration visual</b></div>
+<div class="r"><s style="flex:1"><i class="k" style="width:70%"></i></s><s style="flex:1"><i class="k" style="width:60%"></i></s><s style="flex:1"><i class="k" style="width:75%"></i></s></div>
+<span class="pin" style="left:30%;top:55%">1</span><span class="pin" style="left:47%;top:71%">2</span><span class="pin" style="right:6%;top:30%">3</span>
+</div>
+<ol class="notes"><li>One primary action. "Start new use case" is the only filled button on the page.</li><li>A resume prompt for drafts, so returning owners skip the menu.</li><li>The visual explains the five-step journey instead of decorating the page.</li></ol></div>
+
+<div class="wfc" data-r><h4>Use case list <small>Wireframe 02</small></h4>
+<div class="wf" id="wf2">
+<div class="bar"><em></em><i style="width:60px"></i><i class="f" style="background:none"></i><u style="width:40px"></u></div>
+<div class="r"><div class="c" style="flex:1"><i class="t" style="width:40%"></i><i style="width:60%"></i></div><u style="width:84px"></u></div>
+<div class="r"><s style="flex:1"><i class="k" style="width:40%"></i></s><s style="flex:1"><i class="k" style="width:40%"></i></s><s style="flex:1"><i class="k" style="width:40%"></i></s><s style="flex:1"><i class="k" style="width:40%"></i></s><s style="flex:1;border-color:#9DA1AA"><i class="k" style="width:40%"></i></s></div>
+<div class="c" style="gap:7px"><div class="r"><i style="width:22%"></i><i style="width:14%"></i><i style="width:14%"></i><i style="width:14%"></i><i class="f"></i></div><div class="r"><i style="width:22%;background:#C7CAD1"></i><i style="width:14%"></i><u style="width:40px;height:10px"></u><u style="width:40px;height:10px"></u><i class="f"></i></div><div class="r"><i style="width:22%;background:#C7CAD1"></i><i style="width:14%"></i><u style="width:40px;height:10px"></u><u style="width:40px;height:10px"></u><i class="f"></i></div><div class="r"><i style="width:22%;background:#C7CAD1"></i><i style="width:14%"></i><u style="width:40px;height:10px"></u><u style="width:40px;height:10px"></u><i class="f"></i></div><div class="r"><i style="width:22%;background:#C7CAD1"></i><i style="width:14%"></i><u style="width:40px;height:10px"></u><u style="width:40px;height:10px"></u><i class="f"></i></div></div>
+<span class="pin" style="right:5%;top:33%">1</span><span class="pin" style="left:52%;top:52%">2</span><span class="pin" style="right:12%;top:62%">3</span>
+</div>
+<ol class="notes"><li>"Action required" is the one KPI tile that filters the table when clicked.</li><li>Governance and provisioning are separate columns. They move at different speeds.</li><li>Next action is written in words, never an icon.</li></ol></div>
+
+<div class="wfc" data-r><h4>Use case details <small>Wireframe 03</small></h4>
+<div class="wf" id="wf3">
+<div class="bar"><em></em><i style="width:60px"></i><i class="f" style="background:none"></i><u style="width:40px"></u></div>
+<div class="r"><div class="c" style="flex:1"><i class="t" style="width:45%"></i><i style="width:30%"></i></div><u style="width:84px"></u></div>
+<div class="r" style="justify-content:space-between"><em></em><em></em><em></em><em></em><em></em><em style="background:#6F737C;width:16px;height:16px"></em><em></em><em></em><em></em></div>
+<div class="r" style="align-items:stretch;gap:10px"><s style="flex:1.3;border-color:#9DA1AA;display:grid;gap:7px"><i class="k" style="width:40%"></i><i class="f"></i><i class="f"></i><i class="f" style="width:60%"></i><i class="f" style="width:20%"></i></s><div class="c" style="flex:1"><s><i style="width:70%"></i><i style="width:50%;margin-top:5px"></i></s><s><i style="width:60%"></i><u style="width:50px;height:12px;margin-top:5px"></u></s></div></div>
+<span class="pin" style="left:59%;top:39%">1</span><span class="pin" style="left:6%;top:62%">2</span><span class="pin" style="right:4%;top:64%">3</span>
+</div>
+<ol class="notes"><li>The 9-stage lifecycle stays exactly as the platform defines it; only the current stage is emphasised.</li><li>The current stage expands into per-resource progress with an owning team.</li><li>Blockers name a person and carry the button that unblocks them.</li></ol></div>
+
+<div class="wfc" data-r><h4>Manage Access panel <small>Wireframe 04</small></h4>
+<div class="wf" id="wf4">
+<div class="bar"><em></em><i style="width:60px"></i><i class="f" style="background:none"></i><u style="width:40px"></u></div>
+<div class="r" style="align-items:stretch;gap:10px;flex:1"><div class="c" style="flex:1;opacity:.45"><i class="t" style="width:60%"></i><i class="f"></i><i class="f"></i><b style="min-height:70px">Details (dimmed)</b></div>
+<s style="flex:1.2;display:grid;gap:8px;border-color:#9DA1AA"><i class="k" style="width:50%"></i><s style="background:#F1F2F4"><i style="width:80%"></i></s>
+<div class="r"><i style="width:30%"></i><i class="f"></i><u style="width:34px;height:10px"></u></div><div class="r"><i style="width:30%"></i><i class="f"></i><u style="width:34px;height:10px"></u><u class="o" style="width:28px;height:12px"></u></div><div class="r"><i style="width:30%"></i><i class="f" style="background:#EEF0F2"></i><u style="width:28px;height:12px"></u></div><div class="r"><i style="width:30%"></i><i class="f" style="background:#EEF0F2"></i><u class="o" style="width:28px;height:12px"></u></div></s></div>
+<span class="pin" style="right:40%;top:30%">1</span><span class="pin" style="right:3%;top:48%">2</span><span class="pin" style="right:3%;top:73%">3</span>
+</div>
+<ol class="notes"><li>A banner at the top answers "why do I have access, and what's waiting for me".</li><li>Every row shows person, status badge and only the actions this viewer is allowed.</li><li>Rows below your level are visible but read-only. Nothing is hidden, so the chain stays legible.</li></ol></div>
+
+<div class="wfc" data-r style="grid-column:1/-1"><h4>Assign or invite, the six-step pattern <small>Wireframe 05</small></h4>
+<div class="wf" id="wf5" style="aspect-ratio:auto">
+<div class="r" style="justify-content:space-between"><div class="r"><em style="background:#6F737C"></em><i style="width:50px"></i></div><i class="f" style="height:2px"></i><div class="r"><em style="background:#6F737C"></em><i style="width:50px"></i></div><i class="f" style="height:2px"></i><div class="r"><em style="background:#6F737C"></em><i style="width:50px"></i></div><i class="f" style="height:2px"></i><div class="r"><em></em><i style="width:50px"></i></div><i class="f" style="height:2px"></i><div class="r"><em></em><i style="width:50px"></i></div><i class="f" style="height:2px"></i><div class="r"><em></em><i style="width:50px"></i></div></div>
+<div class="r" style="align-items:stretch;gap:12px"><div class="c" style="flex:1"><s><div class="r"><em style="width:10px;height:10px"></em><i style="width:40%"></i></div></s><s style="border-color:#9DA1AA"><div class="r"><em></em><div class="c" style="flex:1"><i style="width:50%;background:#B9BDC5"></i><i style="width:70%"></i></div></div></s><s><div class="r"><em></em><div class="c" style="flex:1"><i style="width:45%"></i><i style="width:65%"></i></div></div></s></div>
+<div class="c" style="flex:1"><s><i style="width:40%"></i><i style="width:70%;margin-top:5px"></i></s><s style="min-height:46px"><i style="width:30%"></i></s><div class="r" style="justify-content:flex-end"><u class="o" style="width:56px"></u><u style="width:96px"></u></div></div></div>
+<span class="pin" style="left:3%;top:8%">1</span><span class="pin" style="left:44%;top:50%">2</span><span class="pin" style="right:3%;top:58%">3</span>
+</div>
+<ol class="notes"><li>Select role, search, select, review, reason and note, confirm. The same stepper for invites, reassignments, requests and the Platform Lead's assignments.</li><li>Search returns name, ID and email only, so people are not judged by title or seniority.</li><li>A reason is required for every change; it is shown to the invitee and written to the audit trail.</li></ol></div>
+</div>
+</div></section>
+
+<style>
+.scr{display:grid;gap:64px;margin-top:44px}
+.scr .lab{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,2fr);gap:32px;align-items:start}
+.seg{display:inline-flex;background:var(--gy);border-radius:12px;padding:3px;margin-top:16px}
+.seg button{min-height:40px;padding:0 14px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--g2)}.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.bw{border-radius:14px;overflow:hidden;background:#fff;border:1px solid #DFE1E5;box-shadow:0 40px 80px -36px rgba(20,21,24,.45),0 2px 6px rgba(20,21,24,.06);color-scheme:light;color:#16171A;font-size:13.5px}
+.bw .chrome{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#F2F3F5;border-bottom:1px solid #E3E5E8}
+.bw .chrome i{width:10px;height:10px;border-radius:50%;background:#D5D7DB}
+.bw .chrome span{margin-left:10px;flex:1;max-width:340px;background:#fff;border-radius:7px;padding:3px 10px;font-size:11.5px;color:#7A7D85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bw .vw{display:grid}.bw .wf{border:0;border-radius:0;aspect-ratio:auto;min-height:100%;padding:18px;gap:12px}
+.bw .ui{border:0;border-radius:0;box-shadow:none}
+.home{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:center}
+.home h6{font:700 30px/1.02 var(--fd);letter-spacing:-.035em}.home h6 em{font-style:normal;color:#E5251B}
+.pill{display:inline-flex;gap:6px;background:#F2F3F5;padding:4px;border-radius:99px;margin-bottom:14px;flex-wrap:wrap}.pill span{padding:5px 12px;border-radius:99px;font-size:12px}.pill .on{background:#E5251B;color:#fff}
+.btnr{display:inline-block;background:#E5251B;color:#fff;font-weight:600;font-size:12.5px;padding:8px 14px;border-radius:99px;margin-top:12px}
+.orch{aspect-ratio:4/3;border-radius:14px;background:radial-gradient(circle at 50% 45%,#FFE7E4,#FFF 70%);position:relative;border:1px solid #F1E3E1}
+.orch svg{position:absolute;inset:0;width:100%;height:100%}
+.adv{margin-top:12px;font-size:12px;background:#FFF0EE;color:#7A1912;padding:7px 10px;border-radius:99px;display:inline-block}
+.kp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #EEEFF2;border-radius:12px;margin:12px 0}
+.kp div{padding:10px 12px;border-right:1px solid #EEEFF2;font-size:11px;color:#8A8D95}.kp div:last-child{border:0}.kp b{display:block;font:700 18px var(--fd);color:#16171A}
+.tb{overflow-x:auto}.tb table{width:100%;border-collapse:collapse;min-width:640px;font-size:12.5px}.tb th{color:#8A8D95;font-weight:600;font-size:11px;text-align:left;padding:8px;border-bottom:1px solid #EEEFF2}.tb td{padding:9px 8px;border-bottom:1px solid #F2F3F5}
+.mtr{height:4px;background:#EEEFF2;border-radius:4px;margin-top:5px;width:80px}.mtr i{display:block;height:100%;border-radius:4px;background:#2E63D9}
+.det{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin-top:12px}
+.pv{border:2px solid #E5251B;border-radius:12px;overflow:hidden}.pv .h{background:#E5251B;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;font:700 15px var(--fd)}
+.pv .it{padding:8px 12px;border-bottom:1px solid #F2F3F5;font-size:12px}.pv .it .mtr{width:100%;height:5px}.pv .it .mtr i{background:#1F9D57}
+.blk{border:1px solid #F7C9C5;background:#FFF5F4;border-radius:10px;padding:10px 12px;font-size:12px;margin-bottom:10px}.blk b{display:block;color:#B4231A;font-size:12.5px}
+.lcm{display:flex;justify-content:space-between;gap:4px;margin-top:12px}.lcm i{width:22px;height:22px;border-radius:50%;background:#E7F7EE;color:#167A43;font:700 10px/22px var(--f);text-align:center;font-style:normal}.lcm i.c{background:#E5251B;color:#fff;box-shadow:0 0 0 4px #FFE3E0}.lcm i.n{background:#EEEFF1;color:#8A8D95}
+.ma{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);min-height:330px}
+.ma .dim{padding:16px;background:#F6F6F8;opacity:.55;border-right:1px solid #E3E5E8}
+.ma .side{padding:16px;box-shadow:-20px 0 40px -24px rgba(0,0,0,.25)}
+.ma .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #EEEFF2}
+@media(max-width:900px){.scr .lab,.home,.det,.ma{grid-template-columns:1fr}.kp{grid-template-columns:repeat(3,minmax(0,1fr))}.ma .dim{display:none}}
+</style>
+<section id="screens"><div class="wrap">
+<div data-r><p class="kick">High-fidelity mockups</p><h2>The same frames, finished.</h2>
+<p class="lead">Colour arrives only where it carries meaning: red for the platform and your next action, four status hues for state. Switch any screen back to its wireframe to compare.</p></div>
+<div class="scr">
+
+<div class="lab" data-r><div><h3>Home</h3><p style="margin-top:10px">A single primary action, a resume prompt and a platform advisory placed before someone reaches a limitation, not after.</p><div class="seg" data-wf="wf1"><button class="on">Final</button><button>Wireframe</button></div></div>
+<div class="bw"><div class="chrome"><i></i><i></i><i></i><span>synapse.app/home</span></div><div class="vw">
+<div class="ui"><div class="bar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>Synapse<span class="who">Business Owner</span></div><div class="bd" style="padding:22px">
+<div class="pill"><span class="on">Home</span><span>About</span><span>Agent Catalog</span><span>Knowledge Fabric</span><span>Use Cases</span></div>
+<div class="home"><div><h6>Move approved AI into a <em>real solution</em></h6><p class="sub" style="margin-top:10px;font-size:13px">Follow council reviews, continue architecture after approval and deploy governed infrastructure in one connected experience.</p><span class="btnr">+ Start new use case</span>
+<div class="noti" style="margin-top:14px"><i style="background:#C98A05"></i><div><b>You have a draft waiting</b>Clinical Trial Insight Copilot · last edited 2 hours ago</div></div></div>
+<div class="orch"><svg viewBox="0 0 300 225" aria-label="Orchestration steps"><g font-family="Inter" font-size="10" font-weight="600" fill="#16171A" text-anchor="middle">
+<path d="M40 170 C 80 60, 140 60, 150 112 S 230 170, 262 62" fill="none" stroke="#E5251B" stroke-width="2" stroke-dasharray="4 5"/>
+<g><circle cx="40" cy="170" r="13" fill="#fff" stroke="#E5251B" stroke-width="2"/><text x="40" y="198">Submit</text></g>
+<g><circle cx="92" cy="86" r="13" fill="#fff" stroke="#E5251B" stroke-width="2"/><text x="92" y="66">Plan</text></g>
+<g><circle cx="150" cy="112" r="20" fill="#E5251B"/><circle cx="150" cy="112" r="7" fill="#fff"/><text x="150" y="150">Provision</text></g>
+<g><circle cx="212" cy="150" r="13" fill="#fff" stroke="#E5251B" stroke-width="2"/><text x="212" y="180">Connect</text></g>
+<g><circle cx="262" cy="62" r="13" fill="#fff" stroke="#E5251B" stroke-width="2"/><text x="262" y="42">Deliver</text></g></g></svg></div></div>
+<span class="adv">Platform advisory: publishing agents to the cloud AI studio isn't supported here yet.</span>
+</div></div></div></div></div>
+
+<div class="lab" data-r><div><h3>Use case list</h3><p style="margin-top:10px">A table rather than cards, because owners compare many use cases at once. Status badges and the next action carry the reading order.</p><div class="seg" data-wf="wf2"><button class="on">Final</button><button>Wireframe</button></div></div>
+<div class="bw"><div class="chrome"><i></i><i></i><i></i><span>synapse.app/use-cases/mine</span></div><div class="vw">
+<div class="ui"><div class="bar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>Synapse<span class="who">Business Owner</span></div><div class="bd">
+<h5>My Use Cases</h5><p class="sub">Drafts, active submissions, completed and rejected requests.</p>
+<div class="kp"><div><b>24</b>Total</div><div><b>2</b>Drafts</div><div><b style="color:#2E63D9">8</b>In progress</div><div><b style="color:#1F9D57">10</b>Completed</div><div><b style="color:#E5251B">4</b>Action required</div></div>
+<div class="tb"><table><thead><tr><th>Use case</th><th>Stage</th><th>Governance</th><th>Provisioning</th><th>Next action</th></tr></thead><tbody>
+<tr><td><b>Clinical Trial Insight Copilot</b></td><td>AI CoE review<div class="mtr"><i style="width:35%"></i></div></td><td><span class="bdg b-req">In progress</span></td><td><span class="bdg b-req">In progress</span></td><td>Awaiting CoE review</td></tr>
+<tr><td><b>Customer Support Assistant</b></td><td>Enterprise governance<div class="mtr"><i style="width:45%"></i></div></td><td><span class="bdg b-pen">Pending</span></td><td><span class="bdg b-gy">Not started</span></td><td>Awaiting approval</td></tr>
+<tr><td><b>Medical Knowledge Agent</b></td><td>Production<div class="mtr"><i style="width:100%"></i></div></td><td><span class="bdg b-act">Completed</span></td><td>—</td><td>None</td></tr>
+<tr><td><b>Research Insights Agent</b></td><td>Rejected</td><td><span class="bdg b-dec">Rejected</span></td><td>—</td><td style="color:#B4231A">Review rejection reason</td></tr>
+</tbody></table></div></div></div></div></div></div>
+
+<div class="lab" data-r><div><h3>Use case details</h3><p style="margin-top:10px">The current stage is the loudest element on the page. Each resource shows its owning team and progress; blockers name who acts.</p><div class="seg" data-wf="wf3"><button class="on">Final</button><button>Wireframe</button></div></div>
+<div class="bw"><div class="chrome"><i></i><i></i><i></i><span>synapse.app/use-cases/UC-2025-0312</span></div><div class="vw">
+<div class="ui"><div class="bar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>Synapse<span class="who">Developer</span></div><div class="bd">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><h5>Quality Event Summarizer</h5><p class="sub">UC-2025-0312 · Platform AI CoE</p></div><span class="ab p">Manage Access</span></div>
+<div class="lcm"><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>✓</i><i class="c">6</i><i class="n">7</i><i class="n">8</i><i class="n">9</i></div>
+<div class="det"><div class="pv"><div class="h"><span>Provisioning</span><span>70%</span></div>
+<div class="it">AI workspace · Platform Eng<div class="mtr"><i style="width:100%"></i></div></div><div class="it">Git repository · DevOps<div class="mtr"><i style="width:100%"></i></div></div><div class="it">Development environment · DevOps<div class="mtr"><i style="width:60%;background:#2E63D9"></i></div></div><div class="it">API connector · Data Eng <span class="bdg b-dec">Blocked</span></div></div>
+<div><div class="blk"><b>API connector access blocked</b>Data privacy request pending. Owner: Data Engineering · 3 days</div><div class="blk" style="background:#FFFAEB;border-color:#F3DFA6"><b style="color:#8A5E00">Your acknowledgement needed</b>Confirm the AI training module before Build starts. <span class="ab p" style="display:inline-block;margin-top:6px">Confirm now</span></div></div></div>
+</div></div></div></div></div>
+
+<div class="lab" data-r><div><h3>Manage Access panel</h3><p style="margin-top:10px">One side panel for assign, invite, reassign and revoke, opened from the details page, a notification or the action strip. The banner explains the viewer's own position first.</p><div class="seg" data-wf="wf4"><button class="on">Final</button><button>Wireframe</button></div></div>
+<div class="bw"><div class="chrome"><i></i><i></i><i></i><span>synapse.app/use-cases/UC-2025-0312/access</span></div><div class="vw">
+<div class="ui"><div class="bar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>Synapse<span class="who">IT Lead</span></div>
+<div class="ma"><div class="dim"><h5>Quality Event Summarizer</h5><p class="sub">UC-2025-0312</p><div class="lcm"><i>✓</i><i>✓</i><i class="c">3</i><i class="n">4</i><i class="n">5</i></div><div class="blk" style="margin-top:14px"><b>Lifecycle</b>Stage 3 of 9</div></div>
+<div class="side"><div style="display:flex;justify-content:space-between;align-items:center"><h5>Manage Access</h5><span style="font-size:18px;color:#8A8D95">×</span></div>
+<div class="ban">You are IT Lead because Priya Nair invited you on 3 Mar. Next: assign a Lead Provisioner.</div>
+<div class="row"><span class="rn">Business Owner</span><span class="pn">Priya Nair</span><span class="bdg b-act">Active</span></div>
+<div class="row"><span class="rn">IT Lead</span><span class="pn">Daniel Brooks <small>You</small></span><span class="bdg b-act">Active</span></div>
+<div class="row"><span class="rn">Lead Provisioner</span><span class="pn"><span style="color:#8A8D95">Nobody yet</span></span><span class="ab p">Assign</span></div>
+<div class="row"><span class="rn">Developers</span><span class="pn"><span style="color:#8A8D95">Managed by Lead Provisioner</span></span><span class="bdg b-na">Read-only</span></div>
+<div class="ft"><span class="ab">View activity</span><span class="ab">Close</span></div></div></div></div></div></div></div>
+
+<div class="lab" data-r><div><h3>Platform Admin · Users <span class="new">v2</span></h3><p style="margin-top:10px">The Platform Lead's console. A filter surfaces existing use cases without an IT Lead, and assigning one reuses the same panel and invitation flow.</p></div>
+<div class="bw"><div class="chrome"><i></i><i></i><i></i><span>synapse.app/admin/users</span></div><div class="vw">
+<div class="ui"><div class="bar"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>Synapse<span class="who">Platform Lead</span></div><div class="bd">
+<div class="pill"><span class="on">Users</span><span>Use cases without IT Lead · 3</span><span>Access audit</span></div>
+<div class="tb"><table><thead><tr><th>Person</th><th>Platform role</th><th>Use cases</th><th>Status</th><th></th></tr></thead><tbody>
+<tr><td><b>Daniel Brooks</b><br><span class="sub">IT · ID 40218</span></td><td>IT Lead eligible</td><td>4</td><td><span class="bdg b-act">Active</span></td><td><span class="ab">Assign to use case</span></td></tr>
+<tr><td><b>Meera Iyer</b><br><span class="sub">Cloud Infra · ID 51833</span></td><td>Lead Provisioner eligible</td><td>2</td><td><span class="bdg b-act">Active</span></td><td><span class="ab">Edit</span></td></tr>
+<tr><td><b>Tom Alvarez</b><br><span class="sub">R&amp;D · ID 22907</span></td><td>Business user</td><td>1</td><td><span class="bdg b-gy">Deactivated</span></td><td><span class="ab">Reactivate</span></td></tr>
+</tbody></table></div></div></div></div></div></div>
+</div>
+<p class="small" style="font-size:13px;color:var(--g2);margin-top:24px">All names, IDs and use cases shown are sample data.</p>
+</div></section>
+
+<style>
+#logo .wrap>.g2{align-items:center}
+.lstage{background:radial-gradient(circle at 50% 50%,#2A1210,#111214 70%);border:1px solid #2A2C31;border-radius:24px;aspect-ratio:16/11;display:grid;place-items:center;position:relative}
+.lstage .lk{display:flex;align-items:center;gap:18px}
+.lstage svg.lg{width:clamp(110px,16vw,170px)}
+.wm{font:700 clamp(36px,5vw,58px)/1 var(--fd);letter-spacing:-.04em;color:#fff}.wm small{display:block;font:500 13px var(--f);letter-spacing:.02em;color:#9C9EA6;margin-top:8px}
+.wm,.wm small{opacity:0;transform:translateX(-10px);transition:all .6s cubic-bezier(.2,.8,.2,1)}.lstage.go .wm{opacity:1;transform:none;transition-delay:1.6s}.lstage.go .wm small{opacity:1;transform:none;transition-delay:1.9s}
+.rp{position:absolute;right:14px;bottom:14px;min-height:44px;padding:0 16px;border-radius:12px;background:#fff;color:#111214;font-weight:600;font-size:14px}
+.tl{margin-top:22px;display:grid;gap:8px}.tl div{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;font-size:13.5px;color:#A6A8AF}
+.tl span{height:8px;border-radius:4px;background:#2A2C31;position:relative}.tl span i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--r)}
+.vars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.vars div{border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;border:1px solid #2A2C31;position:relative}
+.vars svg{width:42%;color:#fff}.vars p{position:absolute;bottom:8px;font-size:12.5px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+@media(max-width:900px){.vars{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}.lstage .lk{flex-direction:column;text-align:center}}
+</style>
+<section class="dk" id="logo"><div class="wrap">
+<div class="g2">
+<div data-r><p class="kick" style="color:#FF6A5F">Logo and motion</p><h2>A core that sends signals out to every use case.</h2>
+<p class="lead" style="color:#B4B6BC">The platform is the nucleus. Each node is a use case at a different distance, because they're at different stages. The lines are governance: nothing reaches the edge without passing through the core.</p>
+<div class="tl" aria-label="Animation timeline">
+<div>Core pops in<span><i style="left:0;width:24%"></i></span></div><div>Connections draw<span><i style="left:18%;width:40%"></i></span></div><div>Use cases appear<span><i style="left:33%;width:40%"></i></span></div><div>Wordmark slides<span><i style="left:53%;width:22%"></i></span></div><div>Signals loop<span><i style="left:73%;width:27%"></i></span></div>
+</div><p class="small" style="font-size:13px;margin-top:10px">About 3 seconds to rest, then a slow pulse. Stagger 100ms, overshoot easing on nodes, ease-in-out on lines. Under reduced motion it renders static.</p></div>
+<div data-r><div class="lstage go" id="lstage"><div class="lk">
+<svg class="lg play" id="bigLogo" viewBox="0 0 120 120" aria-label="Animated Synapse mark"></svg>
+<div class="wm">Synapse<small>Enterprise AI Platform</small></div></div>
+<button class="rp" id="replay">Replay animation</button></div></div>
+</div>
+<div class="vars" data-r>
+<div style="background:#E5251B"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg><p style="color:#fff">On signal red: nav bar</p></div>
+<div style="background:#fff"><svg viewBox="0 0 120 120" aria-hidden="true" style="color:#E5251B"><use href="#mk"/></svg><p style="color:#5A5D65">On white: documents</p></div>
+<div style="background:#111214"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg><p style="color:#9C9EA6">Mono reversed</p></div>
+<div style="background:#1A1B1F"><svg viewBox="0 0 120 120" aria-hidden="true" style="width:22%"><use href="#mk"/></svg><p style="color:#9C9EA6">Favicon, 16 to 32px</p></div>
+</div>
+<div class="why" data-r>
+<div class="card"><h4>Why not a literal neuron</h4><p class="small" style="font-size:14.5px;margin-top:8px">Early sketches with dendrites read as biology, not software. Circles and straight lines read as a network and stay crisp at 16px.</p></div>
+<div class="card"><h4>Why seven nodes</h4><p class="small" style="font-size:14.5px;margin-top:8px">Enough to feel like many use cases, few enough to survive the favicon. Uneven lengths keep it from looking like a sun or a gear.</p></div>
+<div class="card"><h4>Where it moves</h4><p class="small" style="font-size:14.5px;margin-top:8px">Full animation on first load and the empty state; the nav mark plays once per session and the loading spinner reuses the signal pulse.</p></div>
+</div>
+</div></section>
+
+<style>
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.sw div{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card);font-size:13px}.sw i{display:block;height:78px}.sw p{padding:10px 12px;line-height:1.35}.sw b{display:block;color:var(--ink);font-size:13.5px}
+.ty{margin-top:22px;display:grid;gap:10px}.ty div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}.ty small{color:var(--g2);font-size:13px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.cmp .card{display:grid;gap:10px;align-content:start}.cmp .card>div{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:900px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.cmp{grid-template-columns:1fr}.ty div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="system"><div class="wrap">
+<div data-r><p class="kick">Design system</p><h2>One red, four status colours, and nothing else that shouts.</h2>
+<p class="lead">Red means the platform or your next action. Status colours are reserved for state, so a badge always means the same thing on every screen.</p></div>
+<div class="sw" data-r>
+<div><i style="background:#E5251B"></i><p><b>Signal red</b>#E5251B · brand, primary</p></div>
+<div><i style="background:#16171A"></i><p><b>Ink</b>#16171A · text</p></div>
+<div><i style="background:#1F9D57"></i><p><b>Active</b>#1F9D57 · accepted, done</p></div>
+<div><i style="background:#C98A05"></i><p><b>Pending</b>#C98A05 · waiting on someone</p></div>
+<div><i style="background:#2E63D9"></i><p><b>Requested</b>#2E63D9 · in progress</p></div>
+<div><i style="background:#B4231A"></i><p><b>Declined</b>#B4231A · blocked, rejected</p></div>
+</div>
+<div class="ty" data-r>
+<div><small>Display · Space Grotesk 700</small><span style="font:700 36px/1.05 var(--fd);letter-spacing:-.035em">Move approved AI</span></div>
+<div><small>Heading · Space Grotesk 600</small><span style="font:600 22px var(--fd);letter-spacing:-.02em">Team &amp; Access</span></div>
+<div><small>Body · Inter 400, 14–16px</small><span>Invited as IT Lead on UC-2025-0312 by Priya Nair.</span></div>
+<div><small>Label · Inter 600, 12px</small><span style="font-weight:600;font-size:12px">Pending acceptance</span></div>
+</div>
+<div class="cmp" data-r>
+<div class="card"><h4>Status badges</h4><div><span class="bdg b-act">Active</span><span class="bdg b-pen">Pending</span><span class="bdg b-req">Requested</span><span class="bdg b-dec">Declined</span><span class="bdg b-gy">Revoked</span></div></div>
+<div class="card"><h4>Buttons</h4><div><span class="ab p" style="font-size:13px;padding:8px 14px">Send invitation</span><span class="ab" style="font-size:13px;padding:8px 14px">Cancel</span><span class="ab" style="font-size:13px;padding:8px 14px;color:#B4231A;border-color:#F3C2BE">Revoke</span></div></div>
+<div class="card"><h4>Feedback</h4><div class="toast" style="margin:0">Invitation sent to Daniel Brooks</div></div>
+</div>
+</div></section>
+
+<style>
+.ho{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+pre{overflow-x:auto;background:#111214;color:#E3E4E7;border-radius:14px;padding:18px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:12px}
+.cb{display:flex;justify-content:space-between;align-items:center;gap:10px}.cp{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-weight:600}
+table.sp{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}table.sp th,table.sp td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.sp th{color:var(--g2);font-weight:600;font-size:13px}
+.ac{display:grid;gap:10px;margin-top:12px}.ac div{border-left:3px solid var(--r);padding:8px 14px;background:var(--alt);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--g1)}.ac b{color:var(--ink)}
+@media(max-width:900px){.ho{grid-template-columns:1fr}}
+</style>
+<section class="alt" id="handoff"><div class="wrap">
+<div data-r><p class="kick">Developer handoff</p><h2>A spec engineers can build from without a meeting.</h2>
+<p class="lead">The handoff package had five parts: tokens, component states, the permission rule as code, notification events and acceptance criteria. Each is shown here as delivered.</p></div>
+<div class="ho">
+<div class="card" data-r><div class="cb"><h4>Permission rule</h4><button class="cp" data-copy="permCode">Copy</button></div>
+<pre id="permCode">const CAN_MANAGE = {
+  businessOwner:   ['itLead', 'leadProvisioner'],
+  itLead:          ['leadProvisioner'],
+  leadProvisioner: ['developer', 'member'],
+  platformLead:    ['itLead'],   // any existing use case
+};
+
+function canManage(actor, targetRole, uc) {
+  if (actor.id === uc.holderOf(targetRole)?.id) return false; // never your own role
+  if (actor.status(uc) !== 'accepted' &amp;&amp; actor.role !== 'platformLead') return false;
+  return CAN_MANAGE[actor.role]?.includes(targetRole) ?? false;
+}</pre></div>
+<div class="card" data-r><div class="cb"><h4>Design tokens</h4><button class="cp" data-copy="tokCode">Copy</button></div>
+<pre id="tokCode">--color-brand:        #E5251B;
+--color-ink:          #16171A;
+--status-active:      #1F9D57;  /* bg #E7F7EE */
+--status-pending:     #C98A05;  /* bg #FFF6DD */
+--status-requested:   #2E63D9;  /* bg #EAF0FF */
+--status-declined:    #B4231A;  /* bg #FDEBEA */
+--radius-card: 16px;  --radius-pill: 999px;
+--font-display: 'Space Grotesk';  --font-body: 'Inter';
+--motion-node: 450ms cubic-bezier(.3,1.7,.5,1);
+--motion-line: 500ms cubic-bezier(.6,0,.2,1);</pre></div>
+<div class="card" data-r><h4>Team &amp; Access row: states</h4>
+<table class="sp"><thead><tr><th>State</th><th>Badge</th><th>Actions for a permitted user</th></tr></thead><tbody>
+<tr><td>Not assigned</td><td><span class="bdg b-na">Not assigned</span></td><td>Assign</td></tr>
+<tr><td>Invitation sent</td><td><span class="bdg b-pen">Pending</span></td><td>Resend, Cancel</td></tr>
+<tr><td>Accepted</td><td><span class="bdg b-act">Active</span></td><td>Reassign, Revoke</td></tr>
+<tr><td>Access requested</td><td><span class="bdg b-req">Requested</span></td><td>Approve, Reject</td></tr>
+<tr><td>Declined</td><td><span class="bdg b-dec">Declined</span></td><td>Assign someone else</td></tr>
+<tr><td>Revoked / reassigned</td><td><span class="bdg b-gy">Revoked</span></td><td>None, history kept</td></tr>
+</tbody></table></div>
+<div class="card" data-r><h4>Notification events</h4>
+<table class="sp"><thead><tr><th>Event</th><th>Recipient</th><th>Call to action</th></tr></thead><tbody>
+<tr><td>invitation.sent</td><td>Invitee</td><td>Review invitation</td></tr>
+<tr><td>invitation.accepted / declined</td><td>Inviter, Owner</td><td>View team / Assign someone else</td></tr>
+<tr><td>request.created</td><td>Owner</td><td>Approve / Reject</td></tr>
+<tr><td>request.resolved</td><td>Requester</td><td>Open use case / View reason</td></tr>
+<tr><td>platform.itLeadAssigned</td><td>IT Lead, Owner</td><td>Review invitation / View team</td></tr>
+<tr><td>access.revoked</td><td>Affected person</td><td>None, read-only record</td></tr>
+<tr><td>action.reminder (3 days)</td><td>Person with open item</td><td>Take action</td></tr>
+</tbody></table><p class="small" style="font-size:13px;margin-top:8px">Every event also writes an activity entry on the use case.</p></div>
+<div class="card" style="grid-column:1/-1" data-r><h4>Acceptance criteria (sample)</h4>
+<div class="ac">
+<div><b>Given</b> an IT Lead invitation is pending, <b>when</b> the invitee opens the use case, <b>then</b> they see Overview and Team &amp; Access read-only and a banner with Accept and Reject.</div>
+<div><b>Given</b> an invitee rejects, <b>when</b> they submit, <b>then</b> a reason is required, the row returns to Not assigned, and the inviter and Owner are notified with the reason.</div>
+<div><b>Given</b> a use case has an accepted IT Lead, <b>when</b> another user views it in Explore, <b>then</b> Request IT Lead role is hidden.</div>
+<div><b>Given</b> the Platform Lead assigns an IT Lead to an existing use case, <b>when</b> the invitation is sent, <b>then</b> the Business Owner is notified and the row shows Pending with "Assigned by Platform Lead".</div>
+<div><b>Given</b> an IT Lead is revoked, <b>then</b> Lead Provisioner and Developers stay active and the use case shows "Awaiting IT Lead" until a new one accepts.</div>
+<div><b>Given</b> any access action, <b>then</b> the success toast appears only after the save succeeds.</div>
+</div></div>
+</div>
+</div></section>
+
+<style>
+.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.end{grid-template-columns:1fr}}
+</style>
+<section class="dk"><div class="wrap">
+<div data-r><p class="kick" style="color:#FF6A5F">Reflection</p><h2>What I'd carry into the next platform.</h2></div>
+<div class="end" data-r>
+<div class="card"><h4>Model the handoff, not the permission</h4><p class="small" style="font-size:14.5px;margin-top:8px">Most access issues were really "nobody told me" issues. Designing the chain first made the permission table almost write itself.</p></div>
+<div class="card"><h4>Put the next owner on every badge</h4><p class="small" style="font-size:14.5px;margin-top:8px">A status that doesn't say who acts next is just decoration. Each of the nine states names one.</p></div>
+<div class="card"><h4>Leave room beside the chain</h4><p class="small" style="font-size:14.5px;margin-top:8px">The Platform Lead arrived late. Because it reuses the same panel and flow, it was added without redesigning anything else.</p></div>
+</div>
+</div></section>
+<footer><div class="wrap"><a href="./" style="color:#fff;text-decoration:none;font-weight:600">← Back to portfolio</a><span>Synapse is an anonymised name. Client, product, people and data have been changed for confidentiality.</span><span>Rajesh Kunchey · UX case study</span></div></footer>
+
+<script>
+{
+document.body.classList.remove('nojs');
+const $=s=>document.querySelector(s);
+const ROLES=[
+{k:'bo',n:'Business Owner',c:'#E5251B',t:'Submits and owns the use case',own:'The idea, its approval and who leads it',acts:'Invites the IT Lead and Lead Provisioner, approves IT Lead requests',sees:'My Use Cases, requests, declines, unassigned roles'},
+{k:'pl',n:'Platform Lead',c:'#7A3FE0',t:'Runs the platform and its users',own:'User accounts and IT Lead coverage across all use cases',acts:'Adds and deactivates users, assigns or reassigns IT Leads on existing use cases',sees:'Platform Admin: users, use cases without an IT Lead, access audit',isNew:1},
+{k:'it',n:'IT Lead',c:'#2E63D9',t:'Technical counterpart to the owner',own:'Architecture and the provisioning team',acts:'Accepts or rejects, invites the Lead Provisioner, can request the role from Explore',sees:'Assigned to Me, invitations, provisioner responses'},
+{k:'lp',n:'Lead Provisioner',c:'#C98A05',t:'Stands up the workspace',own:'Cloud resources, connectors and the build team',acts:'Accepts or rejects, invites and manages Developers and Members',sees:'Assigned to Me, developer responses'},
+{k:'dv',n:'Developer',c:'#1F9D57',t:'Builds the solution',own:'Delivery inside the provisioned workspace',acts:'Accepts or rejects; invited only, never requests',sees:'Assigned to Me, invitation and revocation'},
+{k:'am',n:'Additional Member',c:'#6A6D75',t:'Reviews or contributes',own:'Their own contribution',acts:'Accepts or rejects; invited only',sees:'Assigned to Me, invitation and revocation'}];
+const tiers=[['bo','pl'],['it'],['lp'],['dv','am']];
+const tree=$('#tree');
+tree.innerHTML=tiers.map(t=>'<div class="tier">'+t.map(k=>{const r=ROLES.find(x=>x.k==k);return `<button class="rl" data-k="${k}" style="--c:${r.c}" aria-pressed="false"><b><i></i>${r.n}${r.isNew?'<em class="new" style="font-style:normal">New in v2</em>':''}</b><span>${r.t}</span></button>`}).join('')+'</div>').join('');
+function pickRole(k){const r=ROLES.find(x=>x.k==k);tree.querySelectorAll('.rl').forEach(b=>{const on=b.dataset.k==k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+$('#rdet').innerHTML=`<div class="card"><h4>Owns</h4><p>${r.own}</p></div><div class="card"><h4>Can do</h4><p>${r.acts}</p></div><div class="card"><h4>Lands on</h4><p>${r.sees}</p></div>`;hl(k)}
+tree.addEventListener('click',e=>{const b=e.target.closest('.rl');if(b)pickRole(b.dataset.k)});
+
+/* permission matrix */
+const COLS=['bo','pl','it','lp','dv','am'];
+const MX=[['View team and statuses','Y','Y','Y','Y','Y','Y'],['View activity history','Y','Y','Y','Y','Own entries','Own entries'],['Manage platform users','N','Y','N','N','N','N'],['Assign or invite IT Lead','Y','Y, any existing use case','N','N','N','N'],['Approve or reject IT Lead request','Y','N','N','N','N','N'],['Assign or invite Lead Provisioner','Y','N','Y','N','N','N'],['Invite Developers and Members','N','N','N','Y','N','N'],['Reassign or revoke','IT Lead, Lead Provisioner','IT Lead','Lead Provisioner','Developers, Members','N','N'],['Accept or reject own invitation','n/a','n/a','Y','Y','Y','Y'],['Request IT Lead role (Explore)','N','N','Y, if none assigned','N','N','N']];
+const nm=k=>ROLES.find(x=>x.k==k).n;
+$('#mx').innerHTML='<thead><tr><th>Capability</th>'+COLS.map((k,i)=>`<th data-c="${i+1}"><button data-k="${k}">${nm(k)}${k=='pl'?' ·&nbsp;v2':''}</button></th>`).join('')+'</tr></thead><tbody>'+MX.map(r=>'<tr>'+r.map((v,i)=>i?`<td data-c="${i}" class="${v=='Y'||v.startsWith('Y,')?'y':v=='N'?'n':''}">${v=='Y'?'Yes':v=='N'?'No':v.replace(/^Y,/,'Yes,')}</td>`:`<th scope="row">${v}</th>`).join('')+'</tr>').join('')+'</tbody>';
+function hl(k){const c=COLS.indexOf(k)+1;document.querySelectorAll('#mx [data-c]').forEach(el=>el.classList.toggle('hl',+el.dataset.c===c))}
+$('#mx').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b){pickRole(b.dataset.k)}});
+pickRole('pl');
+
+/* status model */
+const ST=[['b-pen','Pending','Invited, not answered. Invitee accepts or rejects; inviter can resend or cancel.'],['b-act','Active','Accepted or request approved. The holder performs their duties.'],['b-dec','Declined','Invitee said no, reason stored. Inviter assigns someone else.'],['b-req','Requested','Someone asked for the IT Lead role. Owner approves or rejects.'],['b-dec','Not approved','Request rejected with a reason. Requester may ask again later.'],['b-gy','Reassigned','Replaced by someone else. Previous holder loses access once the new one accepts.'],['b-gy','Revoked','Access removed with a reason. No action; history kept.'],['b-pen','Awaiting {name}','Something is blocked on a named person. That person acts.'],['b-na','Not assigned','Role empty. Whoever is one level above can assign.']];
+$('#st').innerHTML=ST.map(s=>`<div><span class="bdg ${s[0]}">${s[1]}</span><br>${s[2]}</div>`).join('');
+
+/* access simulator */
+const B={a:['b-act','Active'],p:['b-pen','Pending'],r:['b-req','Requested'],d:['b-dec','Declined'],n:['b-na','Not assigned']};
+const P={bo:'Priya Nair',it:'Daniel Brooks',lp:'Meera Iyer',dv:'Sam Lee, Ana Ruiz'};
+const SC=[
+{n:'Invite chain',steps:[
+{t:'Owner opens Team & Access',d:'IT Lead row shows Not assigned with an Assign button.',who:'Business Owner',rows:{bo:'a',it:'n',lp:'n',dv:'n'},act:{it:'Assign'},ban:'You own this use case. Next: assign an IT Lead.'},
+{t:'Search and send invitation',d:'Search by name, ID or email; add a reason; Send invitation.',who:'Business Owner',rows:{bo:'a',it:'p',lp:'n',dv:'n'},act:{it:'Resend'},toast:'Invitation sent to Daniel Brooks',ban:'Waiting on Daniel Brooks to accept the IT Lead role.'},
+{t:'IT Lead accepts',d:'From the notification. Comment optional; the use case moves to Assigned to Me.',who:'IT Lead',rows:{bo:'a',it:'a',lp:'n',dv:'n'},act:{lp:'Assign'},noti:['Invitation accepted','Daniel Brooks accepted the IT Lead role on UC-2025-0312.'],ban:'You are IT Lead because Priya Nair invited you. Next: assign a Lead Provisioner.'},
+{t:'IT Lead invites Lead Provisioner',d:'Same six steps. The Owner could also do this directly.',who:'IT Lead',rows:{bo:'a',it:'a',lp:'a',dv:'n'},act:{dv:'Invite'},toast:'Meera Iyer accepted as Lead Provisioner',ban:'Team is ready for build. Lead Provisioner can invite developers.'},
+{t:'Lead Provisioner invites Developers',d:'Invitees see the use case read-only until they accept.',who:'Lead Provisioner',rows:{bo:'a',it:'a',lp:'a',dv:'p'},act:{dv:'Resend'},ban:'Waiting on 2 developers to accept.'}]},
+{n:'Request from Explore',steps:[
+{t:'IT user finds an approved use case',d:'In Explore, with no IT Lead assigned and none pending.',who:'IT Lead (eligible)',rows:{bo:'a',it:'n',lp:'n',dv:'n'},act:{},ban:'You can request the IT Lead role on this use case.'},
+{t:'Requests the IT Lead role',d:'Optional note. The button changes to Pending; the Owner is notified.',who:'IT Lead (eligible)',rows:{bo:'a',it:'r',lp:'n',dv:'n'},act:{},toast:'Request sent to Priya Nair',ban:'Your request is with the Business Owner.'},
+{t:'Owner approves',d:'Assigned as Active straight away, with no second invitation.',who:'Business Owner',rows:{bo:'a',it:'a',lp:'n',dv:'n'},act:{it:'Reassign'},noti:['Request approved','Your request for UC-2025-0312 was approved.'],ban:'Daniel Brooks is now IT Lead. Next: Lead Provisioner.'}]},
+{n:'Platform Lead fills a gap',steps:[
+{t:'Filter: use cases without an IT Lead',d:'An existing use case has been sitting without one.',who:'Platform Lead',rows:{bo:'a',it:'n',lp:'n',dv:'n'},act:{it:'Assign'},ban:'This use case has had no IT Lead for 12 days.'},
+{t:'Assign IT Lead from the same panel',d:'Reason required. The Owner is told who did it and why.',who:'Platform Lead',rows:{bo:'a',it:'p',lp:'n',dv:'n'},act:{it:'Resend'},toast:'Invitation sent. Business Owner notified',ban:'Assigned by Platform Lead. Waiting on Daniel Brooks.'},
+{t:'IT Lead accepts, chain continues',d:'From here it is the normal invite chain.',who:'IT Lead',rows:{bo:'a',it:'a',lp:'n',dv:'n'},act:{lp:'Assign'},noti:['Invitation accepted','Daniel Brooks accepted the IT Lead role (assigned by Platform Lead).'],ban:'You are IT Lead because the Platform Lead assigned you. Next: Lead Provisioner.'}]}];
+let sc=0,st=0;
+$('#scTabs').innerHTML=SC.map((s,i)=>`<button role="tab" data-i="${i}">${s.n}</button>`).join('');
+function render(){
+const S=SC[sc],x=S.steps[st];
+$('#scTabs').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i==sc);b.setAttribute('aria-selected',i==sc)});
+$('#steps').innerHTML=S.steps.map((s,i)=>`<li><button data-i="${i}" class="${i==st?'on':i<st?'done':''}"><i>${i<st?'✓':i+1}</i><span><b>${s.t}</b>${s.d}</span></button></li>`).join('');
+$('#who').textContent='Viewing as '+x.who;
+const rows=[['bo','Business Owner'],['it','IT Lead'],['lp','Lead Provisioner'],['dv','Developers']];
+$('#panel').innerHTML=`<h5>Team &amp; Access</h5><p class="sub">Quality Event Summarizer · UC-2025-0312</p><div class="ban">${x.ban}</div><div style="margin-top:8px">`+rows.map(([k,l])=>{const s=x.rows[k],b=B[s];return `<div class="row"><span class="rn">${l}</span><span class="pn">${s=='n'?'<span style="color:#8A8D95">Nobody yet</span>':P[k]}${s=='p'&&sc==2&&k=='it'?'<small>Assigned by Platform Lead</small>':''}</span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="bdg ${b[0]}">${b[1]}</span>${x.act[k]?`<span class="ab ${x.act[k]=='Assign'||x.act[k]=='Invite'?'p':''}">${x.act[k]}</span>`:''}</span></div>`}).join('')+'</div>'+(x.toast?`<div class="toast">${x.toast}</div>`:'')+(x.noti?`<div class="noti"><i></i><div><b>${x.noti[0]}</b>${x.noti[1]}</div></div>`:'');
+$('#prev').disabled=st==0;$('#prev').style.opacity=st==0?.4:1;$('#next').textContent=st==S.steps.length-1?'Start over':'Next step'}
+$('#scTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sc=+b.dataset.i;st=0;render()}});
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st=+b.dataset.i;render()}});
+$('#next').addEventListener('click',()=>{st=st<SC[sc].steps.length-1?st+1:0;render()});
+$('#prev').addEventListener('click',()=>{if(st>0){st--;render()}});
+render();
+
+/* logo replay */
+const big=$('#bigLogo');big.innerHTML=$('#heroLogo').innerHTML;
+function replay(el,stage){el.classList.remove('play');if(stage)stage.classList.remove('go');void el.getBoundingClientRect();el.classList.add('play');if(stage)stage.classList.add('go')}
+$('#replay').addEventListener('click',()=>replay(big,$('#lstage')));
+const lo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){replay(big,$('#lstage'));lo.disconnect()}}),{threshold:.5});lo.observe($('#lstage'));
+replay($('#heroLogo'));
+
+/* copy */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);b.textContent='Copied'}catch(e){b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1600)}));
+
+/* wireframe / final toggles */
+document.querySelectorAll('.seg[data-wf]').forEach(sg=>{const vw=sg.closest('.lab').querySelector('.vw'),fin=vw.innerHTML,wf=document.getElementById(sg.dataset.wf);
+sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.textContent=='Wireframe';sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+if(w){if(!vw.style.minHeight)vw.style.minHeight=vw.offsetHeight+'px';const c=wf.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('.pin').forEach(p=>p.remove());vw.innerHTML='';vw.appendChild(c);c.style.minHeight='0';c.style.alignSelf='start';const z=Math.max(1,Math.min(1.8,(vw.clientHeight-4)/c.scrollHeight));c.style.zoom=z;c.style.minHeight=(vw.clientHeight/z)+'px';c.style.alignSelf=''}else vw.innerHTML=fin;b.blur()})});
+
+/* reveal + nav */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('[data-r]').forEach(el=>ro.observe(el));
+const links=[...document.querySelectorAll('.idx a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
+const pg=$('#prog');addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+}
+</script>
+</body>
+</html>
