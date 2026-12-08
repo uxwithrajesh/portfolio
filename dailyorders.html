@@ -81,6 +81,7 @@ html{scroll-padding-top:72px}
 .ph .clip{position:absolute;inset:8px;border-radius:31px;overflow:hidden}
 .ph .clip iframe{left:0;top:0}
 .ph.mid{width:282px;height:586px;border-radius:42px}
+.ph.mid iframe{height:836px;transform:scale(.68205)}.ph .clip{background:#fff}
 .ph.mid iframe{transform:scale(.7)}
 .ph.mid .clip{border-radius:35px}
 .ph small{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:12.5px;color:#8D8F97;letter-spacing:.04em}
@@ -125,7 +126,7 @@ html{scroll-padding-top:72px}
 .role p{font-size:15px}
 .role .ms{display:flex;flex-wrap:wrap;gap:6px;align-self:start;align-items:flex-start}.role .ms span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#26272B;color:#E6E7EA}
 .role .rp{display:flex;gap:20px;align-items:flex-end}.role .rp>div:last-child{max-width:180px}
-.role .ph{width:210px;height:436px;border-radius:32px;padding:7px;flex:none}.role .ph .clip{inset:7px;border-radius:26px}.role .ph iframe{transform:scale(.5026)}
+.role .ph{width:210px;height:436px;border-radius:32px;padding:7px;flex:none}.role .ph .clip{inset:7px;border-radius:26px}.role .ph iframe{height:840px;transform:scale(.5026)}
 .role .rp a{font-size:13.5px;color:var(--o);font-weight:600;text-decoration:none}
 .role .web{align-self:center;max-width:320px;border-radius:16px;border:1px dashed #3A3C41;padding:22px;font-size:14px;color:#9C9EA6}
 .kvr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;align-self:start}.kvr div{border-top:1px solid #2A2B2F;padding-top:12px}.kvr dt{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6C6E76;margin-bottom:4px}.kvr dd{font-size:14.5px;color:#E6E7EA;line-height:1.45}
@@ -157,7 +158,9 @@ html{scroll-padding-top:72px}
 .steps10 button.on{background:var(--ink);color:#fff}
 .steps10 button i{font-style:normal;font-family:var(--fd);font-weight:700;font-size:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--o);color:var(--o2)}
 .steps10 button.on i{background:var(--o);color:#fff}
-.steps10 button b{font-size:14.5px;line-height:1.2}
+.steps10 button{min-width:0}.steps10 button b{font-size:14.5px;line-height:1.2;hyphens:manual}
+@media(min-width:1400px){.proc{margin-inline:-100px}.steps10 button{padding:16px 10px}.steps10 button b{font-size:13px;white-space:nowrap}}
+@media(min-width:981px) and (max-width:1399px){.steps10 button{padding:14px 10px}.steps10 button b{font-size:13px}}
 .pdet{margin-top:22px;background:#fff;border-radius:22px;padding:34px 38px;display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start;min-height:220px}
 .pdet h3{margin-bottom:10px}
 .pdet ul{list-style:none;display:flex;flex-direction:column;gap:10px}
@@ -597,9 +600,9 @@ const P10=[
  ['Curiosity','The right questions lead to the right answers.',['Stakeholder interviews at dairy, distributor and retailer','Surveys of existing users and their paper/Excel records','Five whys → root cause: no single live record']],
  ['Positioning','Understand where we stand in the business market.',['Mapped farmer → collection → dairy → stockists → shop → consumer','Drew the web/mobile line: procurement stays web','Business × users × dev-team overlap defined scope']],
  ['Pain-pointing','What problems do users have now?',['Pain points by role with the cost of each','"How might we" for every pain','Prioritised by money lost per day']],
- ['"I am the user"','How would I use it if I were the end user?',['Rode a 4 AM delivery route','Shadowed a distributor at indent time','Five personas and a 24-hour journey']],
- ['Implementation','First mockups based on everything above.',['Dairy-domain map → 3 hierarchy logins','Module × role matrix','Flows and lo-fi wireframes for all 8 modules']],
- ['Consistency','The decision tree should grow into a chain of sequential actions.',['One component kit across Customer, Supplier, Company','Orange = action only; greys = structure','Same filters (region, area, date) on every web view']],
+ ['“I am the user”','How would I use it if I were the end user?',['Rode a 4 AM delivery route','Shadowed a distributor at indent time','Five personas and a 24-hour journey']],
+ ['Implemen­tation','First mockups based on everything above.',['Dairy-domain map → 3 hierarchy logins','Module × role matrix','Flows and lo-fi wireframes for all 8 modules']],
+ ['Consis­tency','The decision tree should grow into a chain of sequential actions.',['One component kit across Customer, Supplier, Company','Orange = action only; greys = structure','Same filters (region, area, date) on every web view']],
  ['User testing','If you\'re not testing with users, you\'re wasting time.',['XD prototypes on users\' own phones','Counter, van and desk sessions','Task completion and where people hesitated']],
  ['Iterations','Re-test the UI design based on users\' testing.',['Tables → cards on stock capture','Filter dialog on delivery summary','Cut-off timer, on-behalf ordering, crate steppers']],
  ['Bug tracking','Make sure developers built the right design.',['Specs with states and number rules','Design QA on low-end Android','Field feedback → backlog loop']]];
