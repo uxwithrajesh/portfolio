@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DailyOrders UX Case Study</title>
+<meta name="claude:search" content="A long-scroll UX case study for a dairy supply-chain ordering platform. Readers watch an animated supply-chain simulation, explore each role in the chain, then scroll through research, personas, module flows with wireframes, a design system and embedded live app screens in orange and grey. Also a portfolio case study or product design write-up.">
+<meta property="og:image" content="https://uxwithrajesh.github.io/portfolio/dailyorders/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="DailyOrders · UX case study · Rajesh Kunchey">
+<meta property="og:description" content="A dairy's entire supply chain on one live record: 8 modules, 6 roles, a clickable prototype.">
+<meta name="description" content="End-to-end UX case study: redesigning DailyOrders, a dairy supply-chain platform for orders, deliveries, payments, field force and assets.">
+<link rel="stylesheet" href="dailyorders/fonts/fonts.css">
+<style>
+:root{--o:#F07A2A;--o2:#D9611A;--o3:#FFF2E8;--o4:#FFE1CC;--ink:#17181B;--g1:#3A3C41;--g2:#6A6D75;--g3:#A2A5AD;--g4:#D9DBDF;--line:#E7E8EB;--bg:#F5F5F6;--ok:#2E9E5B;--f:'Inter Variable',Inter,system-ui,sans-serif;--fd:'Space Grotesk Variable','Space Grotesk',var(--f);--w:1200px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip;font-family:var(--f);color:var(--ink);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 40px}
+section{padding:120px 0;position:relative}
+section.alt{background:var(--bg)}
+section.dark{background:#121315;color:#E9E9EC}
+h1,h2,h3,h4{font-family:var(--fd);letter-spacing:-.03em;line-height:1.05;font-weight:700}
+h2{font-size:clamp(38px,5vw,64px)}
+h3{font-size:26px;letter-spacing:-.02em;line-height:1.2}
+h4{font-size:19px;letter-spacing:-.01em;line-height:1.25}
+p{color:var(--g1)}
+.dark p{color:#A9ABB2}
+.eyb{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--o2);margin-bottom:22px}
+.eyb b{font-family:var(--fd);font-size:15px;letter-spacing:0;color:#fff;background:var(--o);border-radius:8px;padding:2px 9px}
+.dark .eyb{color:var(--o)}
+.lead{font-size:21px;line-height:1.55;color:var(--g1);max-width:760px;margin-top:24px}
+.dark .lead{color:#B9BBC1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.alt .card{border-color:transparent;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.dark .card{background:#1B1C1F;border-color:#26272B}
+.tag{flex-wrap:wrap;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--o3);color:var(--o2)}
+.tag.g{background:var(--bg);color:var(--g1)}
+.dark .tag.g{background:#222327;color:#C7C8CD}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--o);color:#fff;font-weight:600;padding:15px 24px;border-radius:14px;text-decoration:none;font-size:16px;transition:transform .2s,background .2s}
+.btn:hover{background:var(--o2);transform:translateY(-2px)}
+.btn.ln{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.ln:hover{background:rgba(127,127,127,.08)}
+.mut{color:var(--g2)}
+.small{font-size:14px;line-height:1.55}
+/* nav */
+.top{position:sticky;top:0;z-index:50;background:rgba(15,16,18,.82);backdrop-filter:saturate(1.3) blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .in{max-width:1320px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:20px;min-height:62px}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;color:#9C9EA6;white-space:nowrap}.back:hover{color:#fff}
+.idx{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.idx::-webkit-scrollbar{display:none}
+.idx a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13px;color:#9C9EA6;text-decoration:none;border-radius:8px}
+.idx a:hover{color:#fff}.idx a.on{color:#fff}.idx a.on::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--o);margin-left:6px}
+.top .cta{font-size:13.5px;padding:9px 15px;border-radius:10px;flex:none}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--o);width:0}
+:focus-visible{outline:2px solid var(--o);outline-offset:3px;border-radius:6px}
+html{scroll-padding-top:72px}
+/* hero */
+.hero{padding:clamp(56px,8vw,104px) 0 90px;background:#0F1012;color:#fff;overflow:hidden}
+.hero:before{content:'';position:absolute;width:900px;height:900px;right:-260px;top:-260px;background:radial-gradient(circle,rgba(240,122,42,.38),rgba(240,122,42,0) 62%);pointer-events:none}
+.hero:after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 30% 40%,#000 20%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(46px,7.2vw,100px);line-height:.92;letter-spacing:-.045em;max-width:1000px}
+.hero h1 em{font-style:normal;color:var(--o)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.hero .lead{color:#A9ABB2}
+.hero h1 .ln span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 .ln:nth-child(2) span{animation-delay:.08s}.hero h1 .ln:nth-child(3) span{animation-delay:.16s}
+@keyframes rise{from{transform:translateY(105%)}}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px;padding-top:28px;border-top:1px solid #26272B}
+.meta div{font-size:14px;color:#9C9EA6;line-height:1.5}
+.meta b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:#6C6E76;margin-bottom:8px;font-weight:600}
+.meta span{color:#E6E7EA}
+.phones{display:flex;gap:26px;justify-content:center;align-items:flex-end;margin-top:84px;position:relative;z-index:1}
+.ph{width:250px;height:520px;border-radius:38px;background:#000;padding:8px;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px #2A2B2F;flex:none;position:relative}
+.ph iframe{width:390px;height:812px;border:0;transform:scale(.6205);transform-origin:0 0;border-radius:48px;position:absolute;left:8px;top:8px;background:#F4F4F6}
+.ph .clip{position:absolute;inset:8px;border-radius:31px;overflow:hidden}
+.ph .clip iframe{left:0;top:0}
+.ph.mid{width:282px;height:586px;border-radius:42px}
+.ph.mid iframe{transform:scale(.7)}
+.ph.mid .clip{border-radius:35px}
+.ph small{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:12.5px;color:#8D8F97;letter-spacing:.04em}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:110px;border:1px solid #26272B;border-radius:22px;overflow:hidden}
+.stats div{padding:26px 24px;border-right:1px solid #26272B}
+.stats div:last-child{border:0}
+.stats b{display:block;font-family:var(--fd);font-size:clamp(30px,3.4vw,42px);letter-spacing:-.04em;color:#fff;line-height:1}
+.stats span{font-size:13.5px;color:#9C9EA6;display:block;margin-top:10px;line-height:1.4}
+/* reveal */
+[data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+[data-r].in{opacity:1;transform:none}
+.nojs [data-r],.shot [data-r]{opacity:1;transform:none}
+.shot .mod .foot{display:none}
+/* chain stage */
+.stage{margin-top:64px;border:1px solid #26272B;border-radius:28px;background:linear-gradient(180deg,#141518,#0F1012);padding:26px 26px 18px;position:relative;overflow:hidden;box-shadow:0 50px 120px -40px rgba(240,122,42,.25)}
+.stage-hd{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:0 6px 8px}
+.stage-hd>div{display:flex;flex-direction:column;gap:2px;min-width:150px}
+.stage-hd b{font-family:var(--fd);font-size:40px;letter-spacing:-.04em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.stage-hd p{flex:1;font-size:19px;color:#E6E7EA;min-width:240px;line-height:1.35;transition:opacity .3s}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9C9EA6}
+.live i{width:8px;height:8px;border-radius:50%;background:#4CC38A;box-shadow:0 0 0 0 rgba(76,195,138,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+.hmod{font-size:13px;font-weight:600;color:var(--o);background:rgba(240,122,42,.12);border:1px solid rgba(240,122,42,.35);padding:7px 13px;border-radius:99px;white-space:nowrap}
+.chainsvg{width:100%;height:auto;display:block;overflow:visible}
+.chainsvg .nd{cursor:default;transition:opacity .35s}
+.chainsvg .nd .ring{transition:r .3s,stroke-width .3s,opacity .3s}
+.chainsvg .edge{transition:stroke-opacity .35s,stroke .35s}
+.chainsvg .lbl{font:600 13.5px var(--f);fill:#C7C8CD;transition:fill .3s}
+.chainsvg.dim .nd:not(.hot){opacity:.28}.chainsvg.dim .edge:not(.hot){stroke-opacity:.08!important}.chainsvg.dim .lbl:not(.hot){fill:#55575E}
+.chainsvg .lbl.hot{fill:#fff}
+#exChain .nd{cursor:pointer}
+.rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.rail button{text-align:left;padding:12px 12px 10px;border-radius:12px;color:#8D8F97;font-size:12.5px;line-height:1.3;position:relative;overflow:hidden;background:#17181B;min-height:44px}
+.rail button b{display:block;font-family:var(--fd);font-size:16px;color:#C7C8CD;letter-spacing:-.02em;margin-bottom:2px}
+.rail button i{position:absolute;left:0;bottom:0;height:2px;background:var(--o);width:0}
+.rail button.on{background:#1F2023;color:#E6E7EA}.rail button.on b{color:#fff}
+.explore{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:56px}
+.explore .chain{margin:0}
+.role{background:#1A1B1E;border:1px solid #26272B;border-radius:26px;padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto 1fr;column-gap:40px;row-gap:12px;min-height:300px}.role>*:not(.rp):not(.web){grid-column:1}.role .rp,.role .web{grid-column:2;grid-row:1/span 5}
+.role h3{color:#fff;font-size:28px}
+.role .sub{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--o)}
+.role p{font-size:15px}
+.role .ms{display:flex;flex-wrap:wrap;gap:6px;align-self:start;align-items:flex-start}.role .ms span{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#26272B;color:#E6E7EA}
+.role .rp{display:flex;gap:20px;align-items:flex-end}.role .rp>div:last-child{max-width:180px}
+.role .ph{width:210px;height:436px;border-radius:32px;padding:7px;flex:none}.role .ph .clip{inset:7px;border-radius:26px}.role .ph iframe{transform:scale(.5026)}
+.role .rp a{font-size:13.5px;color:var(--o);font-weight:600;text-decoration:none}
+.role .web{align-self:center;max-width:320px;border-radius:16px;border:1px dashed #3A3C41;padding:22px;font-size:14px;color:#9C9EA6}
+.kvr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;align-self:start}.kvr div{border-top:1px solid #2A2B2F;padding-top:12px}.kvr dt{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6C6E76;margin-bottom:4px}.kvr dd{font-size:14.5px;color:#E6E7EA;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:13.5px;font-weight:600;padding:10px 15px;border-radius:12px;background:#1A1B1E;border:1px solid #2A2B2F;color:#C7C8CD;min-height:44px}
+.chips button.on{background:var(--o);border-color:var(--o);color:#fff}
+.chips button:hover{border-color:var(--o)}
+@media(max-width:980px){.explore{grid-template-columns:1fr}.role{min-height:0}.rail{grid-template-columns:repeat(3,minmax(0,1fr))}.stage{padding:18px 12px 12px;border-radius:20px}.stage-hd b{font-size:30px}}
+@media(max-width:760px){.role{grid-template-columns:1fr;padding:22px}.role .rp,.role .web{grid-column:1;grid-row:auto}.idx{display:none}.top .in{justify-content:space-between}}
+@media(max-width:560px){.rail button span{display:none}.role .rp{flex-direction:column;align-items:center}.role .rp>div:last-child{max-width:none;text-align:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+/* overview */
+.psi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.psi .card{padding:30px}
+.psi .card i{font-style:normal;font-family:var(--fd);font-weight:700;font-size:15px;color:var(--o2);display:block;margin-bottom:14px}
+.psi .card p{font-size:15.5px;margin-top:12px}
+.note{display:flex;gap:14px;align-items:flex-start;background:var(--o3);border-radius:16px;padding:18px 22px;margin-top:28px;font-size:15px;color:var(--g1)}
+/* role */
+.resp{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin-top:8px}
+.resp li{display:flex;gap:12px;font-size:15.5px;color:var(--g1);padding:12px 0;border-bottom:1px solid var(--line)}
+.resp li:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--o);flex:none;margin-top:9px}
+/* process */
+.proc{margin-top:64px}
+.phase{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-bottom:10px}
+.phase span{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g2);padding:10px 12px;background:#fff;border-radius:10px;text-align:center}
+.steps10{display:grid;grid-template-columns:repeat(10,1fr);gap:8px}
+.steps10 button{text-align:left;padding:16px 14px;border-radius:16px;background:#fff;border:1.5px solid transparent;display:flex;flex-direction:column;gap:10px;min-height:126px;transition:.25s}
+.steps10 button:hover{border-color:var(--o4)}
+.steps10 button.on{background:var(--ink);color:#fff}
+.steps10 button i{font-style:normal;font-family:var(--fd);font-weight:700;font-size:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--o);color:var(--o2)}
+.steps10 button.on i{background:var(--o);color:#fff}
+.steps10 button b{font-size:14.5px;line-height:1.2}
+.pdet{margin-top:22px;background:#fff;border-radius:22px;padding:34px 38px;display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start;min-height:220px}
+.pdet h3{margin-bottom:10px}
+.pdet ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.pdet li{display:flex;gap:12px;font-size:15.5px;color:var(--g1)}
+.pdet li:before{content:'→';color:var(--o);font-weight:700}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:2px solid var(--ink)}
+.road>div{padding:22px 22px 0 0;position:relative}
+.road>div:before{content:'';position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--o);box-shadow:0 0 0 4px #fff}
+.road small{font-size:12.5px;color:var(--g2);font-weight:600}
+.road h4{margin:4px 0 12px}
+.road ul{list-style:none;font-size:14.5px;color:var(--g1);display:flex;flex-direction:column;gap:8px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
+.board .grp{background:#fff;border-radius:18px;padding:18px}
+.board .grp>b{display:block;font-size:13px;margin-bottom:12px}
+.board .grp>b:before{content:'';display:block;width:34px;height:3px;border-radius:3px;background:var(--c);margin-bottom:10px}
+.notes{display:flex;flex-wrap:wrap;gap:8px}
+.notes span{font-size:11.5px;line-height:1.3;padding:10px 9px;width:calc(33.3% - 6px);min-height:64px;background:var(--c);color:#1a1a1a;border-radius:3px;box-shadow:0 3px 6px rgba(0,0,0,.08);transform:rotate(var(--r,0deg))}
+/* curiosity */
+.funnel{display:flex;flex-direction:column;align-items:center;gap:6px}
+.funnel div{height:58px;flex-direction:column;gap:1px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--g1);clip-path:polygon(0 0,100% 0,94% 100%,6% 100%);padding:0 40px;text-align:center;line-height:1.25}
+.funnel div.root{background:linear-gradient(90deg,var(--o),var(--o2));color:#fff;font-weight:700}
+.qcols{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:64px}
+.qcols h4{padding:14px 18px;border:1.5px solid var(--o);color:var(--o2);border-radius:12px;font-size:15px;text-align:center;margin-bottom:16px}
+.q{background:#fff;border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--g1);margin-bottom:10px;position:relative;padding-left:42px}
+.q:before{content:'?';position:absolute;left:14px;top:14px;width:18px;height:18px;border-radius:50%;background:var(--o);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+/* chain */
+.chain{margin-top:56px;background:#1A1B1E;border-radius:26px;padding:34px;overflow:hidden}
+.chain svg{width:100%;height:auto;display:block}
+.chain .flow{stroke-dasharray:5 7;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;color:#A9ABB2}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.venn{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:90px}
+/* pains */
+.pt{width:100%;border-collapse:separate;border-spacing:0;margin-top:56px;font-size:15px}
+.pt th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);padding:0 18px 14px;font-weight:600}
+.pt td{background:#fff;padding:20px 18px;vertical-align:top;color:var(--g1);border-top:1px solid var(--bg)}
+.pt tr td:first-child{border-radius:16px 0 0 16px;font-weight:600;color:var(--ink);width:180px}
+.pt tr td:last-child{border-radius:0 16px 16px 0}
+.pt tr{box-shadow:none}
+.pt td.hmw{color:var(--o2);font-weight:500}
+.alt .pt td{background:#fff}
+.pt tbody tr+tr td{border-top:10px solid var(--bg)}
+/* personas */
+.pers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.pers .card{display:flex;flex-direction:column;gap:16px;padding:28px}
+.pers .av{width:56px;height:56px;border-radius:18px;background:var(--o3);display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:22px;color:var(--o2)}
+.pers .row{display:flex;gap:14px;align-items:center}
+.pers h4{font-size:20px}
+.pers blockquote{font-family:var(--fd);font-size:17px;line-height:1.35;letter-spacing:-.01em;color:var(--ink);border-left:3px solid var(--o);padding-left:14px}
+.pers dl{display:grid;gap:10px;font-size:14px}
+.pers dt{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);font-weight:600}
+.pers dd{color:var(--g1);line-height:1.5}
+/* clock journey */
+.clock{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:56px;position:relative}
+.clock:before{content:'';position:absolute;left:0;right:0;top:46px;height:2px;background:linear-gradient(90deg,#3A3C41,var(--o),#3A3C41)}
+.clock>div{padding-right:18px;position:relative}
+.clock time{font-family:var(--fd);font-size:28px;font-weight:700;color:#fff;letter-spacing:-.03em;display:block;height:36px}
+.clock i{display:block;width:16px;height:16px;border-radius:50%;background:#121315;border:3px solid var(--o);margin:4px 0 18px}
+.clock b{display:block;color:#fff;font-size:15px;margin-bottom:6px}
+.clock p{font-size:13.5px;line-height:1.5}
+.clock .who{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin-bottom:6px}
+.clock .emo{font-size:12.5px;color:#7B7D84;margin-top:10px;font-style:italic}
+/* IA */
+.tree{background:#fff;border-radius:24px;padding:36px;margin-top:56px;overflow:auto}
+.matrix{min-width:620px;width:100%;border-collapse:collapse;font-size:14.5px;margin-top:20px}
+.matrix th{font-size:12px;font-weight:600;color:var(--g2);text-transform:uppercase;letter-spacing:.08em;padding:12px;text-align:center;border-bottom:1px solid var(--line)}
+.matrix th:first-child{text-align:left}
+.matrix td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:center}
+.matrix td:first-child{text-align:left;font-weight:600}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--o)}
+.dot.h{background:transparent;border:2.5px solid var(--o);width:13px;height:13px}
+/* modules */
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:56px}
+.mtabs button{padding:11px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--g1);display:flex;gap:9px;align-items:center;transition:.2s}
+.mtabs button i{font-style:normal;width:22px;height:22px;border-radius:7px;background:var(--o3);color:var(--o2);font-size:12px;display:grid;place-items:center}
+.mtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mtabs button.on i{background:var(--o);color:#fff}
+.mod{overflow:hidden;margin-top:26px;background:#fff;border-radius:26px;padding:40px;display:none}
+.mod.on{display:block;animation:fi .5s ease}
+.all .mod{display:block;margin-top:40px}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+.mod .hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
+.mod .hd h3{font-size:34px;letter-spacing:-.03em;line-height:1.05}
+.mod .why{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:14.5px}
+.mod .why div{background:var(--bg);border-radius:14px;padding:16px}
+.mod .why b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:6px}
+.uflow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:32px 0 8px}
+.uflow span{font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:10px;background:var(--o3);color:var(--o2)}
+.uflow span.d{background:var(--ink);color:#fff}
+.uflow span.ds{background:#fff;border:1.5px dashed var(--g4);color:var(--g2);transform:rotate(0)}
+.uflow em{color:var(--g3);font-style:normal}
+.wfrow{display:flex;gap:22px;overflow-x:auto;padding:24px 4px 10px;align-items:flex-start}
+.wfw{flex:none;display:flex;flex-direction:column;gap:10px;align-items:center}
+.wfw small{font-size:12.5px;color:var(--g2);font-weight:600}
+.wf{width:188px;height:384px;border:2px solid #CFD1D6;border-radius:26px;background:#fff;padding:14px 11px;display:flex;flex-direction:column;gap:7px;position:relative;overflow:hidden}
+.wf .sb{height:6px;width:40px;background:#E3E4E7;border-radius:4px;margin:0 auto 4px}
+.wf .h{display:flex;align-items:center;gap:6px;padding-bottom:7px;border-bottom:1px solid #EEE}
+.wf .h i{width:14px;height:14px;border-radius:4px;background:#DADBDF}
+.wf .h b{font-size:10px;font-weight:600;color:#55575E;flex:1}
+.wf .blk{border-radius:8px;background:#F1F2F4;display:flex;flex-direction:column;gap:4px;padding:7px;justify-content:center}
+.wf .ln{height:5px;border-radius:3px;background:#D6D8DC}
+.wf .ln.s{width:55%}.wf .ln.xs{width:32%}
+.wf .ac{background:#FBD7BE}
+.wf .acs{background:var(--o);opacity:.85}
+.wf .lbl{font-size:8.5px;color:#7a7c83;line-height:1.2}
+.wf .rw{display:flex;gap:5px;align-items:center}
+.wf .sq{width:18px;height:18px;border-radius:5px;background:#DDDFE3;flex:none}
+.wf .cir{width:18px;height:18px;border-radius:50%;background:#DDDFE3;flex:none}
+.wf .pillx{height:12px;border-radius:6px;background:#DADBDF;width:30px;flex:none}
+.wf .nav{margin-top:auto;display:flex;justify-content:space-around;padding-top:7px;border-top:1px solid #EEE}
+.wf .nav i{width:13px;height:13px;border-radius:4px;background:#DADBDF}
+.wf .nav i.a{background:var(--o)}
+.wf .btnx{height:24px;border-radius:7px;background:var(--o);display:flex;align-items:center;justify-content:center;font-size:8.5px;color:#fff;font-weight:600}
+.wf .btnx.o{background:#fff;border:1.5px solid #CFD1D6;color:#666}
+.wf .map{border-radius:8px;background:repeating-linear-gradient(0deg,#EEF0EC 0 22px,#fff 22px 26px),#EEF0EC;position:relative}
+.wf .note{position:absolute;right:-6px;top:52px;background:#FFE58F;color:#5a4a00;font-size:8.5px;padding:6px 7px;width:92px;line-height:1.25;border-radius:2px;box-shadow:0 3px 6px rgba(0,0,0,.1);transform:rotate(3deg);display:none}
+.wfarr{align-self:center;color:var(--g3);margin-top:-20px}
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.dec div{border-left:3px solid var(--o);padding:4px 0 4px 16px;font-size:14.5px;color:var(--g1)}
+.dec b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.mod .foot{display:flex;align-items:center;gap:16px;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+/* dashboards */
+.dash3{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:64px;justify-items:center}
+.dash3 .col{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%}
+.dash3 h4{color:#fff;text-align:center}
+.maps{width:100%;display:flex;flex-direction:column;gap:8px}
+.maps div{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 14px;background:#1B1C1F;border-radius:10px;color:#C7C8CD}
+.maps div span{color:var(--o)}
+.webfr{margin-top:80px;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px #2A2B2F;background:#fff;height:740px;position:relative}
+.webfr iframe{width:100%;height:100%;border:0}
+/* design system */
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px}
+.sw div{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.sw i{display:block;height:96px}
+.sw span{display:block;padding:10px 12px;font-size:12.5px;color:var(--g2)}
+.sw span b{display:block;color:var(--ink);font-size:13.5px}
+.typ{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.comp{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:20px;background:#fff;border-radius:20px;padding:28px;border:1px solid var(--line)}
+.c-btn{background:var(--o);color:#fff;font-weight:600;font-size:14px;padding:11px 18px;border-radius:12px}
+.c-btn.gh{background:var(--o3);color:var(--o2)}.c-btn.ln{background:#fff;border:1px solid var(--g4);color:var(--g1)}
+.c-pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.c-stp{display:flex;align-items:center;border:1px solid var(--g4);border-radius:10px;overflow:hidden;font-weight:700}
+.c-stp span{width:32px;height:32px;display:grid;place-items:center;color:var(--o2)}
+.c-seg{display:flex;background:var(--bg);padding:3px;border-radius:11px;font-size:13px;font-weight:600}
+.c-seg span{padding:7px 14px;border-radius:9px;color:var(--g2)}
+.c-seg span.on{background:var(--o);color:#fff}
+/* proto embed */
+.proto{margin-top:56px;border-radius:24px;overflow:hidden;height:900px;box-shadow:0 40px 80px -30px rgba(0,0,0,.35),0 0 0 1px var(--line);background:#ECECEF}
+.proto iframe{width:100%;height:100%;border:0}
+/* testing */
+.ti{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:56px}
+.ti .card{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
+.ti .card>div{padding:24px}
+.ti .card>div:first-child{background:var(--bg)}
+.ti small{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--g2);margin-bottom:8px}
+.ti .card>div:last-child small{color:var(--o2)}
+.ti p{font-size:14.5px}
+.ti h4{grid-column:1/-1;padding:20px 24px 0;font-size:17px}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.qa div{background:#fff;border-radius:16px;padding:20px;font-size:14.5px;color:var(--g1);border:1px solid var(--line)}
+.qa b{display:block;color:var(--ink);margin-bottom:6px;font-size:15.5px}
+/* outcome */
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.out .card b{display:block;font-family:var(--fd);font-size:50px;letter-spacing:-.04em;color:var(--o);line-height:1;margin-bottom:12px}
+.learn{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.learn div{border-top:2px solid var(--o);padding-top:18px}
+.learn h4{color:#fff;margin-bottom:8px}
+footer{background:#0F1012;color:#9C9EA6;padding:90px 0 50px}
+footer h2{color:#fff;font-size:clamp(40px,6vw,80px)}
+footer .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:34px}
+footer .fine{display:flex;justify-content:space-between;margin-top:90px;padding-top:24px;border-top:1px solid #26272B;font-size:13.5px}
+@media(max-width:980px){.wrap{padding:0 22px}section{padding:84px 0}.g2,.psi,.pers,.qcols,.venn,.mod .hd,.ti,.out,.learn,.typ{grid-template-columns:1fr}.g3,.g4,.board,.qa{grid-template-columns:1fr 1fr}.meta,.stats{grid-template-columns:1fr 1fr}.steps10{display:flex;overflow-x:auto;scrollbar-width:none}.steps10 button{flex:0 0 120px}.ti .card{grid-template-columns:1fr}.mod{padding:24px}.mod .why{grid-template-columns:1fr}.pt{font-size:14px}.pt td,.pt th{padding:12px 10px}.board .grp{padding:12px}.phase{display:none}.pdet{grid-template-columns:1fr}.clock{grid-template-columns:1fr 1fr;gap:28px}.clock:before{display:none}.road{grid-template-columns:1fr 1fr;gap:28px}.dash3{grid-template-columns:1fr}.idx{max-width:none}.phones .ph:not(.mid){display:none}.resp{grid-template-columns:1fr}.sw{grid-template-columns:repeat(3,1fr)}.dec{grid-template-columns:1fr}.proto{height:820px}}
+</style>
+</head>
+<body>
+<nav class="top" id="top" aria-label="Case study sections"><div class="in">
+ <a class="back" href="./">← Portfolio</a>
+ <div class="idx" id="tnav"><a href="#overview">Overview</a><a href="#process">Process</a><a href="#research">Research</a><a href="#chain">Supply chain</a><a href="#users">Users</a><a href="#architecture">Architecture</a><a href="#modules">8 modules</a><a href="#dashboards">Dashboards</a><a href="#prototype">Prototype</a><a href="#testing">Testing</a><a href="#outcome">Outcome</a></div>
+ <a class="btn cta" href="dailyorders/prototype.html" target="_blank" rel="noopener">Prototype ↗</a>
+</div><i class="prog" id="prog"></i></nav>
+
+<!-- HERO -->
+<section class="hero" id="hero"><div class="wrap">
+ <div class="eyb">DailyOrders for Vasista · UX case study</div>
+ <h1><span class="ln"><span>A dairy's entire</span></span><span class="ln"><span>supply chain, <em>at</em></span></span><span class="ln"><span><em>your fingertips.</em></span></span></h1>
+ <p class="lead" data-r>DailyOrders lets dairies, distributors, retailers, field officers and drivers order, deliver, collect and report on one live record — on a light mobile app and a web console. This is how I designed it, and how I'd redesign it today.</p>
+ <div class="meta" data-r>
+  <div><b>My role</b><span>Core Sr. UX / UI & business designer</span><br>Research, whiteboarding, IA, flows, UI, specs — working under the founders</div>
+  <div><b>Product</b><span>Vasista · DailyOrders</span><br>Android app (3 hierarchy logins + field roles) and web console</div>
+  <div><b>Timeline</b><span>2017 – 2020 · redesigned 2026</span><br>Discovery → MVP → revamp → scale</div>
+  <div><b>Tools</b><span>Adobe XD · Illustrator · Figma</span><br>Whiteboards, sticky-note workshops, field visits</div>
+ </div>
+ <div class="stage" data-r>
+  <div class="stage-hd"><div><span class="live"><i></i>Live simulation</span><b id="hClock">9:00 PM</b></div><p id="hCap">Retailers place tomorrow's order before the cut-off.</p><span class="hmod" id="hMod">Order management</span></div>
+  <svg class="chainsvg" id="heroChain" viewBox="0 0 1200 430" role="img" aria-label="Animated dairy supply chain: farmers and collection centres feed the dairy plant; orders flow up from retailers, crates flow down to shops, payments flow back."></svg>
+  <div class="rail" id="hRail"></div>
+ </div>
+ <div class="stats" data-r>
+  <div><b data-n="60" data-s="k+">60k+</b><span>people using the app across the chain</span></div>
+  <div><b data-n="140000" data-s="">1,40,000</b><span>litres a day at VST, the first supplier on board</span></div>
+  <div><b>3–5 L</b><span>lakh litres of daily records the factories kept on paper</span></div>
+  <div><b data-n="8" data-s="">8</b><span>product modules, one shared data model</span></div>
+  <div><b data-n="6" data-s="">6</b><span>roles, from farmer collection to consumer</span></div>
+ </div>
+</div></section>
+
+<!-- OVERVIEW -->
+<section id="overview"><div class="wrap">
+ <div class="eyb">Overview</div>
+ <h2 data-r>Milk spoils in hours.<br>Paper records took days.</h2>
+ <div class="psi">
+  <div class="card" data-r><i>01 — Problem</i><h4>Manual tasks, rework, no live data</h4><p>VST was producing 1,40,000 litres a day and still running orders, dispatch and dues by hand. Factories logged 3–5 lakh litres of movement daily. Payments were monthly from the bottom of the chain, so the whole chain ran disorganised — wrong punching, dispatch mistakes and spoilage.</p></div>
+  <div class="card" data-r><i>02 — Solution</i><h4>One order-to-cash platform for every layer</h4><p>Distributors and retailers place daily orders digitally. The dairy tracks crates and products by retailer, route and value, sees what each outlet owes, and tie-up banks fill payment gaps with a liquid-fund credit line. Field officers and drivers work in the same app.</p></div>
+  <div class="card" data-r><i>03 — Impact</i><h4>Streamlined orders and payments, 60k+ users</h4><p>Manufacturing, ordering, delivery tracking and consumer sale became one connected flow. Real-time records let the dairy forecast demand, plan production across plants and keep milk fresher.</p></div>
+ </div>
+ <div class="note" data-r><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9611A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Disclosure.</b> I don't own this product. I was the core senior UX/UI and business designer for all of its digital touchpoints, research and whiteboarding, working with the company's founders as decision makers. Names of people and outlets in screens are illustrative.</span></div>
+</div></section>
+
+<!-- ROLE -->
+<section class="alt" id="role"><div class="wrap g2">
+ <div data-r><div class="eyb">My role</div><h2>Designer, researcher, and the person in the room who spoke "dairy".</h2><p class="lead">With a business-design remit I sat between the founders, the dev team and users in the field. The job was as much about modelling the business as drawing screens.</p></div>
+ <ul class="resp" data-r style="align-self:end">
+  <li>Ran stakeholder interviews, user surveys and team brainstorms</li><li>Mapped the dairy domain and the supply-chain hierarchy</li>
+  <li>Built personas and a 24-hour journey of a dairy day</li><li>Defined information architecture for 3 logins + field roles</li>
+  <li>Designed user flows and wireframes for all 8 modules</li><li>Designed the UI kit, iconography and brand use (orange & grey)</li>
+  <li>Prototyped and tested in XD with distributors and drivers</li><li>Wrote specs, ran design QA and bug tracking with developers</li>
+ </ul>
+</div></section>
+
+<!-- PROCESS -->
+<section class="alt" id="process" style="padding-top:20px"><div class="wrap">
+ <div class="eyb">Design process</div>
+ <h2 data-r>Ten steps, three phases,<br>one loop that never really closes.</h2>
+ <p class="lead" data-r>Every request was weighed against what the business wanted, what users said they needed and what the dev team could build. Where those three overlap is effective UX. Click a step.</p>
+ <div class="proc" data-r>
+  <div class="phase"><span style="grid-column:span 5">UX research</span><span style="grid-column:span 3">Implementation</span><span style="grid-column:span 2">UI & testing</span></div>
+  <div class="steps10" id="steps10"></div>
+  <div class="pdet" id="pdet"></div>
+ </div>
+</div></section>
+
+<!-- RESEARCH -->
+<section id="research"><div class="wrap">
+ <div class="eyb"><b>#1</b> Organizing</div>
+ <h2 data-r>Predefine the roadmap<br>before touching a pixel.</h2>
+ <p class="lead" data-r>With the stakeholders we agreed how to move, then built a detailed plan and a module board so everyone saw the same scope before design began.</p>
+ <div class="road" data-r>
+  <div><small>Week 1</small><h4>Project discussion</h4><ul><li>Goals, deadlines, budget</li><li>Gather project requirements</li><li>Stakeholder interviews, tech constraints</li></ul></div>
+  <div><small>Week 2</small><h4>Gathering initial data</h4><ul><li>Interviews with dairy, distributor, retailer</li><li>Surveys of existing users</li><li>"How might we" brainstorm</li></ul></div>
+  <div><small>Week 3</small><h4>Market research</h4><ul><li>Competitor and market scan</li><li>Backlog of features to improve</li><li>Art direction & brand ideas</li></ul></div>
+  <div><small>Week 4</small><h4>"I am the user"</h4><ul><li>Ride along on a 4 AM delivery</li><li>Shadow a distributor at indent time</li><li>Personas & journey</li></ul></div>
+ </div>
+ <div class="board" id="board" data-r></div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <div class="g2" style="align-items:center">
+  <div data-r><div class="eyb"><b>#2</b> Curiosity</div><h2>Ask "why" until it hurts.</h2><p class="lead">We took questions to the client, surveyed users and analysed their existing paper and Excel data. Five whys took us from "the app is slow to order" to the real root cause.</p></div>
+  <div class="funnel" data-r>
+   <div style="width:100%">Why do retailers call the distributor at 10 PM? <span class="mut" style="font-size:12.5px">→ the order isn't confirmed</span></div>
+   <div style="width:90%">Why isn't it confirmed? <span class="mut" style="font-size:12.5px">→ indent is re-typed from a notebook</span></div>
+   <div style="width:80%">Why a notebook? <span class="mut" style="font-size:12.5px">→ no shared order record</span></div>
+   <div style="width:70%">Why do crates and cash go missing? <span class="mut" style="font-size:12.5px">→ counted on paper</span></div>
+   <div style="width:60%">Why are dues monthly? <span class="mut" style="font-size:12.5px">→ no live ledger</span></div>
+   <div class="root" style="width:50%">Root: no single live record</div>
+  </div>
+ </div>
+ <div class="qcols">
+  <div data-r><h4>Stakeholder interviews</h4><div class="q">Why was the current structure built this way? How can we improve it?</div><div class="q">Which features must be added, and which need rethinking?</div><div class="q">How do we redesign without losing what distributors rely on?</div></div>
+  <div data-r><h4>User surveys</h4><div class="q">How might we survey existing clients in a way that fits their day?</div><div class="q">Why do you use the app? Which feature matters most to you?</div><div class="q">What do you still write on paper — and why?</div></div>
+  <div data-r><h4>Team brainstorming</h4><div class="q">Can you do task #1 while we record how you use the interface?</div><div class="q">Is user feedback the first thing we rely on when redesigning?</div><div class="q">How can we improve KPIs for each business, not just the dairy?</div></div>
+ </div>
+</div></section>
+
+<section class="dark" id="chain"><div class="wrap">
+ <div class="eyb"><b>#3</b> Positioning</div>
+ <h2 data-r>Understand where we stand<br>in the business — the chain.</h2>
+ <p class="lead" data-r>Milk moves from farmers to collection centres to the dairy, then down a hierarchy of stockists, distributors and retailers to the consumer. The procurement half already had a web app; our mobile scope started at the dairy gate. Choose any point in the chain to see who works there and the app they get.</p>
+ <div class="explore" data-r>
+  <div class="chain"><svg class="chainsvg" id="exChain" viewBox="0 0 1200 430" role="img" aria-label="Interactive supply chain. Choose a node to see that role."></svg>
+   <div class="legend"><span><i style="background:#55575E"></i>Procurement · web application</span><span><i style="background:var(--o)"></i>Crates going down the chain</span><span><i style="background:#fff"></i>Orders going up</span><span><i style="background:#4CC38A"></i>Payments coming back</span></div></div>
+  <div class="chips" id="exChips"></div>
+  <div class="role" id="rolePanel"></div>
+ </div>
+ <div class="venn">
+  <div data-r><svg viewBox="0 0 440 360" width="100%"><circle cx="220" cy="120" r="96" fill="#3A6FD8" fill-opacity=".14" stroke="#3A6FD8" stroke-width="2"/><circle cx="160" cy="215" r="96" fill="#F07A2A" fill-opacity=".14" stroke="#F07A2A" stroke-width="2"/><circle cx="280" cy="215" r="96" fill="#9B59D0" fill-opacity=".14" stroke="#9B59D0" stroke-width="2"/><text x="220" y="80" text-anchor="middle" fill="#8FB0F0" font-size="15" font-weight="600">Business</text><text x="110" y="250" text-anchor="middle" fill="#F5A56E" font-size="15" font-weight="600">Users</text><text x="330" y="250" text-anchor="middle" fill="#C99BEB" font-size="15" font-weight="600">Dev team</text><circle cx="220" cy="185" r="26" fill="#F07A2A"/><text x="220" y="191" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" font-family="Space Grotesk Variable,sans-serif">UX</text></svg></div>
+  <div data-r><h3 style="color:#fff">Effective UX lives where three sets of goals overlap.</h3><p style="margin-top:16px">Business wanted fewer calls, faster cash and better forecasts. Users wanted to order in under a minute and never argue about crates. Developers needed one data model that worked on cheap Android phones on 2G. Every feature had to earn its place in all three circles.</p></div>
+ </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <div class="eyb"><b>#4</b> Pain-pointing</div>
+ <h2 data-r>What hurts, for whom —<br>and the question it raised.</h2>
+ <div style="overflow-x:auto" data-r><table class="pt" style="min-width:640px"><thead><tr><th>Who</th><th>Pain we observed</th><th>What it cost</th><th>How might we…</th></tr></thead><tbody>
+  <tr><td>Retailer</td><td>Orders by phone at night; no confirmation; dues explained verbally</td><td>Short or wrong supply, disputes over bills</td><td class="hmw">…make tomorrow's order a one-minute, confirmed task?</td></tr>
+  <tr><td>Distributor</td><td>Re-types every shop's order into one indent; chases cash and crates daily</td><td>Late indents, over/under stock, crate loss</td><td class="hmw">…build the indent automatically from shop orders?</td></tr>
+  <tr><td>Delivery agent</td><td>Paper challans, crate counts from memory, cash in a bag</td><td>Reconciliation fights every evening</td><td class="hmw">…capture qty, crates, cash and proof at the door?</td></tr>
+  <tr><td>Field officer</td><td>Beat, attendance and outlet stock in a notebook</td><td>No proof of visits, no tertiary-sales data</td><td class="hmw">…turn each visit into usable sales data?</td></tr>
+  <tr><td>Dairy company</td><td>Monthly payment cycles; no live view across plants and hierarchy</td><td>Cash gaps, spoilage, blind production planning</td><td class="hmw">…see every level live and close the cash gap?</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<!-- USERS -->
+<section id="users"><div class="wrap">
+ <div class="eyb"><b>#5</b> "I am the user"</div>
+ <h2 data-r>How would I use it<br>if I were the end user?</h2>
+ <p class="lead" data-r>We rode the 4 AM van, sat at a distributor's desk at 10 PM and stood behind a kirana counter at the morning rush. Five personas came out of it.</p>
+ <div class="pers" id="pers"></div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+ <div class="eyb">Journey</div>
+ <h2 data-r>A dairy day runs on a 24-hour clock.</h2>
+ <p class="lead" data-r>Every screen had to respect a time window. Miss 9 PM and the shop runs short tomorrow; miss 10 PM and the plant packs blind.</p>
+ <div class="clock" data-r>
+  <div><time>9 PM</time><i></i><span class="who">Retailer</span><b>Order cut-off</b><p>Repeats yesterday's order or tweaks two SKUs.</p><div class="emo">"Did he get my order?"</div></div>
+  <div><time>10 PM</time><i></i><span class="who">Distributor</span><b>Indent to plant</b><p>Fills gaps on behalf of shops that didn't order.</p><div class="emo">Pressure peak</div></div>
+  <div><time>2:30</time><i></i><span class="who">Plant</span><b>Pack & load</b><p>Production plan built from all indents.</p><div class="emo">Needs exact crates</div></div>
+  <div><time>4 AM</time><i></i><span class="who">Driver</span><b>Route starts</b><p>Loaded crates scanned; live GPS on.</p><div class="emo">Dark, rushed</div></div>
+  <div><time>6 AM</time><i></i><span class="who">Retailer</span><b>Delivery & sign</b><p>Counts crates, signs, pays by UPI.</p><div class="emo">Busy counter</div></div>
+  <div><time>11 AM</time><i></i><span class="who">Field officer</span><b>Beat visits</b><p>Stock, order, notes per outlet.</p><div class="emo">On a bike, in sun</div></div>
+  <div><time>6 PM</time><i></i><span class="who">Company</span><b>Reconcile & report</b><p>Cash, crates and targets by level.</p><div class="emo">Wants one number</div></div>
+ </div>
+</div></section>
+
+<!-- ARCHITECTURE -->
+<section class="alt" id="architecture"><div class="wrap">
+ <div class="eyb"><b>#6</b> Implementation · architecture</div>
+ <h2 data-r>Three hierarchy-based logins,<br>one dairy domain.</h2>
+ <p class="lead" data-r>The domain map told us who needs what. The platform serves complex organisations across geographies with hundreds of SKUs, so the same app had to change shape by login: Customer, Supplier or Company — plus field roles that see only their slice.</p>
+ <div class="tree" data-r><svg viewBox="0 0 1080 480" width="100%" id="tree"></svg></div>
+ <div class="card" data-r style="margin-top:24px;padding:30px"><div style="display:flex;align-items:end;gap:20px;flex-wrap:wrap"><h3 style="margin-right:auto">Module × role matrix</h3><span class="small mut"><span class="dot"></span> primary user &nbsp; <span class="dot h"></span> sees / supports</span></div><div style="overflow-x:auto"><table class="matrix" id="matrix"></table></div></div>
+</div></section>
+
+<!-- MODULES -->
+<section id="modules"><div class="wrap">
+ <div class="eyb">8 modules · flows & wireframes</div>
+ <h2 data-r>Eight modules,<br>each flow wired to a dashboard.</h2>
+ <p class="lead" data-r>For each module: the job, the user flow, low-fidelity wireframes (sticky notes are design decisions), and a jump into the live high-fidelity prototype.</p>
+ <div class="mtabs" id="mtabs"></div>
+ <div id="mods"></div>
+</div></section>
+
+<!-- DESIGN SYSTEM -->
+<section class="alt" id="system"><div class="wrap">
+ <div class="eyb"><b>#7</b> Consistency</div>
+ <h2 data-r>Orange for action, grey for everything else.</h2>
+ <p class="lead" data-r>The original brand orange stays the single action colour, so the next step is always obvious on a cheap screen in morning sun. Greys carry structure. Status colours appear only on status.</p>
+ <div class="sw" data-r>
+  <div><i style="background:#F07A2A"></i><span><b>Dairy orange</b>#F07A2A · action</span></div>
+  <div><i style="background:#D9611A"></i><span><b>Orange deep</b>#D9611A · pressed</span></div>
+  <div><i style="background:#FFF2E8"></i><span><b>Orange tint</b>#FFF2E8 · selected</span></div>
+  <div><i style="background:#17181B"></i><span><b>Ink</b>#17181B · text, timers</span></div>
+  <div><i style="background:#6A6D75"></i><span><b>Grey 600</b>#6A6D75 · secondary</span></div>
+  <div><i style="background:#F5F5F6"></i><span><b>Grey 50</b>#F5F5F6 · canvas</span></div>
+ </div>
+ <div class="typ" data-r>
+  <div class="card"><span class="tag g">Display · Space Grotesk</span><div style="font-family:var(--fd);font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:18px">₹8,374.00</div><p class="small mut" style="margin-top:10px">Numbers people act on: dues, crates, timers.</p></div>
+  <div class="card"><span class="tag g">UI · Inter</span><div style="font-size:22px;font-weight:600;margin-top:18px">Today's delivery</div><div style="font-size:15px;color:var(--g2)">Total items: 4 · Total amount ₹2,798</div><p class="small mut" style="margin-top:10px">Tabular numbers everywhere so columns line up.</p></div>
+ </div>
+ <div class="comp" data-r>
+  <span class="c-btn">Place order · ₹499</span><span class="c-btn gh">On behalf</span><span class="c-btn ln">Clear filter</span>
+  <span class="c-stp"><span>−</span>24<span>+</span></span>
+  <span class="c-seg"><span class="on">Category wise</span><span>SKU wise</span></span>
+  <span class="c-pill" style="background:#E6F5EC;color:#2E9E5B">Delivered</span><span class="c-pill" style="background:#FFF2E8;color:#D9611A">Out for delivery</span><span class="c-pill" style="background:#FFF6DD;color:#C98A0B">Reconciliation pending</span><span class="c-pill" style="background:#FCEAEA;color:#D64545">Route not started</span>
+ </div>
+</div></section>
+
+<!-- DASHBOARDS -->
+<section class="dark" id="dashboards"><div class="wrap">
+ <div class="eyb">Dashboards</div>
+ <h2 data-r>Every dashboard tile<br>is the front door to a module.</h2>
+ <p class="lead" data-r>The three logins keep the original tile pattern people already knew, but each tile now answers "what needs me right now" and opens the module behind it. These are live — tap them.</p>
+ <div class="dash3">
+  <div class="col" data-r><h4>Customer · retailer</h4><div class="ph mid"><div class="clip"><iframe src="dailyorders/prototype.html?embed#/retailer/home" loading="lazy" title="Customer dashboard"></iframe></div></div><div class="maps"><div>Cut-off timer<span>Order mgmt</span></div><div>Balance · Pay<span>Payments</span></div><div>Today's delivery<span>Delivery</span></div><div>Offers<span>Secondary sales</span></div></div></div>
+  <div class="col" data-r><h4>Supplier · distributor</h4><div class="ph mid"><div class="clip"><iframe src="dailyorders/prototype.html?embed#/distributor/home" loading="lazy" title="Supplier dashboard"></iframe></div></div><div class="maps"><div>Indent · Customers<span>Order mgmt</span></div><div>Deliveries<span>Delivery</span></div><div>Dues<span>Payments</span></div><div>Stock capture<span>Secondary sales</span></div></div></div>
+  <div class="col" data-r><h4>Company · dairy</h4><div class="ph mid"><div class="clip"><iframe src="dailyorders/prototype.html?embed#/company/home" loading="lazy" title="Company dashboard"></iframe></div></div><div class="maps"><div>Indent approval<span>Order mgmt</span></div><div>Asset tracking<span>Assets</span></div><div>Targets<span>Target vs ach.</span></div><div>Analytics<span>Reports</span></div></div></div>
+ </div>
+ <div data-r style="margin-top:100px"><h3 style="color:#fff">Web console · Overview → Distributors → Particular customer</h3><p style="margin-top:10px;max-width:760px">The hierarchy is the navigation. Eight levels, from suppliers to consumers, each with collections and sales; drill down without losing region, area and date filters.</p></div>
+ <div class="webfr" data-r><iframe src="dailyorders/prototype.html?embed#/web/overview" loading="lazy" title="Web console"></iframe></div>
+</div></section>
+
+<!-- PROTOTYPE -->
+<section id="prototype"><div class="wrap">
+ <div class="eyb">Interactive prototype</div>
+ <h2 data-r>Try the whole chain.<br>Every role shares one state.</h2>
+ <p class="lead" data-r>Place an order as the retailer and it appears in the distributor's indent. Deliver it as the driver and the retailer's tracking flips to delivered. Pay, and the console's reconciliation updates.</p>
+ <div class="proto" data-r><iframe src="dailyorders/prototype.html#/retailer/home" loading="lazy" title="DailyOrders prototype"></iframe></div>
+ <p class="small mut" style="margin-top:14px;text-align:center">Best on desktop. <a href="dailyorders/prototype.html" target="_blank">Open full screen ↗</a></p>
+</div></section>
+
+<!-- TESTING -->
+<section class="alt" id="testing"><div class="wrap">
+ <div class="eyb"><b>#8 – #9</b> User testing & iterations</div>
+ <h2 data-r>If you're not testing with users,<br>you're wasting time.</h2>
+ <p class="lead" data-r>We tested XD prototypes on the users' own phones, at their counters and in vans. These are the changes that came straight out of those sessions.</p>
+ <div class="ti" id="ti"></div>
+ <div style="margin-top:100px" data-r><div class="eyb"><b>#10</b> Bug tracking</div><h3>Make sure developers built the right design.</h3></div>
+ <div class="qa" data-r>
+  <div><b>Specs per flow</b>States, empty / error / offline, number formats (₹, lakh) and crate rounding rules.</div>
+  <div><b>Design QA rounds</b>Screen-by-screen review on low-end Android devices before each release.</div>
+  <div><b>One component kit</b>Steppers, tiles, status pills and filters shared across all logins.</div>
+  <div><b>Field feedback loop</b>Distributor WhatsApp group → backlog → next sprint.</div>
+ </div>
+</div></section>
+
+<!-- OUTCOME -->
+<section class="dark" id="outcome"><div class="wrap">
+ <div class="eyb">Outcome</div>
+ <h2 data-r>From paper indents to<br>a live order-to-cash chain.</h2>
+ <div class="out">
+  <div class="card" data-r><b>60k+</b><p>users across dairies, distributors, retailers, field officers and drivers.</p></div>
+  <div class="card" data-r><b>1 record</b><p>manufacturing → order → delivery → consumer sale, updated in real time for every level.</p></div>
+  <div class="card" data-r><b>8 modules</b><p>sold as an unlimited-licence platform to multi-plant dairies with hundreds of SKUs.</p></div>
+ </div>
+ <div class="learn">
+  <div data-r><h4>Design for the clock, not the screen</h4><p>The 9 PM / 10 PM / 4 AM windows shaped more decisions than any layout grid.</p></div>
+  <div data-r><h4>The hierarchy is the IA</h4><p>Letting the supply chain itself be the navigation made a complex product feel obvious to the people inside it.</p></div>
+  <div data-r><h4>Count what people argue about</h4><p>Crates, cash and quantities got the biggest controls and the clearest receipts — because that's where trust broke.</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="eyb">Thanks for reading</div>
+ <h2>Let's build something<br>people use at 4 AM.</h2>
+ <div class="row"><a class="btn" href="./">← Back to portfolio</a><a class="btn ln" href="dailyorders/prototype.html" target="_blank" style="color:#fff">Open the prototype ↗</a><a class="btn ln" href="https://www.behance.net/gallery/55823249/Case-study-UX-Orders" target="_blank" style="color:#fff">Original on Behance ↗</a><a class="btn ln" href="https://be.net/rajeshkunchey" target="_blank" style="color:#fff">More work ↗</a></div>
+ <div class="fine"><span>Rajesh Kunche · Senior Technical Lead & UX Designer · Hyderabad</span><span>DailyOrders © Vasista · case study for portfolio use</span></div>
+</div></footer>
+
+<script>
+const IP={home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z'};
+/* process */
+const P10=[
+ ['Organizing','Include the client in the roadmap, the tasks and the planning.',['4-week discovery roadmap agreed with the founders','Module board: 8 modules, 30+ features as sticky notes','Mood board and success measures before design']],
+ ['Curiosity','The right questions lead to the right answers.',['Stakeholder interviews at dairy, distributor and retailer','Surveys of existing users and their paper/Excel records','Five whys → root cause: no single live record']],
+ ['Positioning','Understand where we stand in the business market.',['Mapped farmer → collection → dairy → stockists → shop → consumer','Drew the web/mobile line: procurement stays web','Business × users × dev-team overlap defined scope']],
+ ['Pain-pointing','What problems do users have now?',['Pain points by role with the cost of each','"How might we" for every pain','Prioritised by money lost per day']],
+ ['"I am the user"','How would I use it if I were the end user?',['Rode a 4 AM delivery route','Shadowed a distributor at indent time','Five personas and a 24-hour journey']],
+ ['Implementation','First mockups based on everything above.',['Dairy-domain map → 3 hierarchy logins','Module × role matrix','Flows and lo-fi wireframes for all 8 modules']],
+ ['Consistency','The decision tree should grow into a chain of sequential actions.',['One component kit across Customer, Supplier, Company','Orange = action only; greys = structure','Same filters (region, area, date) on every web view']],
+ ['User testing','If you\'re not testing with users, you\'re wasting time.',['XD prototypes on users\' own phones','Counter, van and desk sessions','Task completion and where people hesitated']],
+ ['Iterations','Re-test the UI design based on users\' testing.',['Tables → cards on stock capture','Filter dialog on delivery summary','Cut-off timer, on-behalf ordering, crate steppers']],
+ ['Bug tracking','Make sure developers built the right design.',['Specs with states and number rules','Design QA on low-end Android','Field feedback → backlog loop']]];
+let cur=4;
+function rp(){document.getElementById('steps10').innerHTML=P10.map((p,i)=>`<button class="${i===cur?'on':''}" onclick="cur=${i};rp()"><i>${i+1}</i><b>${p[0]}</b></button>`).join('');const p=P10[cur];document.getElementById('pdet').innerHTML=`<div><span class="tag">Step ${cur+1} of 10</span><h3 style="margin-top:14px">${p[0]}</h3><p>${p[1]}</p></div><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+rp();
+/* module board */
+const BOARD=[['Order management','#FFE58F',['Daily indent','On-behalf ordering','Standing orders','Pause supply','Cut-off timer','Legacy ERP sync']],['Field force','#B7EB8F',['Beat plan','GPS check-in','Attendance','Outlet stock','Visit notes','Alerts']],['Secondary & tertiary','#91D5FF',['Stock capture','Schemes','Auto billing','POS / GST','ROQ / MOQ','Avg qty']],['Digital payments','#FFADD2',['UPI / NEFT / wallet','Bank credit line','Live ledger','Receipts','Reminders','CDM']],['Delivery & tracking','#FFC69E',['Route & van','Live GPS','Crate count','e-signature','Leakage','Reconcile']],['Target vs achievement','#D3ADF7',['SKU targets','Volume / value','Hierarchy roll-up','Ranking','Daily pace','Web + mobile']],['Reports & analytics','#87E8DE',['100+ reports','Heat maps','Ward / village','AI forecast','Exports','Digest']],['Asset tracking','#ADC6FF',['QR / RFID','Lifecycle','Utilisation','AMC','IoT temp','Crates']]];
+document.getElementById('board').innerHTML=BOARD.map(([t,c,n])=>`<div class="grp" style="--c:${c}"><b>#${BOARD.findIndex(b=>b[0]===t)+1} ${t}</b><div class="notes">${n.map((x,i)=>`<span style="--r:${[-1.5,1,-.5,1.8,-1,.6][i]}deg">${x}</span>`).join('')}</div></div>`).join('');
+/* chain svg */
+/* tree */
+(function(){const t=document.getElementById('tree');const br=[['Factory · Company','#9B59D0',['Milk production','Product packaging','Quality control','Pasteurization','Dairy product distribution','Storage & refrigeration','Waste management']],['Distributor · Supplier','#3A6FD8',['Inventory management','Delivery scheduling','Payment processing','Customer relationships','Order tracking','Account management']],['Retailer · Customer','#2E9E5B',['Order placement','Stock management','Customer relations','Payment processing','Delivery tracking','Promotions & offers']],['End consumer','#F07A2A',['Product selection','Purchase history','Loyalty program','Payment options','Delivery tracking','Recommendations','Support & feedback']]];let o=`<rect x="10" y="212" width="190" height="46" rx="12" fill="#17181B"/><text x="105" y="240" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Dairy domain app</text>`;const colX=[260,520,780,780];let y0=[30,30,30,250];br.forEach(([n,c,items],i)=>{const x=i<3?260+i*0:0;});
+ o=`<rect x="300" y="10" width="200" height="46" rx="12" fill="#17181B"/><text x="400" y="38" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">Dairy domain app</text>`;
+ br.forEach(([n,c,items],i)=>{const x=10+i*200,y=110;o+=`<path d="M400,56 C400,86 ${x+90},80 ${x+90},${y}" stroke="${c}" stroke-width="2" fill="none"/><rect x="${x}" y="${y}" width="180" height="42" rx="11" fill="${c}"/><text x="${x+90}" y="${y+26}" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">${n}</text>`;items.forEach((it,j)=>{const iy=y+70+j*30;o+=`<path d="M${x+14},${y+42} V${iy-4} H${x+24}" stroke="${c}" stroke-opacity=".45" fill="none"/><text x="${x+30}" y="${iy}" fill="#3A3C41" font-size="12.5">${it}</text>`})});
+ o+=`<g transform="translate(820 40)"><text fill="#6A6D75" font-size="12" font-weight="600" letter-spacing="1.4">3 LOGINS · HIERARCHY BASED</text>${[['Customer login','Retailer, consumer','#2E9E5B'],['Supplier login','Distributor, stockist','#3A6FD8'],['Company login','Dairy, admin, plant','#9B59D0']].map(([a,b,c],i)=>`<g transform="translate(0 ${26+i*70})"><rect width="230" height="56" rx="12" fill="#F5F5F6"/><rect width="5" height="56" rx="2" fill="${c}"/><text x="18" y="24" font-size="14" font-weight="700" fill="#17181B">${a}</text><text x="18" y="43" font-size="12.5" fill="#6A6D75">${b}</text></g>`).join('')}<text y="262" fill="#6A6D75" font-size="12" font-weight="600" letter-spacing="1.4">+ FIELD ROLES</text>${[['Field officer','Own beat & outlets'],['Delivery agent','Own stops'],['Truck driver','Long-haul, halts']].map(([a,b],i)=>`<g transform="translate(0 ${276+i*46})"><rect width="230" height="38" rx="10" fill="#fff" stroke="#E7E8EB"/><text x="14" y="24" font-size="13" font-weight="600" fill="#17181B">${a}</text><text x="216" y="24" text-anchor="end" font-size="11.5" fill="#6A6D75">${b}</text></g>`).join('')}</g>`;
+ t.innerHTML=o})();
+/* matrix */
+const MODS=['Order management','Field force','Secondary & tertiary sales','Digital payments','Delivery & live tracking','Target vs achievement','Reports & analytics','Asset tracking'];
+const MX=[[2,2,1,0,1,1],[0,1,2,0,1,2],[1,2,2,0,1,1],[2,2,0,1,1,2],[1,2,0,2,1,1],[0,1,1,0,2,2],[0,1,0,0,2,2],[1,1,1,1,2,2]];
+document.getElementById('matrix').innerHTML=`<tr><th>Module</th>${['Retailer','Distributor','Field officer','Delivery agent','Company app','Web console'].map(r=>`<th>${r}</th>`).join('')}</tr>`+MODS.map((m,i)=>`<tr><td>${i+1}. ${m}</td>${MX[i].map(v=>`<td>${v===2?'<span class="dot"></span>':v===1?'<span class="dot h"></span>':'<span class="mut">—</span>'}</td>`).join('')}</tr>`).join('');
+/* personas */
+const PER=[['N','Naresh Y','Retailer · kirana owner, Kukatpally','"I just need tomorrow\'s milk to come, and to know what I owe."',['Order in under a minute between customers','No disputes on crates and bills'],['Orders by phone at night; no proof','Dues explained verbally once a month'],'Entry Android, shared with family · 6–7 AM rush'],['S','Srinivas R','Distributor · Sri Sai Agencies, 123 outlets','"10 PM is the worst hour of my day."',['Indent right first time','Cash and crates back the same day'],['Re-types every shop order','Chases 40 calls for dues'],'Mid Android + old desktop · 8 PM–midnight peak'],['S','Sathya','Field officer · HSO3, 308 Kukatpally','"My visits don\'t count unless someone sees them."',['Cover the beat, hit the sales target','Proof of work for incentives'],['Notebook beat plans','No stock data to suggest orders'],'Phone on a bike mount · outdoors, bright sun'],['R','Ravi K','Delivery agent · Route TS-01','"Every evening the crate count doesn\'t match."',['Finish route by 7 AM','Clean hand-over at reconciliation'],['Paper challans in the dark','Cash in a bag, counts from memory'],'Rugged Android · gloves, low light, 2G'],['A','Anjali M','Sales head · dairy company','"Show me one number for today, then let me dig."',['Live view across plants and levels','Close the cash gap, cut spoilage'],['Monthly payment cycle','Reports stitched in Excel'],'Laptop console + phone on the move']];
+document.getElementById('pers').innerHTML=PER.map(([a,n,r,q,g,f,c])=>`<div class="card" data-r><div class="row"><div class="av">${a}</div><div><h4>${n}</h4><div class="small mut">${r}</div></div></div><blockquote>${q}</blockquote><dl><dt>Goals</dt><dd>${g.join(' · ')}</dd><dt>Frustrations</dt><dd>${f.join(' · ')}</dd><dt>Context</dt><dd>${c}</dd></dl></div>`).join('')+`<div class="card" data-r style="background:var(--ink);color:#fff;justify-content:center"><h4 style="color:#fff;font-size:22px">One principle from all five</h4><p style="color:#B9BBC1">Every role touches the same order, from a different side and at a different hour. Design the order once — let each role see its slice of it.</p></div>`;
+/* wireframe generator */
+const W={
+ hdr:(t)=>`<div class="h"><i></i><b>${t}</b><i></i></div>`,
+ ban:()=>`<div class="blk" style="height:46px;background:#3B3D42"><div class="ln s" style="background:#666"></div><div class="ln xs" style="background:#F07A2A"></div></div>`,
+ tmr:(t)=>`<div class="blk" style="background:#2A2B2F;flex-direction:row;align-items:center;gap:6px"><div class="cir" style="background:#555"></div><div style="flex:1"><div class="lbl" style="color:#bbb">${t||'Closes in 02:14:30'}</div></div><div class="pillx" style="background:var(--o);width:34px"></div></div>`,
+ card:(t,ac)=>`<div class="blk ${ac?'ac':''}"><div class="lbl">${t}</div><div class="ln s"></div><div class="ln xs"></div></div>`,
+ kpi:(t)=>`<div class="blk" style="flex-direction:row;align-items:center;gap:6px"><div class="sq" style="background:#FBD7BE"></div><div style="flex:1"><div class="lbl">${t}</div><div class="ln s"></div></div></div>`,
+ list:(n,st)=>`<div class="blk" style="padding:4px 7px">${Array.from({length:n},(_,i)=>`<div class="rw" style="padding:4px 0;${i?'border-top:1px solid #E4E5E8':''}"><div class="sq"></div><div style="flex:1"><div class="ln"></div><div class="ln xs" style="margin-top:3px"></div></div>${st==='step'?`<div class="pillx" style="width:34px;border:1.5px solid var(--o);background:#fff"></div>`:st==='chk'?`<div class="cir" style="background:${i<2?'#9ED6B4':'#DDDFE3'}"></div>`:'<div class="pillx"></div>'}</div>`).join('')}</div>`,
+ chips:()=>`<div class="rw">${[1,0,0,0].map(a=>`<div class="pillx" style="width:30px;${a?'background:#3B3D42':''}"></div>`).join('')}</div>`,
+ seg:()=>`<div class="rw" style="background:#F1F2F4;padding:3px;border-radius:7px"><div style="flex:1;height:14px;border-radius:5px;background:var(--o)"></div><div style="flex:1;height:14px"></div></div>`,
+ map:(h)=>`<div class="map" style="height:${h||90}px"><svg width="100%" height="100%" viewBox="0 0 160 90" preserveAspectRatio="none"><path d="M10 80 L60 60 L90 62 L130 20" stroke="#F07A2A" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/><circle cx="130" cy="20" r="5" fill="#F07A2A"/><rect x="58" y="55" width="12" height="9" rx="2" fill="#333"/></svg></div>`,
+ chart:()=>`<div class="blk" style="height:60px;justify-content:flex-end"><svg viewBox="0 0 150 40" width="100%" height="40"><path d="M0 30 C20 28 25 14 45 18 S80 34 95 20 S130 6 150 10" stroke="#F07A2A" stroke-width="2" fill="none"/></svg></div>`,
+ bars:()=>`<div class="blk" style="height:64px;flex-direction:row;align-items:flex-end;gap:5px;background:#2A2B2F">${[60,48,72,55,38,50,80].map((h,i)=>`<i style="flex:1;height:${h*.6}px;background:var(--o);opacity:${i===6?1:.45};border-radius:3px"></i>`).join('')}</div>`,
+ kv:()=>`<div class="blk"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">${Array.from({length:9},()=>`<div><div class="ln xs" style="width:70%"></div><div class="ln" style="margin-top:3px;width:50%;background:#B9BBC1"></div></div>`).join('')}</div></div>`,
+ sig:()=>`<div class="blk" style="height:52px;border:1.5px dashed #CFD1D6;background:#fff"><svg viewBox="0 0 150 30" height="28"><path d="M5 22 C20 5 30 28 45 15 S70 5 80 20 S110 25 125 10" stroke="#555" stroke-width="1.6" fill="none"/></svg></div>`,
+ tl:()=>`<div class="blk">${[1,1,0,0].map((d,i)=>`<div class="rw"><div class="cir" style="width:11px;height:11px;${d?'background:var(--o)':'border:2px solid #CFD1D6;background:#fff'}"></div><div class="ln ${i%2?'s':''}" style="flex:1"></div></div>`).join('')}</div>`,
+ donut:(t)=>`<div class="blk" style="flex-direction:row;align-items:center;gap:8px"><div style="flex:1"><div class="lbl">${t}</div><div class="ln s"></div><div class="ln xs"></div></div><svg width="34" height="34" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" stroke="#DDDFE3" stroke-width="5" fill="none"/><circle cx="18" cy="18" r="13" stroke="#F07A2A" stroke-width="5" fill="none" stroke-dasharray="60 82" transform="rotate(-90 18 18)"/></svg></div>`,
+ bar:()=>`<div class="blk">${[80,64,90,52].map(w=>`<div class="ln" style="width:100%;background:#E4E5E8"><div style="height:5px;border-radius:3px;width:${w}%;background:${w>75?'#2E9E5B':'var(--o)'}"></div></div>`).join('')}</div>`,
+ qr:()=>`<div class="blk" style="height:100px;background:#1D1E21;align-items:center"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.6"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg><div style="height:2px;width:80%;background:var(--o);margin-top:6px"></div></div>`,
+ steps:(n,a)=>`<div class="rw">${Array.from({length:n},(_,i)=>`<div style="flex:1;height:4px;border-radius:3px;background:${i<=a?'var(--o)':'#E4E5E8'}"></div>`).join('')}</div>`,
+ btn:(t,o)=>`<div class="btnx ${o?'o':''}">${t}</div>`,
+ nav:(a)=>`<div class="nav">${[0,1,2,3,4].map(i=>`<i class="${i===a?'a':''}"></i>`).join('')}</div>`,
+ sp:()=>`<div style="flex:1"></div>`,
+ cal:()=>`<div class="blk"><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px">${Array.from({length:28},(_,i)=>`<i style="height:9px;border-radius:2px;background:${i>=8&&i<=10?'var(--o)':'#DDDFE3'}"></i>`).join('')}</div></div>`,
+ radio:(n,on)=>Array.from({length:n},(_,i)=>`<div class="blk ${i===on?'ac':''}" style="flex-direction:row;align-items:center;gap:6px;padding:6px 7px"><div class="cir" style="width:11px;height:11px;${i===on?'border:3px solid var(--o);background:#fff':'background:#fff;border:2px solid #CFD1D6'}"></div><div style="flex:1"><div class="ln s"></div><div class="ln xs" style="margin-top:3px"></div></div></div>`).join('')
+};
+const wf=(title,parts,note)=>`<div class="wf"><div class="sb"></div>${W.hdr(title)}${parts.map(p=>Array.isArray(p)?W[p[0]](...p.slice(1)):W[p]()).join('')}${note?`<div class="note">${note}</div>`:''}</div>`;
+const MDATA=[
+ {n:'Order management',job:'Get tomorrow\'s order right — from shop to plant — before the 9 PM / 10 PM cut-offs.',who:'Retailer · Distributor · Company',before:'Phone orders at night, re-typed into an indent notebook; no confirmation.',after:'Shop orders build the indent automatically; distributor fills gaps on behalf; plant approves.',flow:[['Home · cut-off timer'],['Catalog'],['Review & billing'],['Confirmed','d'],['Distributor indent'],['On-behalf for gaps','ds'],['Submit to plant'],['Company approves','d']],
+  wfs:[['Home',['ban',['tmr'],['card','Total balance · Pay'],['card','Today\'s delivery'],['nav',0]],'Cut-off timer replaces the old static banner'],['Catalog',[['chips'],['list',5,'step'],'sp',['btn','17 pkts · 2 crates · Review']],'Steppers in half-crate packs'],['Review',[['list',2],['card','Delivery slot',1],['radio',3,0],'sp',['btn','Place order']]],['Indent',[['seg'],['card','32 crates · ₹19,623'],['list',4],'sp',['btn','Submit indent to plant']],'Auto-summed from shop orders']],
+  dec:[['Time is the primary UI','A live countdown to 9 PM sits above balance — it\'s the thing retailers worry about.'],['Think in crates','Quantities step in half-crates and show crate count, matching how vans are loaded.'],['Gaps, not blanks','Distributor sees who hasn\'t ordered and orders on their behalf from their usual basket.']],go:'retailer/catalog'},
+ {n:'Field force',job:'Turn every outlet visit into proof of work and sales data.',who:'Field officer · Company',before:'Notebook beat plans, attendance by phone call, no proof of visits.',after:'Geo-verified punch-in and check-in, 4-step visit, live month analysis vs target.',flow:[['Punch in'],['Beat plan map'],['Check-in · geofence','d'],['Count stock'],['Suggested order'],['Notes / photo'],['Check out · points','d'],['Month analysis']],
+  wfs:[['Today',[['card','Sathya · 308, HSO3'],['card','Distance · Time · Points · Sales'],['chips'],['bars'],['btn','Start today\'s beat'],['nav',0]],'Kept the original month-analysis card'],['Beat plan',[['map',80],['list',5,'chk'],['nav',1]]],['Outlet · check-in',[['steps',4,0],['map',120],['card','38 m from outlet',1],'sp',['btn','Check in']],'Geofence = proof of visit'],['Outlet · order',[['steps',4,2],['list',3,'step'],['card','Order value'],'sp',['btn','Place order & continue']]]],
+  dec:[['Kept what worked','The Distance · Time · Points · Sales card from v1 tested well, so it stayed — the chart moved to brand colours.'],['One visit, four steps','Check in → stock → order → notes. Progress is always visible; nothing is skipped by accident.'],['Stock drives the order','Counted shelf stock pre-fills a suggested order, so field data pays the officer back.']],go:'field/beat'},
+ {n:'Secondary & tertiary sales',job:'See what is sold beyond the distributor — to shops and to consumers.',who:'Distributor · Field officer · Company',before:'Closing stock in wide tables that broke on small phones.',after:'Category / SKU toggle with cards, outlets billed, sell-through and schemes in one place.',flow:[['Stock capture'],['Category / SKU wise','d'],['Outlets billed'],['Schemes applied'],['Auto billing / GST'],['Average quantity']],
+  wfs:[['Stock capture',[['card','Distributor · code'],['seg'],['card','Category · Milk · 46 Ltrs'],['card','Category · Curd · 18 Ltrs'],['card','Category · Beverages'],['nav',0]],'v1 tables → cards after testing'],['SKU wise',[['seg'],['list',5],['nav',0]]],['Transactions',[['list',6],['nav',4]]],['Average qty',[['card','From · To'],['bars'],['list',3]]]],
+  dec:[['Tables → cards','The first XD boards used 4-column tables; on 5" screens users zoomed and lost the row. Cards fixed it.'],['Toggle, don\'t navigate','Category and SKU views are one segmented control on the same date, not two screens.'],['Schemes visible to shops','Retailers see progress toward slabs, so schemes actually change ordering.']],go:'distributor/stock'},
+ {n:'Digital payments',job:'Close the cash gap: pay in seconds, reconcile instantly, finance the shortfall.',who:'Retailer · Distributor · Company',before:'Monthly settlement from the bottom of the chain; verbal dues.',after:'Live ledger, UPI/NEFT/wallet, a tie-up bank credit line, automatic reminders.',flow:[['Balance on home'],['Pay'],['Choose mode'],['Bank credit line','ds'],['Receipt','d'],['Ledger reconciled'],['Distributor collections'],['Reminder']],
+  wfs:[['Pay',[['card','Outstanding · ₹1,000'],['chips'],['radio',4,3],'sp',['btn','Pay ₹1,000 securely']],'Credit line explained before confirm'],['Receipt',[['card','✓ ₹1,000 paid',1],['kv'],'sp',['btn','Share receipt',1],['btn','Done']]],['Account',[['card','Balance · Crates'],['list',5],['nav',4]]],['Collections',[['card','Outstanding from retailers'],['list',5],['btn','Record cash',1],['nav',3]]]],
+  dec:[['Show the balance, not a menu','"Advance" or "Due" with one Pay button on the home screen.'],['Liquid-fund credit, honestly','The bank credit option says who pays, when and that a partial charge applies — before confirmation.'],['Reconciled means reconciled','Every receipt shows the ledger status, so nobody waits for month-end.']],go:'retailer/pay'},
+ {n:'Delivery & live tracking',job:'Deliver, count crates, collect money and get proof — in the dark, in minutes.',who:'Delivery agent · Retailer · Distributor',before:'Paper challans, crates and cash counted from memory, evening reconciliation fights.',after:'One screen per stop, crate steppers, payment, e-signature; retailer tracks live; distributor filters routes.',flow:[['Trip · next stop'],['Stop screen'],['Qty & crates'],['Payment'],['e-signature','d'],['Retailer sees delivered'],['Delivery summary'],['Reconcile route']],
+  wfs:[['Trip',[['donut','3/6 stops'],['card','Next stop · Naresh Kirana',1],['list',4,'chk'],['nav',0]]],['Stop',[['list',3,'step'],['card','Crates in / out'],['seg'],['sig'],['btn','Confirm delivery']],'Big targets for gloves & low light'],['Track (retailer)',[['map',120],['card','Ravi K · TS09 UB 4471'],['tl']]],['Delivery summary',[['card','Route status counts'],['card','Route TS-01 · 3/6'],['card','Route TS-02 · 5/7'],['nav',2]],'Filter dialog added in iteration 2']],
+  dec:[['One stop = one screen','Everything for a stop fits above the fold with the confirm button in thumb reach.'],['Crates are first-class','Issued and collected crates get their own steppers; the gap shows up on reconciliation.'],['Close the loop','The moment the driver confirms, the retailer\'s tracking flips to Delivered.']],go:'agent/trip'},
+ {n:'Target vs achievement',job:'Know daily whether each level is on pace — and who is leading.',who:'Company · Field officer · Distributor',before:'Targets shared by email, checked at month-end.',after:'SKU / volume / value targets, hierarchy roll-up, daily pace and rankings on web and mobile.',flow:[['Set targets'],['SKU / volume / value'],['Hierarchy roll-up','d'],['Daily pace'],['Rankings']],
+  wfs:[['Targets',[['donut','May · volume 78%'],['seg'],['bar'],['list',3],['nav',2]],'Pace, not just %, so day 10 isn\'t scary'],['Console · roll-up',[['card','Region → SS → distributor'],['bar'],['list',3]]],['Rankings',[['card','Top performers'],['list',4],['bar'],['nav',2]],'Same figure field officers see']],
+  dec:[['Pace beats percentage','"On pace for 101%" means more on day 23 than "78%".'],['Same numbers everywhere','A field officer\'s target bar is the same figure the head office sees.'],['Ranking motivates','Top performers are visible to the whole hierarchy.']],go:'company/targets'},
+ {n:'Reports & analytics',job:'One number for today, then drill down without losing context.',who:'Company · Distributor',before:'Reports stitched in Excel from multiple systems.',after:'Hierarchy overview tiles, drill-down to a single shop, heat maps, 100+ reports, exports.',flow:[['Overview · 8 levels'],['Distributors level'],['One distributor'],['Particular customer','d'],['Heat map'],['Export']],
+  wfs:[['Company app',[['kpi','Customers'],['kpi','Deliveries'],['kpi','Dues'],['kpi','Analytics'],['kpi','Asset tracking'],['nav',0]],'Tile pattern kept from v1'],['Analytics',[['chips'],['chart'],['chart'],['chart'],['nav',3]]],['Console drill-down',[['card','Overview › Distributors › Shop'],['kpi','Distributors · 230'],['chart'],['list',3]],'Filters persist on every level']],
+  dec:[['Hierarchy as navigation','Suppliers → SSS → SS → distributors → wholesalers → retailers → consumers.'],['Filters persist','Region, area and date stay put while drilling down.'],['Live feed','Payments and deliveries appear as they happen, next to the numbers they change.']],go:'web/overview'},
+ {n:'Asset tracking',job:'Know where every cooler and crate lot is, and whether it earns its keep.',who:'Company · Distributor · Delivery agent',before:'Coolers and crates tracked in registers; losses found late.',after:'QR/RFID scan, lifecycle from sourcing to end of life, utilisation, service tickets.',flow:[['Asset list'],['Scan QR / RFID','d'],['Asset detail'],['Lifecycle'],['Utilisation'],['Service ticket']],
+  wfs:[['Assets',[['card','Crates in market · Coolers'],['btn','Scan QR / RFID',1],['list',4],['nav',1]]],['Scan',[['qr'],['card','Point at QR on cooler'],'sp',['btn','Scan']],'Works with barcode & RFID too'],['Asset detail',[['donut','Visi-cooler 300L · 86%'],['tl'],['chart'],['btn','Raise service ticket',1]]]],
+  dec:[['Scan-first','The scan button is in the header everywhere assets appear.'],['Lifecycle, not status','Sourced → deployed → in use → maintenance → end of life tells the whole story.'],['Utilisation sells','A cooler at 12% is a cooler to move to a busier shop.']],go:'company/assets'}];
+let mcur=0;
+document.getElementById('mtabs').innerHTML=MDATA.map((m,i)=>`<button class="${i===0?'on':''}" data-m="${i}"><i>${i+1}</i>${m.n}</button>`).join('');
+document.getElementById('mods').innerHTML=MDATA.map((m,i)=>`<div class="mod ${i===0?'on':''}" id="mod${i}" data-mi="${i}">
+ <div class="hd"><div><span class="tag">Module ${i+1} · ${m.who}</span><h3 style="margin-top:16px">${m.n}</h3><p style="margin-top:12px;font-size:18px">${m.job}</p></div><div class="why"><div><b>Before</b>${m.before}</div><div style="background:var(--o3)"><b style="color:var(--o2)">After</b>${m.after}</div></div></div>
+ <div class="uflow">${m.flow.map((f,j)=>`${j?'<em>→</em>':''}<span class="${f[1]||''}">${f[0]}</span>`).join('')}</div>
+ <div class="wfrow">${m.wfs.map((w,j)=>`${j?'<svg class="wfarr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>':''}<div class="wfw">${wf(w[0],w[1],w[2])}<small>${w[0]}</small>${w[2]?`<span class="small" style="max-width:188px;text-align:center;color:var(--g2);background:#FFF6CC;padding:6px 10px;border-radius:6px;font-size:12px">✎ ${w[2]}</span>`:''}</div>`).join('')}</div>
+ <div class="dec">${m.dec.map(d=>`<div><b>${d[0]}</b>${d[1]}</div>`).join('')}</div>
+ <div class="foot"><a class="btn" href="dailyorders/prototype.html#/${m.go}" target="_blank">Open this flow in the prototype ↗</a><span class="small mut">Hi-fi screens are live — every flow above is clickable.</span></div></div>`).join('');
+document.getElementById('mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;document.querySelectorAll('#mtabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.mod').forEach((x,i)=>x.classList.toggle('on',i==b.dataset.m))});
+/* testing */
+const TI=[['Ordering','Retailers hunted for "when is the cut-off?" and called the distributor anyway.','Live cut-off countdown on home, confirmation timeline after placing.'],['Stock capture','Four-column tables made people pinch-zoom and lose the row on small phones.','Cards per category/SKU with a Category / SKU segmented toggle.'],['Delivery summary','Distributors scrolled through every route to find the problem ones.','Status counts on top and a filter dialog: not started, shipped, reconciliation pending / completed.'],['Indent','Distributors exported shop orders and re-typed totals.','Consolidated indent auto-summed by SKU in packets and crates, with on-behalf ordering for gaps.'],['Crates','Drivers entered crate counts in a free-text note, if at all.','Dedicated issued / collected steppers and a reconciliation gap on every route.'],['Holidays','Shops closed for festivals still got deliveries — and returns.','"Pause supply" in the bottom nav, with dates, that also skips standing orders.']];
+document.getElementById('ti').innerHTML=TI.map(t=>`<div class="card" data-r><h4>${t[0]}</h4><div><small>We saw</small><p>${t[1]}</p></div><div><small>We changed</small><p>${t[2]}</p></div></div>`).join('');
+/* reveal + nav */
+const shot=new URLSearchParams(location.search).has('shot');if(shot)document.body.classList.add('shot','all');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+const topEl=document.getElementById('top'),prog=document.getElementById('prog'),links=[...document.querySelectorAll('#tnav a')];
+addEventListener('scroll',()=>{const y=scrollY;prog.style.width=(y/(document.body.scrollHeight-innerHeight)*100)+'%';let c='';links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.offsetTop-120<=y)c=a});links.forEach(a=>a.classList.toggle('on',a===c))},{passive:true});
+/* count up */
+document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,s=el.dataset.s;const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();if(shot)return;const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('en-IN')+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});o.observe(el)});
+/* ---------- supply-chain engine: hero simulation + explorer ---------- */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TY=[{k:'farm',n:'Farmers',x:60,ys:[85,165,245,325],proc:1},{k:'coll',n:'Collection centres',x:215,ys:[130,280],proc:1},{k:'plant',n:'Dairy plant',x:420,ys:[205]},{k:'ss',n:'Super stockist',x:600,ys:[125,285]},{k:'dist',n:'Distributor',x:770,ys:[90,205,320]},{k:'ret',n:'Retailer',x:940,ys:[60,150,250,340]},{k:'con',n:'Consumer',x:1110,ys:[95,205,315]}];
+const T=Object.fromEntries(TY.map(t=>[t.k,t]));
+const LK=[['farm',0,'coll',0],['farm',1,'coll',0],['farm',2,'coll',1],['farm',3,'coll',1],['coll',0,'plant',0],['coll',1,'plant',0],['plant',0,'ss',0],['plant',0,'ss',1],['ss',0,'dist',0],['ss',0,'dist',1],['ss',1,'dist',1],['ss',1,'dist',2],['dist',0,'ret',0],['dist',0,'ret',1],['dist',1,'ret',1],['dist',1,'ret',2],['dist',2,'ret',2],['dist',2,'ret',3],['ret',0,'con',0],['ret',1,'con',0],['ret',1,'con',1],['ret',2,'con',1],['ret',2,'con',2],['ret',3,'con',2]];
+const PH=[
+ {t:'9:00 PM',s:'Retailers order',c:"Retailers place tomorrow's order before the 9 PM cut-off.",m:'Order management',hot:['ret','dist'],f:[['dist','ret',-1,'order']]},
+ {t:'10:00 PM',s:'Indent to plant',c:'Distributors send one consolidated indent up to the plant.',m:'Order management',hot:['dist','ss','plant'],f:[['ss','dist',-1,'order'],['plant','ss',-1,'order']]},
+ {t:'2:30 AM',s:'Plant packs',c:'The plant packs to the indent, from milk pooled at collection centres.',m:'Reports & analytics',hot:['farm','coll','plant'],f:[['farm','coll',1,'milk'],['coll','plant',1,'milk']]},
+ {t:'4:00 AM',s:'Vans dispatch',c:'Vans leave with counted crates and live GPS on.',m:'Delivery & live tracking',hot:['plant','ss','dist'],f:[['plant','ss',1,'crate'],['ss','dist',1,'crate']]},
+ {t:'6:00 AM',s:'Delivered',c:'Crates reach the shop, signed for, and empties come back.',m:'Delivery · Asset tracking',hot:['dist','ret','con'],f:[['dist','ret',1,'crate'],['ret','con',1,'crate']]},
+ {t:'7:00 AM',s:'Payments reconcile',c:'Payments flow back up and reconcile on one live ledger.',m:'Digital payments',hot:['ret','dist','ss','plant'],f:[['dist','ret',-1,'pay'],['ss','dist',-1,'pay'],['plant','ss',-1,'pay']]}];
+const COL={order:'#FFFFFF',milk:'#A9ABB2',crate:'#F07A2A',pay:'#4CC38A'};
+const ICO=(k,c)=>({farm:`<path d="M0 -9c5 6 7 9 7 12a7 7 0 0 1-14 0c0-3 2-6 7-12z" fill="${c}"/>`,coll:`<rect x="-6" y="-8" width="12" height="15" rx="3" fill="${c}"/><rect x="-8" y="-9" width="16" height="3" rx="1.5" fill="${c}"/>`,ret:`<path d="M-9 -7h18l-2 5h-14zM-7 -1h14v9h-14z" fill="${c}"/>`,con:`<path d="M-8 1 0-7 8 1v8h-16z" fill="${c}"/>`}[k]||`<circle cy="-4" r="4.5" fill="${c}"/><path d="M-8 9a8 7 0 0 1 16 0z" fill="${c}"/>`);
+function build(svg){const id=svg.id;let h=`<defs><radialGradient id="${id}g"><stop offset="0" stop-color="#F07A2A" stop-opacity=".6"/><stop offset="1" stop-color="#F07A2A" stop-opacity="0"/></radialGradient></defs><rect width="318" height="430" rx="18" fill="#17181B"/><rect x="330" width="870" height="430" rx="18" fill="#F07A2A" fill-opacity=".05" stroke="#F07A2A" stroke-opacity=".16"/><text x="18" y="28" fill="#6C6E76" font-size="11.5" font-weight="600" letter-spacing="1.6">PROCUREMENT · WEB</text><text x="348" y="28" fill="#F07A2A" font-size="11.5" font-weight="600" letter-spacing="1.6">DAILYORDERS · MOBILE + CONSOLE</text>`;
+ LK.forEach(([a,ai,b,bi],i)=>{const A=T[a],B=T[b],x1=A.x+(a==='plant'?32:17),y1=A.ys[ai],x2=B.x-(b==='plant'?32:17),y2=B.ys[bi],mx=(x1+x2)/2;h+=`<path class="edge" data-a="${a}" data-b="${b}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${A.proc?'#5A5C63':'#F07A2A'}" stroke-opacity="${A.proc?.55:.35}" stroke-width="1.6"/>`});
+ TY.forEach(t=>{t.ys.forEach(y=>{h+=t.k==='plant'?`<g class="nd" data-k="plant" transform="translate(${t.x} ${y})"><circle class="glow" r="80" fill="url(#${id}g)" opacity=".35"/><rect x="-32" y="-28" width="64" height="56" rx="14" fill="#F07A2A"/><path d="M-17 15V-2l9-7v7l9-7v7l9-7v22z" fill="#fff"/></g>`:`<g class="nd" data-k="${t.k}" transform="translate(${t.x} ${y})"><circle class="ring" r="17" fill="${t.proc?'#222327':'#24160D'}" stroke="${t.proc?'#5A5C63':'#F07A2A'}" stroke-width="2"/>${ICO(t.k,t.proc?'#8D8F97':'#F07A2A')}</g>`});h+=`<text class="lbl" data-k="${t.k}" x="${t.x}" y="414" text-anchor="middle">${t.n}</text>`});
+ svg.innerHTML=h+'<g class="pt"></g>';
+ const edges=[...svg.querySelectorAll('.edge')].map(e=>({e,a:e.dataset.a,b:e.dataset.b,L:e.getTotalLength()}));
+ return{svg,edges,pt:svg.querySelector('.pt'),parts:[],vis:true};}
+function spawn(C,a,b,dir,kind){const es=C.edges.filter(x=>x.a===a&&x.b===b);if(!es.length)return;const E=es[Math.random()*es.length|0];const NS='http://www.w3.org/2000/svg';let el;
+ if(kind==='crate'){el=document.createElementNS(NS,'rect');el.setAttribute('width',11);el.setAttribute('height',8);el.setAttribute('rx',2);el.setAttribute('x',-5.5);el.setAttribute('y',-4)}else{el=document.createElementNS(NS,'circle');el.setAttribute('r',kind==='order'?3:kind==='pay'?4:3.4)}
+ el.setAttribute('fill',COL[kind]);if(kind==='order'||kind==='pay')el.setAttribute('filter','');C.pt.appendChild(el);C.parts.push({E,dir,el,t0:performance.now(),d:1250+Math.random()*450})}
+function tick(C,now){C.parts=C.parts.filter(p=>{const k=(now-p.t0)/p.d;if(k>=1){p.el.remove();return false}const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;const P=p.E.e.getPointAtLength(p.E.L*(p.dir>0?e:1-e));p.el.setAttribute('transform',`translate(${P.x.toFixed(1)} ${P.y.toFixed(1)})`);p.el.setAttribute('opacity',Math.min(1,k*6,(1-k)*6).toFixed(2));return true})}
+function hot(C,ks,eds){C.svg.classList.toggle('dim',!!ks);C.svg.querySelectorAll('.nd,.lbl').forEach(n=>n.classList.toggle('hot',!!ks&&ks.includes(n.dataset.k)));C.edges.forEach(x=>x.e.classList.toggle('hot',!!eds&&eds.some(([a,b])=>x.a===a&&x.b===b)))}
+function watch(C){new IntersectionObserver(([e])=>{C.vis=e.isIntersecting},{threshold:0}).observe(C.svg)}
+/* hero */
+const H=build(document.getElementById('heroChain'));watch(H);
+const rail=document.getElementById('hRail');rail.innerHTML=PH.map((p,i)=>`<button data-i="${i}"><b>${p.t}</b><span>${p.s}</span><i></i></button>`).join('');
+let pi=0,pStart=performance.now(),lastSpawn=0;const DUR=3800;
+function setPhase(i){pi=i;pStart=performance.now();const p=PH[i];const cap=document.getElementById('hCap');cap.style.opacity=0;setTimeout(()=>{cap.textContent=p.c;cap.style.opacity=1},150);document.getElementById('hClock').textContent=p.t;document.getElementById('hMod').textContent=p.m;hot(H,p.hot,p.f.map(f=>[f[0],f[1]]));rail.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.querySelector('i').style.width=j<i?'100%':'0'});H.svg.querySelector('.glow').setAttribute('opacity',i===2||i===1?'.95':'.35')}
+rail.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPhase(+b.dataset.i)});
+setPhase(0);
+/* explorer */
+const X=build(document.getElementById('exChain'));watch(X);
+const RO={farm:{n:'Farmers',t:'Morning and evening collection',pn:'Out of mobile scope',s:'Procurement · web app',d:'Milk is collected twice a day and paid on quality. This side already ran on a web application, so mobile only handles indenting here.',ms:['Procurement (web)'],ed:[['farm','coll']]},
+ coll:{n:'Collection centres',t:'Chilling through the night',pn:'Out of mobile scope',s:'Procurement · web app',d:'Chill, test and pool village milk before it reaches the plant. Outside the mobile scope; their numbers feed production planning.',ms:['Procurement (web)'],ed:[['farm','coll'],['coll','plant']]},
+ plant:{n:'Dairy company',t:'2:30 AM pack · 6 PM reconcile',pn:'Blind production planning, monthly cash cycle',s:'Company login · app + web console',d:'Approves indents, plans production across plants and watches assets, targets and collections at every level of the hierarchy.',ms:['Order management','Target vs achievement','Reports & analytics','Asset tracking'],ph:'company/home',lk:'web/overview',ed:[['coll','plant'],['plant','ss']]},
+ ss:{n:'Super stockist',t:'10 PM indent roll-up',pn:'Stock and dues tracked in spreadsheets',s:'Supplier login',d:'Buys in bulk from the plant and serves a region of distributors: indents, stock and dues for the level below.',ms:['Order management','Secondary & tertiary sales','Digital payments'],ph:'distributor/stock',lk:'distributor/stock',ed:[['plant','ss'],['ss','dist']]},
+ dist:{n:'Distributor',t:'10 PM indent · 6 AM collections',pn:'Re-typing every shop order; chasing crates and cash',s:'Supplier login · Srinivas',d:'Turns 100+ shop orders into one indent by 10 PM, runs the vans, and gets cash and crates back the same day.',ms:['Order management','Delivery & tracking','Digital payments','Secondary sales'],ph:'distributor/home',lk:'distributor/orders',ed:[['ss','dist'],['dist','ret']]},
+ ret:{n:'Retailer',t:'9 PM order · 6 AM delivery',pn:'Phone orders with no confirmation; dues explained verbally',s:'Customer login · Naresh',d:'Orders before 9 PM, receives at 6 AM, pays by UPI or the bank credit line, pauses supply for holidays.',ms:['Order management','Digital payments','Delivery tracking','Schemes'],ph:'retailer/home',lk:'retailer/catalog',ed:[['dist','ret'],['ret','con']]},
+ con:{n:'Consumer',t:'Morning purchase',pn:'Spoilage when the chain over-supplies',s:'End of the chain',d:'Gets fresher milk because the whole chain now plans from real orders. Consumer features (subscriptions, loyalty) are mapped in the domain for a later phase.',ms:['Freshness','Future: consumer app'],ed:[['ret','con']]},
+ fo:{n:'Field officer',t:'11 AM beat visits',pn:'Notebook beats, no proof of visits',s:'Field role · Sathya',d:'Works a beat of outlets: geo-verified check-in, shelf stock count, suggested order and visit notes.',ms:['Field force','Secondary & tertiary sales','Target vs achievement'],ph:'field/home',lk:'field/beat',hk:['ret'],ed:[]},
+ ag:{n:'Delivery agent',t:'4 AM to 7 AM route',pn:'Paper challans, crates and cash counted from memory',s:'Field role · Ravi',d:'One screen per stop: quantities, crates in and out, payment and the retailer\'s signature.',ms:['Delivery & live tracking','Asset tracking','Digital payments'],ph:'agent/trip',lk:'agent/trip',hk:['dist','ret'],ed:[['dist','ret']]}};
+const chips=document.getElementById('exChips');chips.innerHTML=Object.entries(RO).map(([k,r])=>`<button data-k="${k}">${r.n}</button>`).join('');
+let sel='dist';
+function pick(k){sel=k;const r=RO[k];hot(X,r.hk||[k],r.ed);chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+ document.getElementById('rolePanel').innerHTML=`<span class="sub">${r.s}</span><h3>${r.n}</h3><p>${r.d}</p><div class="ms">${r.ms.map(m=>`<span>${m}</span>`).join('')}</div><dl class="kvr"><div><dt>When</dt><dd>${r.t}</dd></div><div><dt>Pain before</dt><dd>${r.pn}</dd></div></dl>${r.ph?`<div class="rp"><div class="ph"><div class="clip"><iframe src="dailyorders/prototype.html?embed#/${r.ph}" title="${r.n} app" loading="lazy"></iframe></div></div><div><p style="font-size:14px">This is the live ${r.n.toLowerCase()} app. Tap around inside it.</p><p style="margin-top:12px"><a href="dailyorders/prototype.html#/${r.lk}" target="_blank" rel="noopener">Open full screen ↗</a></p></div></div>`:`<div class="web">No mobile app at this point in the chain. ${k==='con'?'The chain serves the consumer through fresher, better-planned supply.':'Procurement stayed on the existing web application.'}</div>`}`}
+X.svg.addEventListener('click',e=>{const n=e.target.closest('.nd');if(n)pick(n.dataset.k)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)});
+pick('dist');
+let xLast=0;
+function loop(now){if(!RM){
+ if(H.vis){if(now-pStart>DUR)setPhase((pi+1)%PH.length);rail.querySelector('.on i').style.width=Math.min(100,(now-pStart)/DUR*100)+'%';if(now-lastSpawn>120){lastSpawn=now;const f=PH[pi].f[Math.random()*PH[pi].f.length|0];spawn(H,f[0],f[1],f[2],f[3])}tick(H,now)}
+ if(X.vis){if(now-xLast>210){xLast=now;const r=Math.random();const opts=[['plant','ss',1,'crate'],['ss','dist',1,'crate'],['dist','ret',1,'crate'],['ret','con',1,'crate'],['dist','ret',-1,'order'],['ss','dist',-1,'order'],['dist','ret',-1,'pay'],['plant','ss',-1,'pay'],['farm','coll',1,'milk'],['coll','plant',1,'milk']];const o=opts[Math.random()*opts.length|0];spawn(X,...o)}tick(X,now)}}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
