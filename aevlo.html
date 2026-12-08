@@ -501,7 +501,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 // Section index and reading progress
 const links=[...document.querySelectorAll('#idx a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-function onScroll(){const y=scrollY+innerHeight*.3;let k=-1;secs.forEach((s,i)=>{if(s&&s.offsetTop<=y)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k));
+function onScroll(){let k=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=innerHeight*.3)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k));
  const h=document.documentElement.scrollHeight-innerHeight;$('prog').style.width=(h>0?scrollY/h*100:0)+'%'}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
