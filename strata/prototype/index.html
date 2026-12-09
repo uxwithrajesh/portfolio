@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata — Asset Intelligence Prototype</title>
+<meta name="claude:search" content="Clickable product prototype of Strata, an industrial asset intelligence platform for substations and electrical equipment. Switch between operator, engineer, manager, technician and admin personas to run an alarm from detection to closure across dashboard, alarm investigation, asset health, maintenance, inspection, infrared, digital twin and lifecycle screens. Aurora gradient background with frosted glass bento panels, a rotating 3D grid globe, and a control-room dark theme. Similar to SCADA, APM or EAM dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/strata.css">
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+<p style="padding:40px;font:600 16px Manrope,sans-serif">Loading Strata…</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/actions.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/screens-monitor.js"></script>
+<script src="js/screens-asset.js"></script>
+<script src="js/screens-act.js"></script>
+<script>try { render(); } catch (e) { document.body.innerHTML = '<pre style="padding:30px;white-space:pre-wrap">Strata could not start: ' + String(e && e.stack || e).replace(/[<&]/g, '') + '</pre>'; }</script>
+</body>
+</html>

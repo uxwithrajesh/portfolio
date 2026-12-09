@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rajesh Kunchey · Product and UX design</title>
-<meta name="claude:search" content="A minimal, premium motion hero for a product and UX designer's portfolio. On a near-black stage with fine falling snow, nine case studies play as kinetic chapters, from a connected healthcare app, an AI knowledge assistant and a network operations redesign to a dairy daily-orders field app, an agent-experience essay, a pharmacy SaaS and an edtech platform, each with masked type reveals, real screens and counting metrics. Project tabs sit above the film and a grid of clickable project cards follows.">
+<meta name="claude:search" content="A minimal, premium motion hero for a product and UX designer's portfolio. On a near-black stage with fine falling snow, ten case studies play as kinetic chapters, from a connected healthcare app, an AI knowledge assistant and a network operations redesign to a dairy daily-orders field app, an agent-experience essay, a pharmacy SaaS and an edtech platform, each with masked type reveals, real screens and counting metrics. Project tabs sit above the film and a grid of clickable project cards follows.">
 <meta name="description" content="Rajesh Kunchey, Senior Technical Lead and UX Designer. GenAI solutions, healthcare, fintech and enterprise products that people can trust.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rajesh Kunchey · Product and UX design">
@@ -53,6 +53,7 @@ nav ul a:hover{color:var(--ink)}
     <li><a href="#work">Work</a></li>
     <li><a href="dailyorders.html">DailyOrders</a></li>
     <li><a href="synapse.html">Synapse</a></li>
+    <li><a href="strata.html">Strata</a></li>
     <li><a href="https://www.behance.net/rajeshkunchey">Behance</a></li>
   </ul>
 </nav>
@@ -147,12 +148,12 @@ body.filming .chap,body.filming .desc,body.filming .csbtn{display:none}
 </style>
 <div class="film">
 <div class="chap" id="chap" role="tablist" aria-label="Projects"></div>
-<section class="stage" aria-label="Animated showreel of nine case studies">
+<section class="stage" aria-label="Animated showreel of ten case studies">
   <div class="box">
     <div class="glow" id="gA"></div>
     <div class="glow" id="gB" style="background:#7d8597"></div>
     <canvas id="snB" aria-hidden="true"></canvas>
-    <svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kinetic chapters for Aevlo Health, IntelliAssist, network operations, the IntelliAssist AI tool, DailyOrders, Synapse, UX to AX, Pharma UX and UX Take"></svg>
+    <svg id="sv" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Kinetic chapters for Aevlo Health, IntelliAssist, network operations, the IntelliAssist AI tool, DailyOrders, Synapse, Strata, UX to AX, Pharma UX and UX Take"></svg>
     <canvas id="snF" aria-hidden="true"></canvas>
     <div class="vig"></div>
     <button class="csbtn" id="csbtn" type="button"><i></i><span>View case study</span></button>
@@ -204,12 +205,13 @@ const P=[
  {n:'UX to AX shifting',t:'UX to AX',acc:'#7fe0b0',d:'An essay on agent-centric design: designing how the agent works, not just how the interface looks.',u:B+'238891705/UX-to-AX-Shifting',m:'AX',ml:'agent experience'},
  {n:'Pharma UX',t:'Pharma UX',acc:'#e8b86a',d:'The UX thought process behind the enhancement phase of a pharmacy SaaS product.',u:B+'181933955/Pharma-UX-thought-process-Enhancement',m:'2023',ml:'enhancement phase'},
  {n:'UX Take',t:'UX Take',acc:'#f08bb0',d:'Online education and social platform for guided career learning, researched with students and recruitment team members.',u:B+'138515147/UX-Take-Product',m:'5 + 5',ml:'empathy research participants'},
+ {n:'Strata',t:'Strata',acc:'#7d6bff',page:'https://uxwithrajesh.github.io/portfolio/strata.html',d:'Industrial asset intelligence: alarms, asset health and maintenance for substations, redesigned so every role sees what needs them next. Research, Figma, prototype.',u:'https://uxwithrajesh.github.io/portfolio/strata.html',m:'6 queues',ml:'one per role, one shared incident'},
  {n:'Travelo Rentals',d:'Product and interaction design for a travel rentals app.',u:B+'177815089/Travelo-Rentals',m:'2023',ml:'product design'},
  {n:'Wallet App',d:'Interaction and product design for a mobile wallet.',u:B+'177081365/Wallet-App',m:'2023',ml:'interaction design'}
 ];
-const CH=9;
-const VIEW=[4,5,0,1,2,3,6,7,8]; // display order: DailyOrders, Synapse, then the rest (indexes into P)
-const ORD=[5,10,1,2,3,4,6,7,8]; // scene id for each displayed chapter
+const CH=10;
+const VIEW=[4,5,9,0,1,2,3,6,7,8]; // display order: DailyOrders, Synapse, Strata, then the rest (indexes into P)
+const ORD=[5,10,11,1,2,3,4,6,7,8]; // scene id for each displayed chapter
 const CS=[
  {k:'Aevlo Health · 2026',h:'The space between visits.',l:'A physician-led care model that keeps doctor, patient and navigator connected between appointments.',meta:['Healthcare ecosystem','Doctor, patient and navigator apps','Figma','Illustrator','After Effects'],
   stats:[['3','roles, one care journey'],['14-day','care plans'],['6.8%','HbA1c tracked in the patient app']],
@@ -262,7 +264,14 @@ const CS=[
   stats:[['5 + 5','empathy research participants'],['2','user groups']],
   sec:[['Business goals',[],['An online career-path platform for students of well-known institutions','Strong communication between students, the best career streams and the recruitment team','Spotting the best fits, best scores and top talent along each student’s campus journey']],
    ['Student goals',['Brush up skills with fellow students and recruitment team members, and gain confidence in the final year.']],
-   ['Research',[],['Stakeholder insights','Empathy maps, personas and journeys for 5 recruitment team members','Empathy maps, personas and journeys for 5 students']]]}
+   ['Research',[],['Stakeholder insights','Empathy maps, personas and journeys for 5 recruitment team members','Empathy maps, personas and journeys for 5 students']]]},
+ {k:'Strata · industrial asset intelligence · 2026',h:'From red tiles to clear next steps.',l:'Modernising an asset monitoring platform for substations, so operators, engineers, technicians and managers can see what is wrong, trust the number and know whose move it is. Client and product names are anonymised.',meta:['Lead UX and visual design','Research to prototype','Web, tablet and mobile','Figma','three.js'],
+  stats:[['1 step','from any alarm to its evidence'],['6','role queues, one shared incident'],['0–4','one Health Index scale, lower is better']],
+  sec:[['Problem',['An alarm turned a tile red but did not say which bay, how old the reading was or who owned it. People left the product and phoned the site. The health index even ran in opposite directions on two screens.']],
+   ['Research',['A heuristic audit of the existing screens, a one-alarm task walkthrough, a discussion guide and six interviews across six roles. The interviews are synthetic composites, labelled as such, written to frame hypotheses before fieldwork.']],
+   ['Insights',[],['<b>Trust comes before speed.</b> Every reading shows its age and where it came from.','<b>The alarm must carry the context.</b> One step to the trend, threshold and evidence.','<b>Each role has a different now.</b> A queue per person of what needs them today.']],
+   ['What I designed',[],['<b>Shared incident state.</b> New, acknowledged, investigating, assigned, in progress, resolved, closed, with escalation as a flag.','<b>Three-level health.</b> One score, the components behind it, the parameters pulling it up.','<b>Figma file.</b> Research, synthesis, IA, wireframes, a token-based design system, mockups and a clickable prototype.']],
+   ['Process',['Audit, research plan, interviews, affinity map, insights, personas, journey, IA and status model, content wireframes, visual design from an aurora glass reference, then a working HTML prototype with a three.js globe.']]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=VIEW.map(i=>P[i]),DCS=VIEW.map(i=>CS[i]);
@@ -391,11 +400,23 @@ c10+=`<circle cx="60" cy="60" r="15" fill="${A10}"/><circle cx="60" cy="60" r="5
 ZS.forEach(([x,y],i)=>c10+=`<circle id="zn${i}" class="pop" cx="${x}" cy="${y}" r="${ZQ[i]}" fill="${BONE}"/>`);
 c10+=`</g></g><g id="zp" class="pop">${glass(800,618,270,170,24)}${T(824,656,14,'Platform Lead',`fill="#b99bff" font-weight="600"`)}${T(824,686,19,'Fills IT Lead gaps on',`fill="${BONE}" font-weight="500"`)}${T(824,712,19,'existing use cases.',`fill="${BONE}" font-weight="500"`)}${T(824,756,13,'Same panel, same flow.',`fill="${MU}"`)}</g></g>`;
 
+// 11. Strata, one alarm moving through the shared incident states (from the case study)
+const A11=P[9].acc,ST=['New','Ack','Investigate','Assign','In progress','Resolved','Closed'],TR=[38,40,39,44,47,46,52,58,63,70,76,84,92,99,104];
+let c11=`<g id="g11">`+kin(11,A11,'Strata, asset intelligence, 2026',['From red tiles','to clear next steps.'],{to:6,f:v=>Math.max(1,Math.round(v))+' queues',l:'One per role, one shared incident. Anonymised client.'});
+defs+=`<clipPath id="vc11"><rect x="790" y="150" width="710" height="460" rx="28"/></clipPath>`;
+c11+=`<g id="v11" class="pop">${panel(790,150,710,460,28)}<g id="qa0"><circle cx="834" cy="200" r="6" fill="#ff5a6e"/>${T(852,195,13,'CRITICAL · CONDITION · A-1042',`fill="#ff5a6e" font-weight="600" letter-spacing="1.5"`)}${T(834,234,24,'Top oil temperature high',`fill="${BONE}" font-weight="600" letter-spacing="-.5"`)}${T(834,260,14,'TX_R2_S1_004_RM · Harbour Point · 71.8 °C against 70.0 °C',`fill="${MU}"`)}</g>
+<line x1="834" y1="330" x2="1456" y2="330" stroke="#ff5a6e" stroke-opacity=".55" stroke-dasharray="6 6"/>${T(1456,322,12,'threshold 70 °C',`fill="#ff5a6e" text-anchor="end"`)}
+<path id="qtr" d="M${TR.map((v,i)=>`${834+i*44.4},${440-v*1.6}`).join(' L')}" fill="none" stroke="${A11}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/>
+<line x1="860" y1="530" x2="1430" y2="530" stroke="rgba(255,255,255,.14)"/><line id="ql" x1="860" y1="530" x2="1430" y2="530" stroke="${A11}" stroke-width="2"/>`;
+ST.forEach((t,i)=>{const x=860+i*95;c11+=`<circle id="qn${i}" cx="${x}" cy="530" r="8" fill="#0d0d14" stroke="${BONE}" stroke-width="1.5"/><g id="qx${i}">${T(x,566,12,t,`fill="${MU}" text-anchor="middle"`)}</g>`});
+c11+=sweepEl(11,700,150,200,460)+`</g><g id="qh" class="pop">${glass(800,640,330,140,24)}${T(826,680,13,'Health Index · lower is better',`fill="${MU}"`)}<text id="qhv" x="826" y="740" font-size="44" font-weight="200" fill="${BONE}" letter-spacing="-2">1.42</text>${T(960,738,14,'Calculated · verified',`fill="#5ad19a" font-weight="600"`)}</g>
+<g id="qw" class="pop">${glass(1150,640,330,140,24)}${T(1176,680,13,'Needs your action',`fill="${A11}" font-weight="600"`)}<text id="qwt" x="1176" y="716" font-size="19" font-weight="500" fill="${BONE}">Ravi · acknowledge</text>${T(1176,750,13,'The owner changes as the state moves.',`fill="${MU}"`)}</g></g>`;
+
 // Film-only title and end card
 defs+=`<clipPath id="mi0"><rect x="0" y="330" width="1600" height="140"/></clipPath><clipPath id="mo1"><rect x="0" y="380" width="1600" height="130"/></clipPath>`;
 const c0=`<g id="g0"><g clip-path="url(#mi0)"><text id="i0" x="800" y="440" font-size="128" font-weight="600" fill="${BONE}" text-anchor="middle" letter-spacing="-6">Rajesh Kunchey</text></g><line id="i1" x1="640" y1="492" x2="960" y2="492" stroke="${BONE}" stroke-opacity=".5" pathLength="1" stroke-dasharray="1"/><g id="i2">${T(800,548,26,'Product and UX design for healthcare, AI and enterprise',`fill="${MU}" text-anchor="middle"`)}</g></g>`;
 const c9=`<g id="g9"><g id="o0">${T(800,380,24,'Selected work, 2017 to 2026',`fill="${MU}" text-anchor="middle"`)}</g><g clip-path="url(#mo1)"><text id="o1" x="800" y="478" font-size="88" font-weight="600" fill="${BONE}" text-anchor="middle" letter-spacing="-4">behance.net/rajeshkunchey</text></g><g id="o2">${T(800,548,24,'Rajesh Kunchey, Hyderabad',`fill="${MU}" text-anchor="middle"`)}</g></g>`;
-document.getElementById('sv').innerHTML=`<defs>${defs}</defs>`+c0+c1+c2+c3+c4+c5+c6+c7+c8+c9+c10;
+document.getElementById('sv').innerHTML=`<defs>${defs}</defs>`+c0+c1+c2+c3+c4+c5+c6+c7+c8+c9+c10+c11;
 
 const $=id=>document.getElementById(id);
 const cl=x=>Math.max(0,Math.min(1,x)),seg=(p,a,b)=>cl((p-a)/(b-a));
@@ -433,7 +454,12 @@ const SC=[
  p=>{fade('o0',e5(seg(p,.04,.3)));$('o1').setAttribute('transform',`translate(0 ${(1-e5(seg(p,.1,.42)))*130})`);fade('o2',e5(seg(p,.3,.6)))},
  p=>{kinA(10,p);vis('v10',p);sweep('sw10',p);const o=outK(p);
   ZR.forEach((r,i)=>{fade('zr'+i,e5(seg(p,.2+i*.05,.32+i*.05)),12);if(i){const on=p>.5+i*.08;$('zb'+i).setAttribute('fill',on?'rgba(90,209,154,.16)':'rgba(242,193,78,.16)');const t=$('zt'+i);t.setAttribute('fill',on?'#5ad19a':'#f2c14e');t.textContent=on?'Active':'Pending'}});
-  pop('zm',e5(seg(p,.4,.52))*o);ZS.forEach((z,i)=>{draw('zs'+i,eio(seg(p,.46+i*.02,.58+i*.02)));pop('zn'+i,e5(seg(p,.52+i*.025,.62+i*.025)))});pop('zp',e5(seg(p,.56,.68))*o)}
+  pop('zm',e5(seg(p,.4,.52))*o);ZS.forEach((z,i)=>{draw('zs'+i,eio(seg(p,.46+i*.02,.58+i*.02)));pop('zn'+i,e5(seg(p,.52+i*.025,.62+i*.025)))});pop('zp',e5(seg(p,.56,.68))*o)},
+ p=>{kinA(11,p);vis('v11',p);sweep('sw11',p);const o=outK(p);fade('qa0',e5(seg(p,.14,.28)),10);draw('qtr',eio(seg(p,.2,.5)));
+  const k=seg(p,.4,.86),n=Math.min(6,Math.floor(k*7));$('ql').setAttribute('x2',860+570*eio(k));
+  ST.forEach((t,i)=>{const on=i<=n&&k>0;$('qn'+i).setAttribute('fill',on?(i<3?'#ff5a6e':i<5?'#f2c14e':'#5ad19a'):'#0d0d14');$('qx'+i).style.opacity=on?1:.5});
+  pop('qh',e5(seg(p,.46,.58))*o);pop('qw',e5(seg(p,.52,.64))*o);$('qhv').textContent=(1.42-0.39*eio(seg(p,.7,.86))).toFixed(2);
+  $('qwt').textContent=['Ravi · acknowledge','Ravi · acknowledge','Meera · investigate','Arjun · assign','Kiran · fix on site','Meera · verify','Closed · root cause logged'][Math.max(0,n)]}
 ];
 
 // Chapter accent glow and fine snow, both driven by time so film and page match
