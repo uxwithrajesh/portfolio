@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rajesh Kunchey Portfolio Hero</title>
-<meta name="claude:search" content="A minimal, premium motion hero for a product and UX designer's portfolio. On a near-black stage with fine falling snow, eight case studies play as kinetic chapters, from a connected healthcare app, an AI knowledge assistant and a network operations redesign to a dairy daily-orders field app, an agent-experience essay, a pharmacy SaaS and an edtech platform, each with masked type reveals, real screens and counting metrics. Chapter tabs and case-study links sit below.">
+<title>Rajesh Kunchey · Product and UX design</title>
+<meta name="claude:search" content="A minimal, premium motion hero for a product and UX designer's portfolio. On a near-black stage with fine falling snow, nine case studies play as kinetic chapters, from a connected healthcare app, an AI knowledge assistant and a network operations redesign to a dairy daily-orders field app, an agent-experience essay, a pharmacy SaaS and an edtech platform, each with masked type reveals, real screens and counting metrics. Project tabs sit above the film and a grid of clickable project cards follows.">
 <meta name="description" content="Rajesh Kunchey, Senior Technical Lead and UX Designer. Selected work across AI, healthcare, dairy SaaS and enterprise products.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rajesh Kunchey · Product and UX design">
@@ -17,13 +17,13 @@
 <meta name="twitter:image" content="https://uxwithrajesh.github.io/portfolio/thumbnail.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: minimal, expensive, quiet confidence; a motion designer's title sequence.
    IDEA: each case study is a chapter in a film: masked type, one real screen, one real number.
    PICTURE: near-black stage, fine snow, a single accent glow per chapter behind the real UI.
-   COLOUR and TYPE: ink #07080b, bone #f2f1ee, chapter accents (orange, teal, violet, blue); Inter 600/400, tight tracking.
-   LAYOUT: hairline nav, centred statement, the stage as a wide film frame, chapter tabs, quiet case-study list. */
+   COLOUR and TYPE: ink #07080b, bone #f2f1ee, chapter accents; one sans (Inter) in two voices, thin 200 and bold 700.
+   LAYOUT: hairline nav, compact two-column statement, project tabs above a film sized to fit the screen, a clickable card grid. */
 :root{color-scheme:dark;--bg:#07080b;--ink:#f2f1ee;--mute:rgba(242,241,238,.56);--line:rgba(242,241,238,.12)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(1100px 520px at 50% -8%,rgba(120,130,160,.16),rgba(7,8,11,0) 70%),var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -38,7 +38,7 @@ a{color:inherit}
 <canvas id="snow" aria-hidden="true"></canvas>
 
 <style>
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:18px;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:8px;border-bottom:1px solid var(--line)}
 .mark{text-decoration:none;font-weight:600;font-size:15px;letter-spacing:-.01em}
 .mark span{color:var(--mute);font-weight:400;margin-left:8px}
 nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
@@ -58,24 +58,26 @@ nav ul a:hover{color:var(--ink)}
 </div>
 
 <style>
-.intro{text-align:center;padding-block:clamp(56px,8vw,112px) clamp(36px,5vw,64px)}
-h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;letter-spacing:-.04em;margin:0 auto;max-width:16ch;text-wrap:balance;font-weight:600;background:linear-gradient(180deg,#fff 40%,#b9bcc6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro p{margin:22px auto 0;color:var(--mute);font-size:17px;max-width:54ch}
-.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:32px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;font-size:15px;border:1px solid var(--line)}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:20px 48px;align-items:end;padding-block:clamp(16px,2.2vw,26px) clamp(14px,1.6vw,20px)}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.06;letter-spacing:-.035em;margin:0;font-weight:200;text-wrap:balance}
+h1 b{font-weight:700}
+.intro p{margin:0;color:var(--mute);font-size:14.5px;max-width:48ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:500;text-decoration:none;font-size:14.5px;border:1px solid var(--line)}
 .btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn:hover{border-color:var(--mute)}
+@media(max-width:820px){.intro{grid-template-columns:1fr;align-items:start}}
 </style>
 <div class="wrap">
 <section class="intro">
-  <h1>I design AI and healthcare products that people can trust.</h1>
-  <p>Senior Technical Lead and UX Designer at Birlasoft, Hyderabad. Ten years across medical, banking, dairy SaaS and enterprise platforms.</p>
-  <div class="btns"><a class="btn solid" href="#work">See the work</a><a class="btn" href="dailyorders.html">DailyOrders case study</a></div>
+  <h1>I design AI and healthcare products <b>that people can trust.</b></h1>
+  <div><p>Senior Technical Lead and UX Designer at Birlasoft, Hyderabad. Ten years across medical, banking, dairy SaaS and enterprise platforms.</p>
+  <div class="btns"><a class="btn solid" href="#work">All projects</a><a class="btn" href="https://www.behance.net/rajeshkunchey">Behance</a></div></div>
 </section>
 </div>
 
 <style>
-.film{max-width:1400px;margin:0 auto;padding-inline:max(2vw,12px);position:relative;z-index:1}
+.film{max-width:min(1400px,calc((100svh - 318px)*1.7778));min-width:min(100%,640px);margin:0 auto;padding-inline:max(2vw,12px);position:relative;z-index:1}
 .stage{position:relative;border-radius:clamp(14px,2vw,24px);overflow:hidden;background:#06070a;border:1px solid var(--line);box-shadow:0 50px 120px rgba(0,0,0,.6)}
 .box{position:relative;aspect-ratio:16/9}
 .box>*{position:absolute;inset:0;width:100%;height:100%}
@@ -83,16 +85,18 @@ h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05;letter-spacing:-.04em;margi
 .box svg{font-family:Inter,-apple-system,system-ui,sans-serif;overflow:hidden}
 .pop{transform-box:fill-box;transform-origin:center}
 .vig{background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
-.chap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr)) auto;gap:0 14px;align-items:end;margin-top:18px}
-.chap button{all:unset;cursor:pointer;display:block;padding:12px 0 14px;min-height:44px;color:var(--mute);font-size:14px;font-weight:500;position:relative}
-.chap button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
-.chap button i{position:absolute;left:0;bottom:0;height:1px;background:var(--ink);width:0;z-index:1}
-.chap button[aria-current=true]{color:var(--ink)}
-.chap .pp{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--ink);font-size:12px}
-.chap .pp::after{display:none}
-.desc{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:16px;color:var(--mute);font-size:15px}
+.chap{display:flex;gap:6px;align-items:center;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding:2px}.chap::-webkit-scrollbar{display:none}
+.chap button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px;border-radius:999px;color:var(--mute);font-size:13.5px;font-weight:500;border:1px solid var(--line);transition:color .2s,border-color .2s,background .2s}
+.chap button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--a,#fff);opacity:.55}
+.chap button:hover{color:var(--ink);border-color:rgba(242,241,238,.3)}
+.chap button i{position:absolute;left:0;bottom:0;height:2px;background:var(--a,#fff);width:0}
+.chap button[aria-current=true]{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:600}.chap button[aria-current=true]::before{opacity:1}
+.chap button:focus-visible{outline:1.5px solid var(--ink);outline-offset:2px}
+.chap .pp{width:40px;height:40px;padding:0;justify-content:center;margin-left:auto;color:var(--ink);font-size:12px}
+.chap .pp::before{display:none}
+.desc{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:12px;color:var(--mute);font-size:14.5px}
 .desc a{color:var(--ink);font-weight:500;white-space:nowrap}
-@media(max-width:900px){.chap{grid-template-columns:repeat(4,minmax(0,1fr)) auto}.chap .pp{grid-column:5;grid-row:1}}@media(max-width:520px){.chap{grid-template-columns:repeat(3,minmax(0,1fr))}.chap .pp{grid-column:auto;grid-row:auto;justify-self:start;align-self:center}}
+.stage .box{cursor:pointer}
 body.filming{background:#06070a}
 body.filming>*:not(.film){display:none}
 body.filming .film{max-width:none;padding:0;width:1920px}
@@ -140,6 +144,7 @@ body.filming .chap,body.filming .desc,body.filming .csbtn{display:none}
 @media(max-width:640px){.cs-sec{grid-template-columns:1fr}.cs-card{border-radius:18px}}
 </style>
 <div class="film">
+<div class="chap" id="chap" role="tablist" aria-label="Projects"></div>
 <section class="stage" aria-label="Animated showreel of nine case studies">
   <div class="box">
     <div class="glow" id="gA"></div>
@@ -151,26 +156,27 @@ body.filming .chap,body.filming .desc,body.filming .csbtn{display:none}
     <button class="csbtn" id="csbtn" type="button"><i></i><span>View case study</span></button>
   </div>
 </section>
-<div class="chap" id="chap"></div>
 <div class="desc"><span id="dT"></span><button id="dL" type="button">View case study</button></div>
 </div>
 
 <style>
 #work{padding-block:clamp(56px,7vw,96px)}
-#work h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 40px;letter-spacing:-.035em;font-weight:600}
-.list a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 170px;gap:8px 32px;align-items:baseline;padding:28px 0;border-top:1px solid var(--line);text-decoration:none}
-.list a:last-child{border-bottom:1px solid var(--line)}
-.list b{font-size:22px;font-weight:600;letter-spacing:-.02em}
-.list span{color:var(--mute);font-size:15px}
-.list strong{font-size:28px;font-weight:600;letter-spacing:-.03em;text-align:right;white-space:nowrap}
-.list strong small{display:block;font-size:13px;font-weight:400;color:var(--mute);letter-spacing:0}
-.list a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-@media(max-width:700px){.list a{grid-template-columns:1fr}.list strong{text-align:left}}
+#work h2{font-size:clamp(28px,3.4vw,40px);line-height:1.05;margin:0 0 28px;letter-spacing:-.035em;font-weight:200}#work h2 b{font-weight:700}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.list a{display:flex;flex-direction:column;gap:10px;padding:22px 22px 20px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);text-decoration:none;position:relative;overflow:hidden;transition:transform .25s,border-color .25s,background .25s}
+.list a::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--a,#888);opacity:.9}
+.list a:hover{transform:translateY(-3px);border-color:rgba(242,241,238,.3);background:rgba(255,255,255,.06)}
+.list b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.list span{color:var(--mute);font-size:14.5px;flex:1}
+.list strong{font-size:30px;font-weight:200;letter-spacing:-.03em;line-height:1}
+.list strong small{display:block;font-size:12.5px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
+.list em{font-style:normal;font-size:13.5px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:960px){.list{grid-template-columns:1fr 1fr}}@media(max-width:600px){.list{grid-template-columns:1fr}}
 .all{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;font-weight:500}
 </style>
 <div class="wrap">
 <section id="work">
-  <h2>Selected work</h2>
+  <h2>Selected <b>work</b></h2>
   <div class="list" id="list"></div>
   <a class="all" href="https://www.behance.net/rajeshkunchey">All 58 projects on Behance</a>
 </section>
@@ -255,7 +261,7 @@ const CS=[
    ['Research',[],['Stakeholder insights','Empathy maps, personas and journeys for 5 recruitment team members','Empathy maps, personas and journeys for 5 students']]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML=P.map((p,i)=>`<a href="${p.u}"${i<CH?` data-cs="${i}"`:''}><b>${esc(p.n)}</b><span>${esc(p.d)}</span><strong>${esc(p.m)}<small>${esc(p.ml)}</small></strong></a>`).join('');
+document.getElementById('list').innerHTML=P.map((p,i)=>`<a href="${p.page||p.u}" style="--a:${p.acc||'#7d8597'}"${i<CH?` data-cs="${i}"`:''}><b>${esc(p.n)}</b><span>${esc(p.d)}</span><strong>${esc(p.m)}<small>${esc(p.ml)}</small></strong><em><span style="color:inherit;flex:none">${i<CH?'Open case study':'View on Behance'}</span><span aria-hidden="true" style="flex:none;color:inherit">→</span></em></a>`).join('');
 
 const INK='#111216',BONE='#f2f1ee',MU='rgba(242,241,238,.56)';
 const T=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${esc(t)}</text>`;
@@ -269,9 +275,9 @@ const TX={};
 // Kinetic text block: label, hairline, masked statement lines, counting metric
 function kin(s,acc,label,lines,metric){
  TX[s]={n:lines.length,metric};let o=`<g id="lb${s}">${T(110,262,18,label,`fill="${acc}" font-weight="600" letter-spacing=".2"`)}</g><line id="ru${s}" x1="110" y1="290" x2="170" y2="290" stroke="${acc}" stroke-width="2" pathLength="1" stroke-dasharray="1"/>`;
- lines.forEach((l,i)=>{const y=372+i*68;defs+=`<clipPath id="m${s}${i}"><rect x="100" y="${y-56}" width="700" height="72"/></clipPath>`;o+=`<g clip-path="url(#m${s}${i})"><text id="t${s}${i}" x="110" y="${y}" font-size="56" font-weight="600" fill="${BONE}" letter-spacing="-2">${esc(l)}</text></g>`});
+ lines.forEach((l,i)=>{const y=372+i*68;defs+=`<clipPath id="m${s}${i}"><rect x="100" y="${y-56}" width="700" height="72"/></clipPath>`;o+=`<g clip-path="url(#m${s}${i})"><text id="t${s}${i}" x="110" y="${y}" font-size="56" font-weight="${i==0?700:200}" fill="${BONE}" letter-spacing="-2">${esc(l)}</text></g>`});
  defs+=`<clipPath id="mm${s}"><rect x="100" y="560" width="700" height="104"/></clipPath>`;
- o+=`<g clip-path="url(#mm${s})"><text id="mv${s}" x="110" y="648" font-size="84" font-weight="600" fill="${BONE}" letter-spacing="-4"></text></g><g id="ml${s}">${T(112,692,18,metric.l,`fill="${MU}"`)}</g>`;
+ o+=`<g clip-path="url(#mm${s})"><text id="mv${s}" x="110" y="648" font-size="84" font-weight="200" fill="${BONE}" letter-spacing="-4"></text></g><g id="ml${s}">${T(112,692,18,metric.l,`fill="${MU}"`)}</g>`;
  return o;
 }
 
@@ -445,11 +451,11 @@ function render(t,tl,T){
  for(let g=0;g<=CH+1;g++)$('g'+g).style.display=g==s?'':'none';
  SC[s](p);glow(ACC[s],p,T);snow($('snB'),FB,T);snow($('snF'),FF,T);
  const pos=ORD.indexOf(s);if(pos>=0){const bs=chap.querySelectorAll('[data-i]');bs.forEach((b,j)=>b.querySelector('i').style.width=(j<pos?100:j==pos?p*100:0)+'%');
-  if(cur!==pos+1){cur=pos+1;bs.forEach((b,j)=>b.setAttribute('aria-current',j===pos));const q=P[pos];$('dT').textContent=q.d;$('csbtn').style.setProperty('--acc',q.acc);$('csbtn').setAttribute('aria-label','View case study: '+q.n)}
+  if(cur!==pos+1){cur=pos+1;bs.forEach((b,j)=>b.setAttribute('aria-current',j===pos));if(chap.scrollWidth>chap.clientWidth){const b=bs[pos];chap.scrollTo({left:b.offsetLeft-chap.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}const q=P[pos];$('dT').textContent=q.d;$('csbtn').style.setProperty('--acc',q.acc);$('csbtn').setAttribute('aria-label','View case study: '+q.n)}
   $('csbtn').style.opacity=Math.min(seg(p,.12,.24),1-seg(p,.9,.97));$('csbtn').style.visibility=p>.97||p<.12?'hidden':'visible'}
 }
 const chap=$('chap');
-chap.innerHTML=P.slice(0,CH).map((q,i)=>`<button data-i="${i}" aria-label="Show ${esc(q.n)}">${esc(q.t)}<i></i></button>`).join('')+`<button class="pp" id="pp" aria-label="Pause animation">II</button>`;
+chap.innerHTML=P.slice(0,CH).map((q,i)=>`<button data-i="${i}" role="tab" style="--a:${q.acc}" aria-label="Show ${esc(q.n)}">${esc(q.t)}<i></i></button>`).join('')+`<button class="pp" id="pp" aria-label="Pause animation">II</button>`;
 window.__film=()=>{document.body.classList.add('filming');return dur(FILM)};
 window.__seek=t=>render(t,FILM,t);
 
@@ -478,7 +484,8 @@ function openCS(i){const c=CS[i],q=P[i];lastFocus=document.activeElement;wasPaus
 function closeCS(){if(csOpen<0)return;cs.classList.remove('open');cs.setAttribute('aria-hidden','true');document.body.style.overflow='';
  if(!wasPaused&&!reduce){off=held;t0=performance.now();paused=false}csOpen=-1;if(lastFocus)lastFocus.focus()}
 const curIdx=()=>Math.max(0,cur-1);
-$('csbtn').addEventListener('click',()=>openCS(curIdx()));
+$('csbtn').addEventListener('click',e=>{e.stopPropagation();openCS(curIdx())});
+document.querySelector('.stage .box').addEventListener('click',()=>openCS(curIdx()));
 $('dL').addEventListener('click',()=>openCS(curIdx()));
 $('list').addEventListener('click',e=>{const a=e.target.closest('a[data-cs]');if(!a)return;e.preventDefault();openCS(+a.dataset.cs)});
 $('csX').addEventListener('click',closeCS);

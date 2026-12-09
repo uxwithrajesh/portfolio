@@ -11,26 +11,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="UX case study: Synapse, an enterprise AI platform. Requirements, system model, roles, access flows, wireframes, mockups, brand motion and dev handoff, told as a use case moving through the lifecycle.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: an enterprise product walking itself through its own process: calm, exact, accountable.
+/* VOICE: calm and exact, like a well-made system app; the person behind it is visible in the copy, not in decoration.
    IDEA: the case study is a use case record moving through Synapse's lifecycle; reading it is delivering it.
-   PICTURE: an intake record with the live mark, a stage rail that ticks green, and a governance gate that opens.
-   COLOUR and TYPE: console white on a cool grey canvas, ink text, signal red for "current", green for "done"; IBM Plex Sans Condensed titles, Plex Sans body, Plex Mono only for record IDs.
-   LAYOUT: sticky stage rail left, stacked stage cards right; on phones the rail becomes a top progress strip. */
-:root{color-scheme:light dark;--r:#E5251B;--r2:#C21C13;--r3:light-dark(#FFEDEB,#2A1514);--ink:light-dark(#121316,#ECEDEF);--g1:light-dark(#3A3C42,#C4C6CC);--g2:light-dark(#6A6D75,#9A9DA5);--line:light-dark(#E3E4E8,#2A2C31);--bg:light-dark(#EEEFF2,#0C0D0F);--alt:light-dark(#F7F7F9,#16171A);--card:light-dark(#FFFFFF,#18191C);--am:#C98A05;--gr:#1F9D57;--grb:light-dark(#E5F6EC,#12271B);--bl:#2E63D9;--gy:light-dark(#ECEDF0,#25272C);--f:'IBM Plex Sans',system-ui,sans-serif;--fd:'IBM Plex Sans Condensed','IBM Plex Sans',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace}
+   PICTURE: an intake record with the live mark, a grouped sidebar list that ticks green, and a governance gate that opens.
+   COLOUR and TYPE: Apple-style system palette (light grey canvas, white grouped surfaces, ink #1D1D1F, system red, green, orange, blue); one sans-serif in two voices, thin 200 for statements, bold 700 for emphasis.
+   LAYOUT: sidebar of stages left, large rounded stage panels right; on phones the sidebar becomes a top progress strip. */
+:root{color-scheme:light dark;--r:#FF3B30;--r2:#D70015;--r3:light-dark(#FFF0EF,#3A1715);--ink:light-dark(#1D1D1F,#F5F5F7);--g1:light-dark(#424245,#C7C7CC);--g2:light-dark(#86868B,#8E8E93);--line:light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));--bg:light-dark(#F5F5F7,#000000);--alt:light-dark(#FAFAFC,#161618);--card:light-dark(#FFFFFF,#1C1C1E);--am:#FF9F0A;--gr:#34C759;--grb:light-dark(#EAF8EE,#0F2A17);--bl:#0071E3;--gy:light-dark(#F0F0F3,#2C2C2E);--f:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;--fd:-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,system-ui,sans-serif;--fm:var(--f);--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,h4{font-family:var(--fd);font-weight:600;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
-h2{font-size:clamp(30px,3.6vw,44px)}h3{font-size:23px;line-height:1.2}h4{font-size:18px;line-height:1.3}
-p{color:var(--g1)}.lead{font-size:19px;line-height:1.55;max-width:720px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.dk{color:#ECEDEF}.dk p{color:#A6A8AF}.dk .card{background:#1A1B1F;border-color:#2A2C31}
-.dkp{background:#121316;border-radius:16px;padding:clamp(20px,3vw,36px)}
-.sub2{margin-top:56px;padding-top:40px;border-top:1px dashed var(--line)}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:700;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:200;letter-spacing:-.03em}h2 b,h1 b{font-weight:700}h3{font-size:22px;line-height:1.2;font-weight:600}h4{font-size:17px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+p{color:var(--g1)}.lead{font-size:19px;line-height:1.5;max-width:720px;margin-top:16px;color:var(--g1);font-weight:400}
+.card{background:var(--card);border:0;border-radius:18px;padding:22px;box-shadow:var(--sh)}
+.dk{color:#F5F5F7}.dk p{color:#A1A1A6}.dk .card{background:#1C1C1E;box-shadow:none}
+.dkp{background:#000;border-radius:22px;padding:clamp(20px,3vw,36px)}
+.sb .card{background:var(--gy);box-shadow:none}.sb .dk .card{background:#1C1C1E}
+.sub2{margin-top:64px;padding-top:48px;border-top:1px solid var(--line)}
 :focus-visible{outline:2px solid var(--r);outline-offset:3px;border-radius:6px}
 [data-r]{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}[data-r].in,.nojs [data-r]{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
@@ -54,12 +55,12 @@ p{color:var(--g1)}.lead{font-size:19px;line-height:1.55;max-width:720px;margin-t
 <g stroke="none"><circle cx="60" cy="60" r="16"/><circle cx="60" cy="16" r="6"/><circle cx="91.5" cy="35.4" r="5"/><circle cx="105.6" cy="66.4" r="7"/><circle cx="80.1" cy="92.2" r="4.5"/><circle cx="43.5" cy="100.8" r="6"/><circle cx="21.4" cy="70.4" r="5"/><circle cx="24.5" cy="32.3" r="6.5"/></g>
 </g></defs></svg>
 <style>
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .in{max-width:1400px;margin:0 auto;padding:0 clamp(14px,3vw,32px);display:flex;align-items:center;gap:16px;min-height:58px}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1400px;margin:0 auto;padding:0 clamp(14px,3vw,32px);display:flex;align-items:center;gap:16px;min-height:52px}
 .top a{color:var(--g2);text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}.top a:hover{color:var(--ink)}
-.top .bm{display:flex;align-items:center;gap:9px;font:600 17px var(--fd);color:var(--ink)}.top .bm svg{width:26px;height:26px;color:var(--r)}
-.top .rid{font:500 12.5px var(--fm);color:var(--g2);margin-left:auto}
-.stt{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--r3);color:var(--r2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.top .bm{display:flex;align-items:center;gap:8px;font:600 16px var(--fd);color:var(--ink)}.top .bm svg{width:22px;height:22px;color:var(--r)}
+.top .rid{font:400 13px var(--f);color:var(--g2);margin-left:auto;font-variant-numeric:tabular-nums}
+.stt{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--r3);color:var(--r2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .stt:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;animation:bl 1.4s infinite}
 .stt.ok{background:var(--grb);color:var(--gr)}.stt.ok:before{animation:none}
 @keyframes bl{50%{opacity:.25}}
@@ -70,23 +71,24 @@ p{color:var(--g1)}.lead{font-size:19px;line-height:1.55;max-width:720px;margin-t
 <style>
 .shell{display:grid;grid-template-columns:268px minmax(0,1fr);gap:28px;max-width:1400px;margin:0 auto;padding:24px clamp(12px,3vw,32px) 80px}
 .rail{position:sticky;top:82px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
-.rec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.rec small{font:500 11.5px var(--fm);color:var(--g2)}.rec b{display:block;font:600 16px var(--fd);margin-top:2px}
+.rec{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
+.rec small{font:500 12px var(--f);color:var(--g2);font-variant-numeric:tabular-nums}.rec b{display:block;font:700 17px var(--fd);letter-spacing:-.02em;margin-top:2px}
 .pb{height:6px;border-radius:6px;background:var(--gy);margin-top:12px;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--gr);border-radius:6px;transition:width .5s}
 .pct{display:flex;justify-content:space-between;font-size:12.5px;color:var(--g2);margin-top:6px}
-.rail ol{list-style:none;margin-top:14px;position:relative}
-.rail ol:before{content:"";position:absolute;left:17px;top:18px;bottom:18px;border-left:2px solid var(--line)}
-.rail li button{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;width:100%;text-align:left;padding:7px 8px 7px 0;border-radius:10px;min-height:44px}
-.rail li button:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
-.rail li i{width:24px;height:24px;margin-left:6px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font:600 11px var(--f);font-style:normal;color:var(--g2);position:relative;z-index:1;transition:all .3s}
+.rail ol{list-style:none;margin-top:14px;position:relative;background:var(--card);border-radius:16px;padding:6px;box-shadow:var(--sh)}
+.rail ol:before{content:"";position:absolute;left:24px;top:26px;bottom:26px;border-left:1.5px solid var(--line)}
+.rail li button{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center;width:100%;text-align:left;padding:7px 10px 7px 4px;border-radius:11px;min-height:44px}
+.rail li button:hover{background:var(--gy)}
+.rail li.cur button{background:var(--r3)}
+.rail li i{width:22px;height:22px;margin-left:3px;border-radius:50%;background:var(--card);border:1.5px solid color-mix(in srgb,var(--g2) 50%,transparent);display:grid;place-items:center;font:600 11px var(--f);font-style:normal;color:var(--g2);position:relative;z-index:1;transition:all .3s}
 .rail li .gt i{border-radius:4px;transform:rotate(45deg) scale(.82)}
-.rail li b{display:block;font-size:14px;font-weight:600;line-height:1.25;color:var(--g1)}.rail li small{display:block;font-size:12px;color:var(--g2);line-height:1.3}
-.rail li.cur i{background:var(--r);border-color:var(--r);color:#fff;box-shadow:0 0 0 5px var(--r3)}.rail li.cur b{color:var(--ink)}
+.rail li b{display:block;font-size:14px;font-weight:500;line-height:1.25;color:var(--ink)}.rail li small{display:block;font-size:12px;color:var(--g2);line-height:1.3}
+.rail li.cur i{background:var(--r);border-color:var(--r);color:#fff}.rail li.cur b{font-weight:700}
 .rail li.ok i{background:var(--gr);border-color:var(--gr);color:#fff}.rail li.ok i:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:var(--gr);border-radius:inherit;font-size:12px}
 .rail li.ok .gt i:after{content:none}
 .main{display:grid;gap:26px}
-@media(max-width:1000px){.shell{grid-template-columns:1fr}.rail{position:sticky;top:58px;z-index:30;max-height:none;background:var(--bg);margin:0 calc(-1*clamp(12px,3vw,32px));padding:8px clamp(12px,3vw,32px);border-bottom:1px solid var(--line)}
-.rec{display:none}.rail ol{display:flex;gap:4px;margin:0;overflow-x:auto;scrollbar-width:none}.rail ol::-webkit-scrollbar{display:none}.rail ol:before{display:none}
+@media(max-width:1000px){.shell{grid-template-columns:1fr}.rail{position:sticky;top:52px;z-index:30;max-height:none;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin:0 calc(-1*clamp(12px,3vw,32px));padding:8px clamp(12px,3vw,32px);border-bottom:1px solid var(--line)}
+.rec{display:none}.rail ol{display:flex;gap:4px;margin:0;overflow-x:auto;background:none;box-shadow:none;padding:0;scrollbar-width:none}.rail ol::-webkit-scrollbar{display:none}.rail ol:before{display:none}
 .rail li{flex:none}.rail li button{grid-template-columns:30px auto;padding:4px 10px 4px 0}.rail li small{display:none}.rail li b{font-size:13px;white-space:nowrap}.rail li:not(.cur) b{display:none}}
 </style>
 <div class="shell">
@@ -95,51 +97,50 @@ p{color:var(--g1)}.lead{font-size:19px;line-height:1.55;max-width:720px;margin-t
 <main class="main">
 
 <style>
-.intake{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.intake .sh{border-bottom:1px solid var(--line)}
+.intake{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--sh)}
+.intake .sh .out{display:inline;font-size:13px;color:var(--g2)}
 .ib{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,3vw,40px);padding:clamp(22px,3.5vw,44px)}
-.ib h1{font-size:clamp(40px,5.6vw,72px);line-height:.98;letter-spacing:-.025em;font-weight:600}
-.ib h1 em{font-style:normal;color:var(--r)}
+.ib h1{font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.045em;font-weight:200}
+.ib h1 b{font-weight:700}
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px}
-.kpis div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--alt)}.kpis b{display:block;font:600 28px/1 var(--fd)}.kpis span{display:block;font-size:12px;color:var(--g2);line-height:1.35;margin-top:6px}
-.form{border:1px solid var(--line);border-radius:16px;background:var(--alt);padding:16px;position:relative;align-self:start}
+.kpis div{border-radius:14px;padding:14px;background:var(--gy)}.kpis b{display:block;font:200 34px/1 var(--fd);letter-spacing:-.04em}.kpis span{display:block;font-size:12px;color:var(--g2);line-height:1.35;margin-top:6px}
+.form{border-radius:22px;background:var(--gy);padding:18px;position:relative;align-self:start}
 .form .fh{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-.form .fh svg.lg{width:58px;height:58px;flex:none;background:#121316;border-radius:14px;padding:6px;overflow:visible}
-.form .fh b{font:600 17px var(--fd)}.form .fh small{display:block;font:500 11.5px var(--fm);color:var(--g2)}
-.fld{margin-top:10px}.fld label{display:block;font-size:12px;font-weight:600;color:var(--g2);margin-bottom:4px}
-.fld div{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:14px;color:var(--ink);line-height:1.4}
-.stamp{position:absolute;right:16px;top:22px;font:700 15px var(--fd);letter-spacing:.06em;text-transform:uppercase;color:var(--r);border:2.5px solid var(--r);border-radius:8px;padding:4px 12px;transform:rotate(-8deg);opacity:.9;background:color-mix(in srgb,var(--card) 70%,transparent)}
-.go{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--g2)}.go i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;animation:nud 1.8s infinite}
+.form .fh svg.lg{width:58px;height:58px;flex:none;background:#000;border-radius:14px;padding:6px;overflow:visible}
+.form .fh b{font:700 17px var(--fd);letter-spacing:-.02em}.form .fh small{display:block;font:400 12.5px var(--f);color:var(--g2)}
+.fld{margin-top:10px}.fld label{display:block;font-size:12px;font-weight:500;color:var(--g2);margin-bottom:4px;padding-left:4px}
+.fld div{background:var(--card);border-radius:11px;padding:9px 12px;font-size:14px;color:var(--ink);line-height:1.4}
+.stamp{position:absolute;right:16px;top:22px;font:600 12.5px var(--f);color:var(--gr);background:var(--grb);border-radius:99px;padding:5px 12px;display:inline-flex;align-items:center;gap:6px}.stamp:before{content:"✓";font-weight:700}
+.go{display:flex;align-items:center;gap:10px;margin-top:22px;font-size:14px;color:var(--g2)}.go i{width:26px;height:26px;border-radius:50%;background:var(--gy);display:grid;place-items:center;font-style:normal;animation:nud 1.8s infinite}
 @keyframes nud{50%{transform:translateY(4px)}}
 @media(max-width:1100px){.ib{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.kpis{grid-template-columns:1fr 1fr}}
 /* stage cards */
-.stg{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
-.stg.cur{border-color:color-mix(in srgb,var(--r) 45%,var(--line));box-shadow:0 18px 50px -30px rgba(229,37,27,.45)}
-.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:13px 22px;background:var(--alt);border-bottom:1px solid var(--line)}
-.sh .no{font:500 12px var(--fm);color:var(--g2)}.sh b{font:600 17px var(--fd)}.sh .out{font-size:13px;color:var(--g2)}
-.chip{margin-left:auto;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--gy);color:var(--g2);white-space:nowrap}
+.stg{background:var(--card);border-radius:28px;overflow:hidden;box-shadow:var(--sh)}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px clamp(22px,3.5vw,44px) 0}
+.sh .no{font:500 13px var(--f);color:var(--g2);font-variant-numeric:tabular-nums}.sh b{font:600 13px var(--f);color:var(--g2)}.sh .out{display:none}
+.chip{margin-left:auto;font-size:12px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--gy);color:var(--g2);white-space:nowrap}
 .stg.cur .chip{background:var(--r3);color:var(--r2)}.stg.ok .chip{background:var(--grb);color:var(--gr)}
-.sb{padding:clamp(22px,3.5vw,44px)}
-.dlv .sh{background:var(--grb)}
+.sb{padding:clamp(18px,3vw,30px) clamp(22px,3.5vw,44px) clamp(28px,4vw,52px)}
+.dlv{background:#000}.dlv .sh .no,.dlv .sh b{color:#8E8E93}
 .dlv .sb.dkp{border-radius:0}
 /* gate */
-.gate{position:relative;height:220px;border-radius:20px;overflow:hidden;background:#121316;color:#fff}
-.door{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(135deg,#1C1D21 0 14px,#232429 14px 28px);transition:transform 1.1s cubic-bezier(.7,0,.2,1);z-index:2}
-.door.l{left:0;border-right:2px solid var(--r)}.door.r{right:0;border-left:2px solid var(--r)}
+.gate{position:relative;height:220px;border-radius:28px;overflow:hidden;background:#000;color:#fff}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(180deg,#2C2C2E,#1C1C1E);transition:transform 1.2s cubic-bezier(.7,0,.2,1);z-index:2}
+.door.l{left:0;box-shadow:inset -1px 0 0 rgba(255,255,255,.12)}.door.r{right:0;box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
 .gate.open .door.l{transform:translateX(-100%)}.gate.open .door.r{transform:translateX(100%)}
 .gc{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px;padding:24px clamp(20px,5vw,60px);z-index:1}
-.gc b{font:600 24px var(--fd)}.gc p{color:#A6A8AF;max-width:520px;margin-top:6px;font-size:15px}
-.dia{width:40px;height:40px;background:var(--r);transform:rotate(45deg);flex:none;border-radius:4px}
-.gate .stamp{position:static;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .45s .9s cubic-bezier(.3,1.6,.5,1);color:#4CC38A;border-color:#4CC38A;background:none}
-.gate.open .stamp{opacity:1;transform:rotate(-8deg) scale(1)}
+.gc b{font:700 26px var(--fd);letter-spacing:-.025em}.gc p{color:#A1A1A6;max-width:520px;margin-top:6px;font-size:15px}
+.dia{width:36px;height:36px;background:var(--r);transform:rotate(45deg);flex:none;border-radius:8px}
+.gate .stamp{position:static;transform:scale(.6);opacity:0;transition:all .45s .9s cubic-bezier(.3,1.6,.5,1);color:#30D158;background:rgba(48,209,88,.16)}
+.gate.open .stamp{opacity:1;transform:none}
 @media(max-width:700px){.gate{height:auto;min-height:260px}.gc{flex-direction:column;align-items:flex-start;position:relative}}
 .lstage .wm{font-size:clamp(30px,3.2vw,50px)}.lstage svg.lg{width:clamp(90px,10vw,150px)}
 @media(max-width:1400px){.lstage .lk{flex-direction:column;text-align:center;gap:8px}.lstage{aspect-ratio:auto;padding:40px 16px 80px}}
 </style>
 <section class="intake" id="intake" data-st="intake"><header class="sh"><span class="no">Intake</span><b>New use case submitted</b><span class="out">Enterprise AI platform · anonymised client</span><span class="chip" style="background:var(--grb);color:var(--gr)">Submitted</span></header>
 <div class="ib"><div>
-<h1>Governed AI, from <em>approval</em> to delivery.</h1>
+<h1><b>Governed AI,</b> from approval to delivery.</h1>
 <p class="lead">Synapse carries AI use cases through governance, architecture, provisioning and delivery for a global MedTech organisation. The hard part wasn't the screens. It was making responsibility visible at every step, so this case study moves through the same nine stages the product does.</p>
 <div class="kpis"><div><b>6</b><span>roles in one chain</span></div><div><b>9</b><span>lifecycle stages</span></div><div><b>9</b><span>access states, each with an owner</span></div><div><b>10</b><span>notification types</span></div><div><b>1</b><span>reusable access panel</span></div></div>
 <p class="go"><i>↓</i>Scroll to move this record through the pipeline.</p></div>
@@ -166,10 +167,10 @@ p{color:var(--g1)}.lead{font-size:19px;line-height:1.55;max-width:720px;margin-t
 <style></style><style>
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 .q{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
-.q div{border-radius:16px;padding:22px;background:var(--r3);font:600 19px/1.3 var(--fd);letter-spacing:-.01em;color:var(--ink)}
-.q small{display:block;font:500 13px var(--f);color:var(--r);margin-bottom:10px}
-ul.ck{list-style:none;display:grid;gap:10px;margin-top:18px}ul.ck li{padding-left:28px;position:relative;color:var(--g1)}
-ul.ck li:before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border-radius:50%;border:4px solid var(--r)}
+.q div{border-radius:18px;padding:22px;background:var(--gy);font:600 19px/1.3 var(--fd);letter-spacing:-.01em;color:var(--ink)}
+.q small{display:block;font:500 13px var(--f);color:var(--g2);margin-bottom:10px}
+ul.ck{list-style:none;display:grid;gap:10px;margin-top:18px}ul.ck li{padding-left:22px;position:relative;color:var(--g1)}
+ul.ck li:before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--g2);opacity:.6}
 .proc{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:44px}
 .proc div{border-top:3px solid var(--r);padding-top:12px;font-size:14px;color:var(--g2);line-height:1.4}.proc b{display:block;font:600 16px var(--fd);color:var(--ink);margin-bottom:4px}
 @media(max-width:900px){.g2,.g3{grid-template-columns:1fr}.g4,.q{grid-template-columns:1fr 1fr}.proc{grid-template-columns:1fr 1fr}}
@@ -188,7 +189,7 @@ ul.ck li:before{content:"";position:absolute;left:0;top:8px;width:14px;height:14
 .tree{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:48px}
 .tier{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .tier+.tier{margin-top:34px;position:relative}.tier+.tier:before{content:"";position:absolute;top:-30px;left:50%;height:24px;border-left:2px dashed var(--g2);opacity:.5}
-.rl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;width:250px;text-align:left;transition:border-color .2s,transform .2s}
+.rl{background:var(--gy);border:1.5px solid transparent;border-radius:18px;padding:16px 18px;width:250px;text-align:left;transition:border-color .2s,transform .2s}
 .rl:hover,.rl.on{border-color:var(--r);transform:translateY(-2px)}
 .rl b{font:600 17px var(--fd);display:flex;align-items:center;gap:8px}.rl span{display:block;font-size:13.5px;color:var(--g2);margin-top:4px;line-height:1.45}
 .rl i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
@@ -255,7 +256,7 @@ ul.ck li:before{content:"";position:absolute;left:0;top:8px;width:14px;height:14
 <style>
 /* wireframes */
 .wfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:44px}
-.wfc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wfc{background:var(--gy);border:0;border-radius:22px;padding:18px}
 .wfc>h4{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:12px}.wfc>h4 small{font:500 13px var(--f);color:var(--g2);letter-spacing:0}
 .wf{position:relative;background:#FBFBFC;border:1.5px solid #CFD2D8;border-radius:10px;padding:12px;display:grid;gap:9px;color-scheme:light;aspect-ratio:16/10;align-content:start;overflow:hidden;font:600 10px var(--f);color:#8A8D95}
 .wfc .wf{aspect-ratio:auto;min-height:220px}
@@ -345,7 +346,7 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 </style>
 <section class="stg" id="s1" data-st="s1"><header class="sh"><span class="no">Stage 01</span><b>Requirements</b><span class="out">Output: brief, constraints, success criteria</span><span class="chip">Queued</span></header><div class="sb">
 <div class="g2" data-r>
-<div><h2>Approved AI ideas were stalling between governance and delivery.</h2></div>
+<div><h2>Approved AI ideas were <b>stalling</b> between governance and delivery.</h2></div>
 <div><p>An AI council could approve a use case, but nothing carried it forward. Architecture, cloud provisioning, connectors and access were handled in emails and tickets, so owners couldn't see progress and engineers didn't know they'd been assigned anything.</p>
 <p style="margin-top:14px">The ask was one portal where a business owner submits an idea, governance reviews it, and the platform team provisions a governed workspace, with the right people pulled in at each stage.</p></div>
 </div>
@@ -361,7 +362,7 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 </div>
 </div></section>
 <section class="stg" id="s2" data-st="s2"><header class="sh"><span class="no">Stage 02</span><b>System model</b><span class="out">Output: lanes, record, governance gate</span><span class="chip">Queued</span></header><div class="sb">
-<div class="g2" data-r><div><h2>Three lanes, one record, a gate in the middle.</h2></div>
+<div class="g2" data-r><div><h2>Three lanes, <b>one record</b>, a gate in the middle.</h2></div>
 <p>Before any screen, I mapped the platform as a single record moving through three lanes of responsibility. The governance gate is the only place the record can stop by design; everywhere else, a stall means someone hasn't been told. That reframing drove the whole access model.</p></div>
 <div class="sysd" data-r>
 <svg viewBox="0 0 1000 390" role="img" aria-label="Use case record moving from Submit through Review, the governance gate, Plan, Provision, Connect and Deliver across business, governance and platform lanes">
@@ -387,13 +388,13 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 <div class="gate" id="gate" data-st="gate"><div class="door l"></div><div class="door r"></div>
 <div class="gc"><span class="dia"></span><div><b>Governance gate</b><p>The system model and role chain were reviewed before a single screen was drawn. Past this point, the use case belongs to the delivery team.</p></div><span class="stamp" id="gstamp">Approved</span></div></div>
 <section class="stg" id="s3" data-st="s3"><header class="sh"><span class="no">Stage 03</span><b>Roles</b><span class="out">Output: role chain and responsibilities</span><span class="chip">Queued</span></header><div class="sb">
-<div data-r><h2>Six roles, one chain of responsibility.</h2>
+<div data-r><h2>Six roles, <b>one chain</b> of responsibility.</h2>
 <p class="lead">Most access problems turned out to be handoff problems, not permission problems. So the model is a chain: each role brings in the one below it, and nobody acts until they've accepted. Pick a role to see what it owns.</p></div>
 <div class="tree" id="tree" data-r></div>
 <div class="rdet" id="rdet" aria-live="polite"></div>
 </div></section>
 <section class="stg" id="s4" data-st="s4"><header class="sh"><span class="no">Stage 04</span><b>Structure</b><span class="out">Output: navigation and page model</span><span class="chip">Queued</span></header><div class="sb">
-<div data-r><h2>Access lives inside the use case, not in a separate admin screen.</h2>
+<div data-r><h2>Access lives <b>inside the use case</b>, not in a separate admin screen.</h2>
 <p class="lead">Early drafts had a standalone access modal, which hid access away from where people actually work. It became the Team &amp; Access section of each use case, reachable from notifications, an action strip and the use case itself.</p></div>
 <div class="ia" data-r>
 <div class="card"><h4>Home</h4><ul><li>Start a new use case</li><li>Resume a draft</li><li>Active pipeline</li><li>Explore examples</li></ul></div>
@@ -405,7 +406,7 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 <div class="lc"><div><i>✓</i>Approved</div><div><i>✓</i>Data &amp; Knowledge</div><div><i>✓</i>Tools &amp; Agents</div><div><i>✓</i>Channels</div><div><i>✓</i>Memory State</div><div class="cur"><i>6</i>Operating Requirements</div><div class="nx"><i>7</i>Model &amp; Capacity</div><div class="nx"><i>8</i>Region Readiness</div><div class="nx"><i>9</i>Infra &amp; Deploy</div></div></div>
 </div></section>
 <section class="stg" id="s5" data-st="s5"><header class="sh"><span class="no">Stage 05</span><b>Access flows</b><span class="out">Output: simulator, permissions, status model</span><span class="chip">Queued</span></header><div class="sb">
-<div data-r><h2>Every access change uses the same six-step pattern.</h2>
+<div data-r><h2>Every access change uses <b>the same six steps.</b></h2>
 <p class="lead">Select role, search person, select, review, add a reason, confirm. No extra confirmation screens. Run through the three real scenarios below and watch the Team &amp; Access panel update.</p></div>
 <div class="sim" data-r>
 <div>
@@ -418,14 +419,14 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 </div>
 <p class="small" style="font-size:13px;color:var(--g2);margin-top:14px">People and use case names are sample data.</p>
 <div class="sub2">
-<div class="g2" data-r><div><h2>You act on one level below you. Nobody changes their own role.</h2></div>
+<div class="g2" data-r><div><h2><b>You act one level below you.</b> Nobody changes their own role.</h2></div>
 <p>The rule fits in one sentence, so people could predict what they'd be allowed to do before trying. The Platform Lead sits beside the chain rather than in it: they manage users across the platform and fill IT Lead gaps on existing use cases, without touching delivery roles. Click a column heading to highlight a role.</p></div>
 <div class="mx" data-r><table id="mx"></table></div>
 <h3 style="margin-top:56px" data-r>Status model: every badge names the next owner</h3>
 <div class="st" id="st" data-r></div>
 </div></div></section>
 <section class="stg" id="s6" data-st="s6"><header class="sh"><span class="no">Stage 06</span><b>Wireframes</b><span class="out">Output: five annotated greyscale frames</span><span class="chip">Queued</span></header><div class="sb">
-<div class="g2" data-r><div><h2>Structure first, settled in greyscale.</h2></div>
+<div class="g2" data-r><div><h2><b>Structure first,</b> settled in greyscale.</h2></div>
 <p>Five low-fidelity frames set hierarchy, density and where decisions happen before any colour was added. Each was reviewed with product, governance and platform engineering, and the numbered notes record what changed or was fixed at this stage.</p></div>
 <div class="wfg">
 
@@ -480,7 +481,7 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 </div>
 </div></section>
 <section class="stg" id="s7" data-st="s7"><header class="sh"><span class="no">Stage 07</span><b>Mockups</b><span class="out">Output: high-fidelity screens</span><span class="chip">Queued</span></header><div class="sb">
-<div data-r><h2>The same frames, finished.</h2>
+<div data-r><h2>The same frames, <b>finished.</b></h2>
 <p class="lead">Colour arrives only where it carries meaning: red for the platform and your next action, four status hues for state. Switch any screen back to its wireframe to compare.</p></div>
 <div class="scr">
 
@@ -548,7 +549,7 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 </div></section>
 <section class="stg" id="s8" data-st="s8"><header class="sh"><span class="no">Stage 08</span><b>Brand and motion</b><span class="out">Output: logo, animation, design system</span><span class="chip">Queued</span></header><div class="sb"><div class="dk dkp">
 <div class="g2">
-<div data-r><h2>A core that sends signals out to every use case.</h2>
+<div data-r><h2>A core that sends <b>signals</b> out to every use case.</h2>
 <p class="lead" style="color:#B4B6BC">The platform is the nucleus. Each node is a use case at a different distance, because they're at different stages. The lines are governance: nothing reaches the edge without passing through the core.</p>
 <div class="tl" aria-label="Animation timeline">
 <div>Core pops in<span><i style="left:0;width:24%"></i></span></div><div>Connections draw<span><i style="left:18%;width:40%"></i></span></div><div>Use cases appear<span><i style="left:33%;width:40%"></i></span></div><div>Wordmark slides<span><i style="left:53%;width:22%"></i></span></div><div>Signals loop<span><i style="left:73%;width:27%"></i></span></div>
@@ -570,7 +571,7 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 <div class="card"><h4>Where it moves</h4><p class="small" style="font-size:14.5px;margin-top:8px">Full animation on first load and the empty state; the nav mark plays once per session and the loading spinner reuses the signal pulse.</p></div>
 </div>
 </div><div class="sub2">
-<div data-r><h2>One red, four status colours, and nothing else that shouts.</h2>
+<div data-r><h2><b>One red,</b> four status colours, and nothing else that shouts.</h2>
 <p class="lead">Red means the platform or your next action. Status colours are reserved for state, so a badge always means the same thing on every screen.</p></div>
 <div class="sw" data-r>
 <div><i style="background:#E5251B"></i><p><b>Signal red</b>#E5251B · brand, primary</p></div>
@@ -593,7 +594,7 @@ footer{padding:40px 0;background:#111214;color:#7D8088;font-size:13.5px}footer .
 </div>
 </div></div></section>
 <section class="stg" id="s9" data-st="s9"><header class="sh"><span class="no">Stage 09</span><b>Handoff</b><span class="out">Output: tokens, states, rules, criteria</span><span class="chip">Queued</span></header><div class="sb">
-<div data-r><h2>A spec engineers can build from without a meeting.</h2>
+<div data-r><h2>A spec engineers can build from <b>without a meeting.</b></h2>
 <p class="lead">The handoff package had five parts: tokens, component states, the permission rule as code, notification events and acceptance criteria. Each is shown here as delivered.</p></div>
 <div class="ho">
 <div class="card" data-r><div class="cb"><h4>Permission rule</h4><button class="cp" data-copy="permCode">Copy</button></div>
@@ -651,7 +652,7 @@ function canManage(actor, targetRole, uc) {
 </div>
 </div></section>
 <section class="stg dlv" id="done" data-st="done"><header class="sh"><span class="no">Deployed</span><b>Delivered</b><span class="out">What I would carry into the next platform</span><span class="chip">Queued</span></header><div class="sb dk dkp">
-<div data-r><h2>What I'd carry into the next platform.</h2></div>
+<div data-r><h2>What I'd carry into <b>the next platform.</b></h2></div>
 <div class="end" data-r>
 <div class="card"><h4>Model the handoff, not the permission</h4><p class="small" style="font-size:14.5px;margin-top:8px">Most access issues were really "nobody told me" issues. Designing the chain first made the permission table almost write itself.</p></div>
 <div class="card"><h4>Put the next owner on every badge</h4><p class="small" style="font-size:14.5px;margin-top:8px">A status that doesn't say who acts next is just decoration. Each of the nine states names one.</p></div>
