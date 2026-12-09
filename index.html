@@ -206,7 +206,8 @@ const P=[
  {n:'Wallet App',d:'Interaction and product design for a mobile wallet.',u:B+'177081365/Wallet-App',m:'2023',ml:'interaction design'}
 ];
 const CH=9;
-const ORD=[1,2,3,4,5,10,6,7,8]; // scene id for each chapter, in list order
+const VIEW=[4,5,0,1,2,3,6,7,8]; // display order: DailyOrders, Synapse, then the rest (indexes into P)
+const ORD=[5,10,1,2,3,4,6,7,8]; // scene id for each displayed chapter
 const CS=[
  {k:'Aevlo Health · 2026',h:'The space between visits.',l:'A physician-led care model that keeps doctor, patient and navigator connected between appointments.',meta:['Healthcare ecosystem','Doctor, patient and navigator apps','Figma','Illustrator','After Effects'],
   stats:[['3','roles, one care journey'],['14-day','care plans'],['6.8%','HbA1c tracked in the patient app']],
@@ -261,7 +262,8 @@ const CS=[
    ['Research',[],['Stakeholder insights','Empathy maps, personas and journeys for 5 recruitment team members','Empathy maps, personas and journeys for 5 students']]]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('list').innerHTML=P.map((p,i)=>`<a href="${p.page||p.u}" style="--a:${p.acc||'#7d8597'}"${i<CH?` data-cs="${i}"`:''}><b>${esc(p.n)}</b><span>${esc(p.d)}</span><strong>${esc(p.m)}<small>${esc(p.ml)}</small></strong><em><span style="color:inherit;flex:none">${i<CH?'Open case study':'View on Behance'}</span><span aria-hidden="true" style="flex:none;color:inherit">→</span></em></a>`).join('');
+const D=VIEW.map(i=>P[i]),DCS=VIEW.map(i=>CS[i]);
+document.getElementById('list').innerHTML=D.map((p,i)=>`<a href="${p.page||p.u}" style="--a:${p.acc||'#7d8597'}"${i<CH?` data-cs="${i}"`:''}><b>${esc(p.n)}</b><span>${esc(p.d)}</span><strong>${esc(p.m)}<small>${esc(p.ml)}</small></strong><em><span style="color:inherit;flex:none">${i<CH?'Open case study':'View on Behance'}</span><span aria-hidden="true" style="flex:none;color:inherit">→</span></em></a>`).join('');
 
 const INK='#111216',BONE='#f2f1ee',MU='rgba(242,241,238,.56)';
 const T=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" ${o}>${esc(t)}</text>`;
@@ -441,7 +443,7 @@ function snow(cv,fl,t){const r=cv.getBoundingClientRect(),dpr=Math.min(2,deviceP
 function glow(acc,p,t){const g=$('gA');g.style.background=acc;g.style.width='46%';g.style.height='70%';g.style.left=(46+Math.sin(t*.15)*3)+'%';g.style.top=(8+Math.cos(t*.12)*3)+'%';g.style.opacity=.16+.1*Math.sin(Math.PI*p);
  const b=$('gB');b.style.width='40%';b.style.height='60%';b.style.left='-12%';b.style.top='40%';b.style.opacity=.08}
 
-const ACC={0:'#9aa3b5',9:'#9aa3b5'};ORD.forEach((s,i)=>ACC[s]=P[i].acc);
+const ACC={0:'#9aa3b5',9:'#9aa3b5'};ORD.forEach((s,i)=>ACC[s]=D[i].acc);
 const LIVE=ORD.map(s=>({s,d:6.5})),FILM=[{s:0,d:4},...LIVE,{s:9,d:4.5}];
 const dur=tl=>tl.reduce((a,b)=>a+b.d,0);
 let cur=-1;
@@ -451,11 +453,11 @@ function render(t,tl,T){
  for(let g=0;g<=CH+1;g++)$('g'+g).style.display=g==s?'':'none';
  SC[s](p);glow(ACC[s],p,T);snow($('snB'),FB,T);snow($('snF'),FF,T);
  const pos=ORD.indexOf(s);if(pos>=0){const bs=chap.querySelectorAll('[data-i]');bs.forEach((b,j)=>b.querySelector('i').style.width=(j<pos?100:j==pos?p*100:0)+'%');
-  if(cur!==pos+1){cur=pos+1;bs.forEach((b,j)=>b.setAttribute('aria-current',j===pos));if(chap.scrollWidth>chap.clientWidth){const b=bs[pos];chap.scrollTo({left:b.offsetLeft-chap.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}const q=P[pos];$('dT').textContent=q.d;$('csbtn').style.setProperty('--acc',q.acc);$('csbtn').setAttribute('aria-label','View case study: '+q.n)}
+  if(cur!==pos+1){cur=pos+1;bs.forEach((b,j)=>b.setAttribute('aria-current',j===pos));if(chap.scrollWidth>chap.clientWidth){const b=bs[pos];chap.scrollTo({left:b.offsetLeft-chap.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})}const q=D[pos];$('dT').textContent=q.d;$('csbtn').style.setProperty('--acc',q.acc);$('csbtn').setAttribute('aria-label','View case study: '+q.n)}
   $('csbtn').style.opacity=Math.min(seg(p,.12,.24),1-seg(p,.9,.97));$('csbtn').style.visibility=p>.97||p<.12?'hidden':'visible'}
 }
 const chap=$('chap');
-chap.innerHTML=P.slice(0,CH).map((q,i)=>`<button data-i="${i}" role="tab" style="--a:${q.acc}" aria-label="Show ${esc(q.n)}">${esc(q.t)}<i></i></button>`).join('')+`<button class="pp" id="pp" aria-label="Pause animation">II</button>`;
+chap.innerHTML=D.slice(0,CH).map((q,i)=>`<button data-i="${i}" role="tab" style="--a:${q.acc}" aria-label="Show ${esc(q.n)}">${esc(q.t)}<i></i></button>`).join('')+`<button class="pp" id="pp" aria-label="Pause animation">II</button>`;
 window.__film=()=>{document.body.classList.add('filming');return dur(FILM)};
 window.__seek=t=>render(t,FILM,t);
 
@@ -473,7 +475,7 @@ requestAnimationFrame(loop);
 
 // Case study popup
 const cs=$('cs'),csBody=$('csBody');let csOpen=-1,wasPaused=false,lastFocus=null;
-function openCS(i){const c=CS[i],q=P[i];lastFocus=document.activeElement;wasPaused=paused;if(!paused){held=now();paused=true}
+function openCS(i){const c=DCS[i],q=D[i];lastFocus=document.activeElement;wasPaused=paused;if(!paused){held=now();paused=true}
  cs.style.setProperty('--acc',q.acc);$('csCount').textContent=`Case study ${i+1} of ${CH}`;
  csBody.innerHTML=`<div class="cs-kick">${esc(c.k)}</div><h2 id="csT">${esc(c.h)}</h2><p class="cs-lede">${esc(c.l)}</p>
  <ul class="cs-meta">${c.meta.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>
